@@ -1,0 +1,125 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Snapchat Story Viewer — View & Download Snap Stories Anonymously (SSS)';
+const description =
+  'Free Snapchat Story Viewer by SocialStorySaver (SSS). View public Snapchat stories anonymously without an account or app, and save HD MP4 videos directly to your device.';
+
+const seoItems = [
+  {
+    title: 'View Snapchat Stories Anonymously',
+    body: 'Watch and download active public Snapchat creator stories without logging into your personal Snapchat account.',
+  },
+  {
+    title: 'Public @Username Lookup',
+    body: 'Enter any public Snapchat creator @username or Spotlight share link to fetch available public stories.',
+  },
+  {
+    title: 'No App or Account Required',
+    body: '100% browser-based on iPhone Safari, Android Chrome, and desktop—zero third-party apps or sign-ups.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Can I view public Snapchat stories anonymously without an account?',
+    answer:
+      'Yes. Enter a public Snapchat creator @username or public story/Spotlight URL above to view and download public media without signing into Snapchat.',
+  },
+  {
+    question: 'Will the Snapchat creator know I viewed or saved their public story?',
+    answer:
+      'No. Because no personal Snapchat account is logged in, your username never appears in their viewer list and no screenshot alert is sent.',
+  },
+  {
+    question: 'Can this Snapchat Story Viewer open private friend Snaps?',
+    answer:
+      'No. Only public Snapchat creator profiles, public Stories, and public Spotlight videos are supported.',
+  },
+  {
+    question: 'Does this work on iPhone (iOS) and Android?',
+    answer:
+      'Yes. Open this page in Safari on iPhone or Chrome on Android to view and save MP4 clips directly to your device.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Snapchat Story Viewer — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/snapchat-story-viewer/',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/snapchat-story-viewer"
+  ogImage="/images/snapchat-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Snapchat Story Saver', href: '/snapchat-story-saver' },
+    { label: 'Snapchat Story Viewer', href: '/snapchat-story-viewer' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-amber-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-amber-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Anonymous Snapchat Viewer &bull; No Account Needed
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Snapchat <span class="gradient-brand-text">Story Viewer</span> Online
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        View public Snapchat creator stories anonymously in your browser and save any public story
+        or Spotlight video in HD MP4.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="snapchat"
+        allowUsername={true}
+        placeholder="Enter public Snapchat @username or story link..."
+        buttonLabel="View Snap Stories"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to View Public Snapchat Stories Anonymously" />
+  <VisualGuideFigure
+    src="/images/snapchat-story-saver-guide.png"
+    alt="Snapchat Story Viewer guide showing how to view and download public Snap stories anonymously"
+    caption="Enter a public Snapchat @username or Spotlight link to view and save public Snap media without an account."
+  />
+  <SeoContentSection
+    heading="Privacy-First Snapchat Story Viewer"
+    intro="Explore public Snapchat creator stories and Spotlight clips without logging in or installing third-party apps."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Snapchat Stories" />
+  <RelatedLinks
+    heading="Related Snapchat Tools & Guides"
+    links={[
+      { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+      { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
+      { href: '/blog/how-to-view-public-snapchat-stories-anonymously-without-account', label: 'Guide: View Public Snap Stories Anonymously' },
+      { href: '/instagram-story-viewer', label: 'Anonymous Instagram Story Viewer' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

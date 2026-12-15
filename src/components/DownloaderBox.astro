@@ -1,0 +1,675 @@
+---
+import type { Locale } from '../data/i18n';
+
+export interface Props {
+  platform?: 'all' | 'instagram' | 'tiktok' | 'facebook' | 'snapchat' | 'youtube';
+  placeholder?: string;
+  allowUsername?: boolean;
+  buttonLabel?: string;
+  showTabs?: boolean;
+  locale?: Locale;
+}
+
+const {
+  platform = 'all',
+  placeholder = 'Paste video or story link, or enter @username...',
+  allowUsername = true,
+  buttonLabel = 'Download',
+  showTabs = true,
+  locale = 'en',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const prefix = locale === 'en' ? '' : `/${locale}`;
+
+const tabs = [
+  { id: 'all', href: locale === 'en' ? '/' : `/${locale}/`, label: 'All Platforms' },
+  { id: 'instagram', href: `${prefix}/instagram-story-saver`, label: 'Instagram' },
+  { id: 'tiktok', href: `${prefix}/tiktok-video-downloader`, label: 'TikTok' },
+  { id: 'facebook', href: `${prefix}/facebook-video-downloader`, label: 'Facebook' },
+  { id: 'snapchat', href: `${prefix}/snapchat-story-saver`, label: 'Snapchat' },
+  { id: 'youtube', href: `${prefix}/youtube-shorts-downloader`, label: 'YT Shorts' },
+];
+
+const igSubTabs = [
+  { href: '/instagram-story-saver', label: 'Story Saver' },
+  { href: '/instagram-story-viewer', label: 'Anonymous Viewer' },
+  { href: '/instagram-highlights-downloader', label: 'Highlights' },
+  { href: '/instagram-reels-downloader', label: 'Reels' },
+];
+
+const snapSubTabs = [
+  { href: '/snapchat-story-saver', label: 'Story Saver' },
+  { href: '/snapchat-story-viewer', label: 'Story Viewer' },
+  { href: '/snapchat-spotlight-downloader', label: 'Spotlight' },
+];
+
+const ytSubTabs = [
+  { href: '/youtube-shorts-downloader', label: 'Shorts HD' },
+  { href: '/youtube-shorts-to-mp4', label: 'Shorts to MP4' },
+  { href: '/youtube-shorts-to-mp3', label: 'Shorts to MP3' },
+];
+
+const fbSubTabs = [
+  { href: '/facebook-video-downloader', label: 'Video HD' },
+  { href: '/facebook-reels-downloader', label: 'Reels' },
+  { href: '/facebook-story-downloader', label: 'Story Saver' },
+  { href: '/facebook-to-mp3', label: 'FB to MP3' },
+];
+
+const ttSubTabs = [
+  { href: '/tiktok-video-downloader', label: 'Video HD' },
+  { href: '/tiktok-to-mp3', label: 'TikTok to MP3' },
+  { href: '/tiktok-slideshow-downloader', label: 'Slideshow' },
+  { href: '/tiktok-story-downloader', label: 'Stories' },
+];
+---
+
+<div
+  class="sss-downloader mx-auto w-full max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-indigo-950/5 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/30 sm:p-6"
+  data-platform={platform}
+  data-allow-username={String(allowUsername)}
+>
+  {
+    showTabs && (
+      <nav aria-label="Platform downloader tools" class="mb-4 space-y-2">
+        <div class="no-scrollbar -mx-1 flex flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          {tabs.map((tab) => {
+            const isActive = tab.id === platform;
+            return (
+              <a
+                href={tab.href}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'sss-tab shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition',
+                  isActive
+                    ? 'gradient-brand text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-slate-300 dark:hover:bg-gray-700',
+                ]}
+              >
+                {tab.label}
+              </a>
+            );
+          })}
+        </div>
+
+        {platform === 'instagram' && (
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-gray-800">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              IG Tools:
+            </span>
+            {igSubTabs.map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition',
+                    isSubActive
+                      ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-gray-800',
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+        {platform === 'snapchat' && (
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-gray-800">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Snap Tools:
+            </span>
+            {snapSubTabs.map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition',
+                    isSubActive
+                      ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-gray-800',
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+        {platform === 'youtube' && (
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-gray-800">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              YT Tools:
+            </span>
+            {ytSubTabs.map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition',
+                    isSubActive
+                      ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-gray-800',
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+        {platform === 'facebook' && (
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-gray-800">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              FB Tools:
+            </span>
+            {fbSubTabs.map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition',
+                    isSubActive
+                      ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-gray-800',
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+        {platform === 'tiktok' && (
+          <div class="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-gray-800">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              TikTok Tools:
+            </span>
+            {ttSubTabs.map((sub) => {
+              const isSubActive = currentPath === sub.href;
+              return (
+                <a
+                  href={sub.href}
+                  aria-current={isSubActive ? 'page' : undefined}
+                  class:list={[
+                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition',
+                    isSubActive
+                      ? 'bg-pink-100 text-pink-700 dark:bg-pink-950/60 dark:text-pink-300'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-gray-800',
+                  ]}
+                >
+                  {sub.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </nav>
+    )
+  }
+
+  <form class="sss-form space-y-3" novalidate>
+    <div class="flex flex-col gap-2.5 sm:flex-row">
+      <div class="relative flex-1">
+        <input
+          type="text"
+          name="mediaInput"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder={placeholder}
+          aria-label={placeholder}
+          class="sss-input min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 pe-20 text-base text-slate-900 placeholder-slate-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-700 dark:bg-[#0B0F19] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:bg-[#0B0F19]"
+        />
+        <button
+          type="button"
+          class="sss-paste-btn absolute end-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-100 dark:border-gray-700 dark:bg-gray-800 dark:text-slate-200 dark:hover:bg-gray-700"
+        >
+          Paste
+        </button>
+        <button
+          type="button"
+          aria-label="Clear URL"
+          class="sss-clear-btn hidden absolute end-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 shadow-xs transition hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:border-gray-700 dark:bg-gray-800 dark:text-slate-300 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+        >
+          Clear &times;
+        </button>
+      </div>
+
+      <button
+        type="submit"
+        class="sss-submit-btn gradient-brand inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-base font-bold text-white shadow-md shadow-pink-600/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+      >
+        <svg class="sss-btn-icon h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" />
+        </svg>
+        <svg class="sss-btn-spinner hidden h-4 w-4 shrink-0 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5" />
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z" />
+        </svg>
+        <span class="sss-btn-text">{buttonLabel}</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs text-slate-500 dark:text-slate-400">
+      <p class="sss-mode-hint">
+        {
+          allowUsername
+            ? 'Supports public links and public @usernames (IG & Snap)'
+            : 'Supports public video, reel, and short links'
+        }
+      </p>
+      <span class="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        No Login Required &bull; No Watermark &bull; Public Accounts Only
+      </span>
+    </div>
+  </form>
+
+  <!-- Skeleton Loading Preview Card -->
+  <div class="sss-skeleton mt-4 hidden rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-gray-800 dark:bg-[#0B0F19]">
+    <div class="mb-3 flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+      <span class="h-2 w-2 animate-ping rounded-full bg-indigo-500"></span>
+      <span>Fetching public HD streams...</span>
+    </div>
+    <div class="flex animate-pulse flex-col gap-4 sm:flex-row">
+      <div class="h-32 w-full shrink-0 rounded-lg bg-slate-200 dark:bg-gray-800 sm:h-28 sm:w-44"></div>
+      <div class="flex-1 space-y-3 py-1">
+        <div class="h-4 w-3/4 rounded bg-slate-200 dark:bg-gray-800"></div>
+        <div class="h-3 w-1/3 rounded bg-slate-200 dark:bg-gray-800"></div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <div class="h-9 w-36 rounded-lg bg-slate-200 dark:bg-gray-800"></div>
+          <div class="h-9 w-28 rounded-lg bg-slate-200 dark:bg-gray-800"></div>
+          <div class="h-9 w-28 rounded-lg bg-slate-200 dark:bg-gray-800"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status / Error Message -->
+  <div
+    class="sss-status mt-4 hidden rounded-xl border px-4 py-3 text-sm"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Instant Preview Results Container -->
+  <div class="sss-results mt-4 hidden space-y-3"></div>
+</div>
+
+<script>
+  interface MediaVariant {
+    label: string;
+    quality?: string;
+    type?: string;
+    url: string;
+    directSave?: boolean;
+  }
+
+  interface MediaItem {
+    title?: string;
+    mediaType?: string;
+    quality?: string;
+    duration?: string;
+    thumbnail?: string | null;
+    downloadUrl?: string;
+    variants?: MediaVariant[];
+  }
+
+  declare global {
+    interface Window {
+      showSssToast?: (msg: string) => void;
+    }
+  }
+
+  document.querySelectorAll('.sss-downloader').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('.sss-form');
+    const input = root.querySelector<HTMLInputElement>('.sss-input');
+    const pasteBtn = root.querySelector<HTMLButtonElement>('.sss-paste-btn');
+    const clearBtn = root.querySelector<HTMLButtonElement>('.sss-clear-btn');
+    const submitBtn = root.querySelector<HTMLButtonElement>('.sss-submit-btn');
+    const btnIcon = root.querySelector<HTMLElement>('.sss-btn-icon');
+    const btnSpinner = root.querySelector<HTMLElement>('.sss-btn-spinner');
+    const btnText = root.querySelector<HTMLElement>('.sss-btn-text');
+    const skeletonBox = root.querySelector<HTMLElement>('.sss-skeleton');
+    const statusBox = root.querySelector<HTMLElement>('.sss-status');
+    const resultsBox = root.querySelector<HTMLElement>('.sss-results');
+
+    const platform = root.getAttribute('data-platform') || 'all';
+    const allowUsername = root.getAttribute('data-allow-username') === 'true';
+
+    if (!form || !input || !submitBtn || !btnText || !statusBox || !resultsBox || !skeletonBox) return;
+
+    const syncInputAction = () => {
+      const hasValue = input.value.trim().length > 0;
+      if (pasteBtn && clearBtn) {
+        pasteBtn.classList.toggle('hidden', hasValue);
+        clearBtn.classList.toggle('hidden', !hasValue);
+      }
+    };
+    syncInputAction();
+    input.addEventListener('input', syncInputAction);
+
+    const showStatus = (message: string, tone: 'info' | 'warn' | 'error' = 'info') => {
+      statusBox.classList.remove(
+        'hidden',
+        'border-rose-200',
+        'bg-rose-50',
+        'text-rose-800',
+        'dark:border-rose-900/60',
+        'dark:bg-rose-950/40',
+        'dark:text-rose-200',
+        'border-amber-200',
+        'bg-amber-50',
+        'text-amber-800',
+        'dark:border-amber-900/60',
+        'dark:bg-amber-950/40',
+        'dark:text-amber-200',
+        'border-indigo-200',
+        'bg-indigo-50',
+        'text-indigo-800',
+        'dark:border-indigo-900/60',
+        'dark:bg-indigo-950/40',
+        'dark:text-indigo-200'
+      );
+      if (tone === 'error') {
+        statusBox.classList.add(
+          'border-rose-200',
+          'bg-rose-50',
+          'text-rose-800',
+          'dark:border-rose-900/60',
+          'dark:bg-rose-950/40',
+          'dark:text-rose-200'
+        );
+      } else if (tone === 'warn') {
+        statusBox.classList.add(
+          'border-amber-200',
+          'bg-amber-50',
+          'text-amber-800',
+          'dark:border-amber-900/60',
+          'dark:bg-amber-950/40',
+          'dark:text-amber-200'
+        );
+      } else {
+        statusBox.classList.add(
+          'border-indigo-200',
+          'bg-indigo-50',
+          'text-indigo-800',
+          'dark:border-indigo-900/60',
+          'dark:bg-indigo-950/40',
+          'dark:text-indigo-200'
+        );
+      }
+      statusBox.textContent = message;
+    };
+
+    const clearOutput = () => {
+      statusBox.classList.add('hidden');
+      resultsBox.classList.add('hidden');
+      resultsBox.innerHTML = '';
+    };
+
+    pasteBtn?.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          input.value = text.trim();
+          syncInputAction();
+          input.focus();
+          window.showSssToast?.('Link pasted!');
+        }
+      } catch {
+        showStatus('Clipboard access denied by browser. Please paste manually (Ctrl+V).', 'warn');
+      }
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      input.value = '';
+      clearOutput();
+      syncInputAction();
+      input.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearOutput();
+
+      const rawValue = input.value.trim();
+      if (!rawValue) {
+        showStatus('Please paste a valid public link or @username first.', 'error');
+        input.focus();
+        return;
+      }
+
+      if (!allowUsername && !/^https?:\/\//i.test(rawValue)) {
+        showStatus('Please paste a full public URL starting with https://', 'error');
+        input.focus();
+        return;
+      }
+
+      const originalText = btnText.textContent;
+      submitBtn.setAttribute('disabled', 'true');
+      btnIcon?.classList.add('hidden');
+      btnSpinner?.classList.remove('hidden');
+      btnText.textContent = 'Fetching...';
+      skeletonBox.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/fetch-media', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            input: rawValue,
+            platform,
+            quality: '1080',
+            audioOnly: false,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        skeletonBox.classList.add('hidden');
+
+        if (!res.ok || !data.ok) {
+          showStatus(
+            data.error || 'Could not fetch media. Ensure the post or profile is public.',
+            'error'
+          );
+          return;
+        }
+
+        if (data.notice) {
+          showStatus(data.notice, 'warn');
+        }
+
+        if (!Array.isArray(data.items) || data.items.length === 0) {
+          showStatus('No downloadable public media was found for this input.', 'warn');
+          return;
+        }
+
+        resultsBox.classList.remove('hidden');
+        (data.items as MediaItem[]).forEach((item) => {
+          const card = document.createElement('div');
+          card.className =
+            'flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-gray-800 dark:bg-[#0B0F19] sm:flex-row';
+
+          // Thumbnail or stylized preview box
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className =
+            'relative flex h-48 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-900 dark:bg-gray-950 sm:h-36 sm:w-44';
+
+          if (item.thumbnail) {
+            const img = document.createElement('img');
+            img.src = item.thumbnail;
+            img.alt = item.title || 'Media preview';
+            img.referrerPolicy = 'no-referrer';
+            img.className = 'h-full w-full object-contain';
+            thumbWrap.appendChild(img);
+          } else {
+            const badge = document.createElement('div');
+            badge.className =
+              'gradient-brand flex h-full w-full flex-col items-center justify-center text-white';
+            badge.innerHTML =
+              '<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span class="mt-1 text-[11px] font-semibold uppercase tracking-wider">Ready</span>';
+            thumbWrap.appendChild(badge);
+          }
+
+          if (item.duration) {
+            const dur = document.createElement('span');
+            dur.className =
+              'absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 text-[11px] font-semibold text-white';
+            dur.textContent = item.duration;
+            thumbWrap.appendChild(dur);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'flex min-w-0 flex-1 flex-col justify-between gap-3';
+
+          const header = document.createElement('div');
+          const title = document.createElement('p');
+          title.className =
+            'line-clamp-2 font-heading text-sm font-bold text-slate-900 dark:text-white sm:text-base';
+          title.textContent = item.title || 'Ready to Download';
+          if (item.title) title.title = item.title;
+
+          const meta = document.createElement('p');
+          meta.className = 'mt-0.5 text-xs text-slate-500 dark:text-slate-400';
+          meta.textContent = `${(item.mediaType || 'video').toUpperCase()} • ${item.quality || '1080p HD'}`;
+
+          header.appendChild(title);
+          header.appendChild(meta);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex flex-wrap items-center gap-2';
+
+          const dlLoader = document.createElement('div');
+          dlLoader.className = 'hidden mt-2 space-y-1.5';
+          dlLoader.innerHTML =
+            '<div class="flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400"><svg class="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3.5"/><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"/></svg><span>Preparing &amp; saving file...</span></div><div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-gray-800"><div class="gradient-brand h-full w-2/3 animate-pulse rounded-full"></div></div>';
+
+          const variants: MediaVariant[] =
+            Array.isArray(item.variants) && item.variants.length > 0
+              ? item.variants
+              : [
+                  {
+                    label: `Download (${item.quality || '1080p HD'})`,
+                    url: item.downloadUrl || '#',
+                    type: item.mediaType || 'video',
+                  },
+                ];
+
+          variants.forEach((variant, idx) => {
+            const btn = document.createElement('a');
+            btn.className =
+              idx === 0
+                ? 'inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-600'
+                : 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-gray-700 dark:bg-gray-800 dark:text-slate-200 dark:hover:bg-gray-700';
+            btn.textContent = variant.label;
+            btn.href = variant.url || '#';
+
+            if (variant.url && variant.url !== '#') {
+              btn.rel = 'noopener noreferrer nofollow';
+              if (variant.directSave) {
+                btn.setAttribute('download', '');
+                btn.addEventListener('click', async (evt) => {
+                  evt.preventDefault();
+                  if (btn.dataset.downloading === 'true') return;
+                  btn.dataset.downloading = 'true';
+                  const origLabel = btn.textContent || variant.label;
+                  btn.textContent = 'Downloading...';
+                  btn.classList.add('opacity-70', 'pointer-events-none');
+                  dlLoader.classList.remove('hidden');
+                  window.showSssToast?.('Preparing file download...');
+
+                  try {
+                    const dlRes = await fetch(variant.url);
+                    if (!dlRes.ok) {
+                      const errPayload = await dlRes.json().catch(() => ({}));
+                      showStatus(
+                        errPayload.detail ||
+                          errPayload.error ||
+                          `Download failed (HTTP ${dlRes.status}). Please try again.`,
+                        'error'
+                      );
+                      return;
+                    }
+
+                    const cd = dlRes.headers.get('Content-Disposition') || '';
+                    const fnMatch = cd.match(/filename="?([^";]+)"?/i);
+                    const ext =
+                      variant.type === 'audio'
+                        ? 'm4a'
+                        : variant.type === 'image'
+                          ? 'jpg'
+                          : 'mp4';
+                    const filename = fnMatch?.[1] || `socialstorysaver.${ext}`;
+
+                    const blob = await dlRes.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const tempLink = document.createElement('a');
+                    tempLink.href = blobUrl;
+                    tempLink.download = filename;
+                    document.body.appendChild(tempLink);
+                    tempLink.click();
+                    tempLink.remove();
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+                    window.showSssToast?.('Download complete!');
+                  } catch {
+                    showStatus(
+                      'Download interrupted or timed out. Please try again or pick SD (720p).',
+                      'error'
+                    );
+                  } finally {
+                    btn.dataset.downloading = 'false';
+                    btn.textContent = origLabel;
+                    btn.classList.remove('opacity-70', 'pointer-events-none');
+                    dlLoader.classList.add('hidden');
+                  }
+                });
+              } else {
+                btn.target = '_blank';
+                btn.setAttribute('download', '');
+                btn.addEventListener('click', () => {
+                  window.showSssToast?.('Download started!');
+                });
+              }
+            } else {
+              btn.addEventListener('click', (evt) => {
+                evt.preventDefault();
+                window.showSssToast?.('Demo preview: connect Cobalt/yt-dlp API for live downloads.');
+              });
+            }
+
+            actions.appendChild(btn);
+          });
+
+          body.appendChild(header);
+          body.appendChild(actions);
+          body.appendChild(dlLoader);
+
+          card.appendChild(thumbWrap);
+          card.appendChild(body);
+          resultsBox.appendChild(card);
+        });
+      } catch {
+        skeletonBox.classList.add('hidden');
+        showStatus(
+          'Network error reaching /api/fetch-media. If running locally, use "npm run pages:dev" to test Cloudflare Functions.',
+          'error'
+        );
+      } finally {
+        submitBtn.removeAttribute('disabled');
+        btnIcon?.classList.remove('hidden');
+        btnSpinner?.classList.add('hidden');
+        btnText.textContent = originalText || 'Download';
+      }
+    });
+  });
+</script>

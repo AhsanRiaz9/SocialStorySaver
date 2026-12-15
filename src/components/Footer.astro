@@ -1,0 +1,205 @@
+---
+import BrandLogo from './BrandLogo.astro';
+
+const year = new Date().getFullYear();
+
+const igSnapLinks = [
+  { href: '/', label: 'All-in-One Story Saver' },
+  { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+  { href: '/instagram-story-viewer', label: 'Anonymous IG Story Viewer' },
+  { href: '/instagram-highlights-downloader', label: 'IG Highlights Downloader' },
+  { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
+  { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+  { href: '/snapchat-story-viewer', label: 'Snapchat Story Viewer' },
+  { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
+];
+
+const tiktokYtLinks = [
+  { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader' },
+  { href: '/tiktok-to-mp3', label: 'TikTok to MP3 Downloader' },
+  { href: '/tiktok-slideshow-downloader', label: 'TikTok Slideshow Downloader' },
+  { href: '/tiktok-story-downloader', label: 'TikTok Story Downloader' },
+  { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader' },
+  { href: '/youtube-shorts-to-mp4', label: 'YouTube Shorts to MP4' },
+  { href: '/youtube-shorts-to-mp3', label: 'YouTube Shorts to MP3' },
+];
+
+const fbCompanyLinks = [
+  { href: '/facebook-video-downloader', label: 'Facebook Video Downloader' },
+  { href: '/facebook-reels-downloader', label: 'Facebook Reels Downloader' },
+  { href: '/facebook-story-downloader', label: 'Facebook Story Downloader' },
+  { href: '/facebook-to-mp3', label: 'Facebook to MP3 Converter' },
+  { href: '/blog', label: 'Blog & How-To Guides' },
+  { href: '/how-it-works', label: 'How It Works' },
+  { href: '/faq', label: 'Help & FAQ' },
+  { href: '/about', label: 'About Us' },
+];
+
+const legalLinks = [
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms-of-service', label: 'Terms of Service' },
+  { href: '/dmca', label: 'DMCA & Copyright' },
+  { href: '/contact', label: 'Contact Us' },
+  { href: '/sitemap', label: 'HTML Sitemap' },
+];
+
+const languages = [
+  { href: '/', label: 'English' },
+  { href: '/es/', label: 'Español' },
+  { href: '/pt/', label: 'Português' },
+  { href: '/de/', label: 'Deutsch' },
+  { href: '/hi/', label: 'हिन्दी' },
+  { href: '/ur/', label: 'اردو' },
+  { href: '/ar/', label: 'العربية' },
+];
+---
+
+<!-- Pre-Footer Colorful Brand CTA Band -->
+<section dir="ltr" class="relative overflow-hidden bg-slate-950 px-4 py-12 sm:px-6">
+  <div
+    class="gradient-brand mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-3xl px-6 py-8 text-white shadow-xl shadow-indigo-950/40 sm:flex-row sm:items-center sm:px-10 sm:py-10"
+  >
+    <div class="max-w-xl">
+      <p class="text-xs font-bold uppercase tracking-widest text-white/85">
+        Fast &bull; Zero Pop-Ups &bull; 100% Free
+      </p>
+      <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+        Save Public Stories, Reels &amp; Shorts in Full HD
+      </h2>
+      <p class="mt-2 text-sm text-white/90">
+        No software installation, no account login, and no intrusive redirect ads—works on iPhone,
+        Android, Windows, and Mac.
+      </p>
+    </div>
+    <a
+      href="#top"
+      class="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-md transition hover:bg-slate-100 sm:w-auto"
+    >
+      <span>Paste a Link Now</span>
+      <span aria-hidden="true">&uarr;</span>
+    </a>
+  </div>
+</section>
+
+<!-- Modern Deep Navy SaaS Footer -->
+<footer dir="ltr" class="border-t border-slate-800/80 bg-[#0B0F19] text-slate-300">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
+    <div class="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="col-span-2 lg:col-span-4">
+        <a href="/" class="inline-flex items-center [&_span]:!text-white">
+          <BrandLogo size="sm" />
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+          All-in-one, browser-based downloader for publicly available social media stories, reels,
+          highlights, and short videos. Built for speed, privacy, and clean mobile UX.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-emerald-400">
+            Zero Pop-Ups
+          </span>
+          <span class="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-indigo-300">
+            1080p HD &amp; MP3
+          </span>
+          <span class="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-pink-300">
+            No Login Required
+          </span>
+        </div>
+
+        <p class="mt-5 text-xs leading-relaxed text-slate-500">
+          Disclaimer: SocialStorySaver is not affiliated with Instagram, TikTok, Meta, Snap Inc.,
+          or YouTube. Intended strictly for publicly available content and personal offline viewing.
+        </p>
+      </div>
+
+      <!-- Instagram & Snapchat -->
+      <div class="lg:col-span-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-white">
+          Instagram &amp; Snapchat
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            igSnapLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-slate-400 transition hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- TikTok & YouTube -->
+      <div class="lg:col-span-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-white">
+          TikTok &amp; YouTube Shorts
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            tiktokYtLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-slate-400 transition hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Facebook & Resources -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-white">
+          Facebook &amp; Guides
+        </h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            fbCompanyLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-slate-400 transition hover:text-white">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Language Bar + Legal Bar -->
+    <div class="mt-12 border-t border-slate-800/90 pt-8">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Languages:</span>
+          {
+            languages.map((lang) => (
+              <a
+                href={lang.href}
+                class="rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-indigo-500 hover:text-white"
+              >
+                {lang.label}
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400">
+          {
+            legalLinks.map((link) => (
+              <a href={link.href} class="transition hover:text-white">
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-between gap-2 border-t border-slate-800/60 pt-5 text-xs text-slate-500 sm:flex-row">
+        <p>&copy; {year} SocialStorySaver. All rights reserved.</p>
+        <p>Privacy-First &bull; Global Edge CDN &bull; Built with Astro + Cloudflare</p>
+      </div>
+    </div>
+  </div>
+</footer>

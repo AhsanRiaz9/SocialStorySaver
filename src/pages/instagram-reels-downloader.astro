@@ -1,0 +1,135 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Instagram Reels Downloader — Save IG Reels Without Watermark HD (SSS)';
+const description =
+  'Free Instagram Reels Downloader & Instagram Video Downloader (SSS). Save public IG Reels in 1080p HD MP4 or extract MP3 audio with zero pop-ups.';
+
+const seoItems = [
+  {
+    title: 'Clean Watermark-Free Reels',
+    body: 'Download public Instagram Reels in original 1080p Full HD MP4 without intrusive logos or overlays.',
+  },
+  {
+    title: 'Reels Audio to MP3',
+    body: 'Extract trending Reel audio and background tracks as clean MP3 files directly from the preview card.',
+  },
+  {
+    title: 'Supports Public Posts & Carousels',
+    body: 'Paste any public Instagram Reel, video post, or carousel link to download high-resolution media.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download Instagram Reels without watermark?',
+    answer:
+      'Open Instagram, tap Share -> Copy Link on any public Reel, paste the URL above, and click Download HD (1080p MP4).',
+  },
+  {
+    question: 'Can I save audio (MP3) from an Instagram Reel?',
+    answer:
+      'Yes. Click "Extract Audio (MP3)" on the preview card after fetching your Reel URL.',
+  },
+  {
+    question: 'Does it work for standard public Instagram videos and carousels?',
+    answer:
+      'Yes. Paste any public Instagram Reel, video post, or carousel link to save the MP4 or original photo files.',
+  },
+  {
+    question: 'What quality are downloaded Instagram Reels saved in?',
+    answer:
+      'Reels are saved in their highest available 1080p Full HD MP4 quality, with a lighter 720p SD option when available.',
+  },
+  {
+    question: 'How do I save Instagram Reels to iPhone Camera Roll without an app?',
+    answer:
+      'Open this page in iPhone Safari, paste the public Reel link, tap Download HD, and tap Share -> Save Video from Safari Downloads.',
+  },
+  {
+    question: 'Why did an Instagram Reel fail to download?',
+    answer:
+      'Reels from private accounts cannot be fetched. Make sure the Instagram account is set to Public and the link starts with https://www.instagram.com/.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Instagram Reels Downloader — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/instagram-reels-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/instagram-reels-downloader"
+  ogImage="/images/instagram-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Instagram Story Saver', href: '/instagram-story-saver' },
+    { label: 'Reels Downloader', href: '/instagram-reels-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-indigo-50/60 via-white to-white px-4 pb-12 pt-10 dark:from-indigo-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        No Watermark &bull; 1080p Full HD &bull; MP4 &amp; MP3
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Instagram <span class="gradient-brand-text">Reels &amp; Video Downloader</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Save public Instagram Reels and videos in 1080p Full HD MP4 without watermarks or app
+        installs.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="instagram"
+        allowUsername={false}
+        placeholder="Paste public Instagram Reel or Video URL..."
+        buttonLabel="Download Reel"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download Instagram Reels in HD" />
+  <VisualGuideFigure
+    src="/images/instagram-story-saver-guide.png"
+    alt="Instagram Reels Downloader guide showing 1080p Full HD MP4 and MP3 audio saving steps"
+    caption="Save public Instagram Reels in 1080p HD MP4 without watermarks or app installs."
+  />
+  <SeoContentSection
+    heading="Fast Instagram Reels & Video Downloader"
+    intro="Download public Instagram Reels and video posts in 1080p Full HD MP4 or MP3 audio on iPhone, Android, and desktop."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Instagram Reels" />
+  <RelatedLinks
+    heading="Related Instagram & Short Video Tools"
+    links={[
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+      { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark)' },
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

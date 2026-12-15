@@ -1,0 +1,20 @@
+# Copy this file to .dev.vars for local Cloudflare Pages Functions testing.
+# Never commit .dev.vars to version control.
+
+# By default, functions/api/fetch-media.js runs in Pure Cloudflare Worker mode
+# (Edge Cache + direct public page extraction) with zero external servers needed.
+
+# Optional: Set DEMO_MODE=true for offline UI preview cards without live network calls
+DEMO_MODE=false
+
+# Optional (Zero-Cost Failover): Comma-separated self-hosted yt-dlp endpoints
+# (e.g. Render / Oracle Cloud / local Python backend)
+YTDLP_API_URLS=
+YTDLP_API_KEY=
+
+# Optional: Self-hosted Cobalt Docker API
+COBALT_API_URL=
+COBALT_API_KEY=
+
+# Optional CORS restriction in production (e.g. https://socialstorysaver.com)
+ALLOWED_ORIGIN=*

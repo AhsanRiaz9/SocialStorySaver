@@ -1,0 +1,26 @@
+{
+  "name": "social-story-saver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "build:fast": "astro build",
+    "preview": "astro preview",
+    "pages:dev": "npm run build:fast && npx wrangler pages dev dist",
+    "test": "node --test tests/build-seo.test.mjs tests/audit-quality.test.mjs tests/i18n-schema.test.mjs tests/fetch-media.test.mjs tests/stream.test.mjs",
+    "test:regression": "node --test tests/regression-e2e.test.mjs",
+    "test:backend": "backend\\.venv\\Scripts\\python.exe -m unittest discover -s backend -p \"test_*.py\" -v"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "typescript": "^5.9.3"
+  }
+}

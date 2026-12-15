@@ -1,0 +1,135 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Anonymous Instagram Story Viewer — View & Save IG Stories Free (SSS)';
+const description =
+  'Free Anonymous Instagram Story Viewer by SocialStorySaver (SSS). View Instagram stories anonymously without an account and download public IG stories in 1080p HD.';
+
+const seoItems = [
+  {
+    title: 'Zero Viewer-List Footprint',
+    body: 'Browse active public Instagram Stories without logging in so your personal account never shows up on the creator’s viewer list.',
+  },
+  {
+    title: 'Download Stories in 1080p HD',
+    body: 'Save public Story photos and videos directly to your device while viewing them anonymously.',
+  },
+  {
+    title: 'Supports Public @Usernames',
+    body: 'No Story URL needed—simply enter the public @username to load active 24-hour stories.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Can I view Instagram stories anonymously without an account?',
+    answer:
+      'Yes. Enter any public Instagram @username or story URL above to view and download active stories anonymously with zero Instagram login required.',
+  },
+  {
+    question: 'Will the account owner know I watched their story?',
+    answer:
+      'No. Because SocialStorySaver never authenticates with your personal Instagram profile, your username never appears in their story viewer list.',
+  },
+  {
+    question: 'Can this IG story viewer open private accounts?',
+    answer:
+      'No. Only public Instagram profiles and publicly visible stories are supported.',
+  },
+  {
+    question: 'Can I save Instagram stories while viewing them anonymously?',
+    answer:
+      'Yes. Every active public story card includes Download HD (1080p MP4) or Download Photo buttons so you can save stories directly to your phone.',
+  },
+  {
+    question: 'Does this anonymous Instagram story viewer work on iPhone and Android?',
+    answer:
+      'Yes. It works natively in iOS Safari, Android Chrome, and desktop browsers with zero app downloads or Instagram login.',
+  },
+  {
+    question: 'Can I view and download Instagram Highlights anonymously too?',
+    answer:
+      'Yes. Paste any public Highlight link or @username here or on our Instagram Highlights Downloader page.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Anonymous Instagram Story Viewer — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/instagram-story-viewer',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/instagram-story-viewer"
+  ogImage="/images/instagram-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Instagram Story Saver', href: '/instagram-story-saver' },
+    { label: 'Anonymous Story Viewer', href: '/instagram-story-viewer' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-pink-50/60 via-white to-white px-4 pb-12 pt-10 dark:from-pink-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Anonymous IG Story Viewer &bull; No Account Needed
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Anonymous <span class="gradient-brand-text">Instagram Story Viewer</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        View public Instagram stories anonymously without logging in, and save any story photo or
+        1080p HD video directly to your device.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="instagram"
+        allowUsername={true}
+        placeholder="Enter public Instagram @username or story link..."
+        buttonLabel="View Stories"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to View Instagram Stories Anonymously" />
+  <VisualGuideFigure
+    src="/images/instagram-story-saver-guide.png"
+    alt="Anonymous Instagram Story Viewer guide showing how to watch and save IG stories without logging in"
+    caption="Watch and save public Instagram Stories anonymously in 1080p HD with zero login."
+  />
+  <SeoContentSection
+    heading="Why Use an Anonymous IG Story Viewer?"
+    intro="View active 24-hour public Instagram Stories privately in your browser and save any clip in HD."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Instagram Stories" />
+  <RelatedLinks
+    heading="Related Instagram Tools & Guides"
+    links={[
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+      { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
+      { href: '/blog/download-instagram-stories-without-them-knowing', label: 'Guide: Download IG Stories Anonymously' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

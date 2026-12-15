@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment / local secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Wrangler local state
+.wrangler/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Python backend artifacts
+__pycache__/
+*.py[cod]
+.venv/
+*.mp4

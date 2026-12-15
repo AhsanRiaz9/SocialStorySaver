@@ -1,0 +1,148 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'SSS TikTok Video Downloader Without Watermark — Save TikTok MP4 HD & MP3';
+const description =
+  'Free SSS TikTok Video Downloader without watermark. Save TikTok videos in 1080p MP4 HD, download TikTok stories online, or convert TikTok to MP3 audio on iPhone & Android.';
+
+const seoItems = [
+  {
+    title: 'Download TikTok Without Watermark',
+    body: 'Save public TikTok clips cleanly in original resolution without the bouncing username logo or end-screen overlay.',
+  },
+  {
+    title: 'TikTok MP4 HD & 4K Ready',
+    body: 'Fetch crisp 1080p Full HD or 720p SD MP4 files compatible with iPhone Photos, Android Gallery, CapCut, and desktop editors.',
+  },
+  {
+    title: 'TikTok to MP3 Audio Saver',
+    body: 'Extract clean MP3 background music, voiceovers, or trending TikTok sounds in one click directly from any public link.',
+  },
+  {
+    title: 'TikTok Story Downloader Online',
+    body: 'Paste the share link of any public 24-hour TikTok Story to save it before it expires.',
+  },
+  {
+    title: 'Save TikTok on iPhone (iOS Safari)',
+    body: 'Works natively in iOS Safari without installing shortcut packs or third-party App Store utilities.',
+  },
+  {
+    title: 'No Login & Zero Pop-Ups',
+    body: 'Unlike cluttered SSSTik clones, SocialStorySaver (SSS) never triggers pop-unders or asks for your TikTok account.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download TikTok videos without watermark?',
+    answer:
+      'Open TikTok, tap Share -> Copy Link on any public video, paste the URL into SocialStorySaver (SSS) above, and tap Download HD (1080p MP4) to save the clean video without the TikTok logo.',
+  },
+  {
+    question: 'How to save TikTok videos without watermark on iPhone (iOS)?',
+    answer:
+      'Open this TikTok downloader in Safari on your iPhone, paste the video link, and tap Download HD. Open the file from Safari Downloads and tap Share -> Save Video to store it in your iPhone Photos.',
+  },
+  {
+    question: 'Can I convert a TikTok video to MP3 audio online?',
+    answer:
+      'Yes. After pasting your TikTok URL and clicking Download, choose the "Extract Audio (MP3)" button on the instant preview card.',
+  },
+  {
+    question: 'Does this TikTok story downloader online support 1080p HD?',
+    answer:
+      'Yes. Whenever the original creator uploaded in 1080p Full HD, our extractor provides the highest available MP4 stream alongside a lighter 720p SD option.',
+  },
+  {
+    question: 'Can I download private TikTok videos or friends-only drafts?',
+    answer:
+      'No. SocialStorySaver only supports publicly accessible TikTok videos and public TikTok stories.',
+  },
+  {
+    question: 'Is there a daily limit on how many TikTok videos I can save?',
+    answer:
+      'No. You can save as many public TikTok MP4 and MP3 files as you need for personal viewing completely free.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'SSS TikTok Video Downloader Without Watermark — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/tiktok-video-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/tiktok-video-downloader"
+  ogImage="/images/tiktok-no-watermark-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'TikTok Video Downloader', href: '/tiktok-video-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-slate-100 via-white to-white px-4 pb-12 pt-10 dark:from-gray-900/60 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        SSS TikTok Saver &bull; No Watermark &bull; 1080p MP4 &amp; MP3
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        TikTok Video Downloader <span class="gradient-brand-text">Without Watermark</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Save public TikTok videos and TikTok stories in 1080p HD MP4 without watermarks, or
+        convert TikTok to MP3 audio online for free.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="tiktok"
+        allowUsername={false}
+        placeholder="Paste TikTok video or story URL (https://www.tiktok.com/...)..."
+        buttonLabel="Download TikTok"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Save Watermark-Free TikTok Videos" />
+  <VisualGuideFigure
+    src="/images/tiktok-no-watermark-guide.png"
+    alt="SSS TikTok Video Downloader without watermark showing 1080p MP4 and MP3 audio extraction steps"
+    caption="Download watermark-free TikTok videos in 1080p HD MP4 or extract MP3 audio on iPhone, Android, and desktop."
+  />
+  <SeoContentSection
+    heading="Why Use SSS TikTok Downloader Without Watermark?"
+    intro="Designed as a fast, zero-pop-up SSSTik alternative for saving clean TikTok MP4 HD clips and MP3 audio across mobile and desktop."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="TikTok Videos" />
+  <RelatedLinks
+    heading="More TikTok Tools, Guides & Video Downloaders"
+    links={[
+      { href: '/tiktok-to-mp3', label: 'TikTok to MP3 Audio & Sounds Downloader' },
+      { href: '/tiktok-slideshow-downloader', label: 'TikTok Photo Slideshow Downloader' },
+      { href: '/tiktok-story-downloader', label: 'TikTok Story Downloader Online' },
+      { href: '/blog/how-to-save-tiktok-without-watermark-iphone-android', label: 'Guide: Save TikTok Without Watermark on iPhone & Android' },
+      { href: '/blog/tiktok-slideshow-and-mp3-audio-guide', label: 'Guide: Download TikTok Slideshows & MP3 Sounds' },
+      { href: '/blog/clean-ssstik-sssinstagram-alternative-without-popups', label: 'Guide: Clean SSSTik Alternative Without Pop-Ups' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

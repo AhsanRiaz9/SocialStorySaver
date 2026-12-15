@@ -1,0 +1,146 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'SSS Snapchat Story Saver — Download Snap Stories & Spotlight Videos Free';
+const description =
+  'Free SSS Snapchat Story Saver. Download public Snapchat Spotlight videos without watermark and save public Snap stories online by @username or URL without an app.';
+
+const seoItems = [
+  {
+    title: 'Download Snapchat Spotlight Videos',
+    body: 'Paste any public Snapchat Spotlight share link to save clean MP4 clips in HD without installing a mobile app.',
+  },
+  {
+    title: 'Snapchat Public Profile Story Downloader',
+    body: 'Enter a creator’s public @username to view and download active public Snapchat Stories directly in your browser.',
+  },
+  {
+    title: 'Save Snap Stories Online Without App',
+    body: 'Works straight inside iPhone Safari, Android Chrome, and desktop browsers with zero third-party APK risks.',
+  },
+  {
+    title: 'Anonymous & Notification-Free',
+    body: 'Fetching public Spotlight clips or creator stories through SocialStorySaver never sends screenshot alerts.',
+  },
+  {
+    title: '1080p HD MP4 & Audio Extraction',
+    body: 'Save crisp vertical MP4 clips for offline viewing or extract MP3 audio tracks in one click.',
+  },
+  {
+    title: 'Public Creator Content Only',
+    body: 'Respects Snapchat privacy—only public creator profiles, public Stories, and Spotlight videos are supported.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download Snapchat Spotlight videos without watermark?',
+    answer:
+      'Open Spotlight in Snapchat, tap Share -> Copy Link, paste the URL into SocialStorySaver (SSS) above, and tap Download HD (1080p MP4).',
+  },
+  {
+    question: 'Does the creator get notified when I save a public Snapchat Story?',
+    answer:
+      'No. Because SocialStorySaver fetches public web media without logging into your Snapchat account, no screenshot or save notification is triggered.',
+  },
+  {
+    question: 'How can I save Snap stories online without an app using @username?',
+    answer:
+      'Type the public creator @username (for example @snapcreator) into the input box above and tap Fetch Snap Media to load active public stories.',
+  },
+  {
+    question: 'Can I download private friend Snaps or private chats?',
+    answer:
+      'No. Private friend Snaps, streaks, and private stories cannot be accessed. Only public creator profiles and Spotlight videos are supported.',
+  },
+  {
+    question: 'Does this Snapchat story saver work on iPhone (iOS) and Android?',
+    answer:
+      'Yes. Save MP4 videos directly in Safari on iPhone/iPad or Chrome on Android without any app install.',
+  },
+  {
+    question: 'What video format are saved Snapchat Spotlight clips in?',
+    answer:
+      'Downloaded Spotlight and Story videos are saved as standard MP4 files compatible with every phone gallery and video editor.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'SSS Snapchat Story Saver — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/snapchat-story-saver',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/snapchat-story-saver"
+  ogImage="/images/snapchat-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Snapchat Story Saver', href: '/snapchat-story-saver' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-amber-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-amber-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        SSS Snapchat Saver &bull; Public Stories &amp; Spotlight
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Snapchat <span class="gradient-brand-text">Story &amp; Spotlight</span> Saver
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download public Snapchat Spotlight videos and save public Snap stories online by URL or
+        @username without installing an app.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="snapchat"
+        allowUsername={true}
+        placeholder="Paste Snapchat Spotlight URL or public @username..."
+        buttonLabel="Fetch Snap Media"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Save Snapchat Stories & Spotlight Videos" />
+  <VisualGuideFigure
+    src="/images/snapchat-story-saver-guide.png"
+    alt="SSS Snapchat Story Saver guide showing public @username story and Spotlight MP4 downloads"
+    caption="Save public Snapchat creator stories by @username and download Spotlight videos in HD MP4."
+  />
+  <SeoContentSection
+    heading="Snapchat Public Profile & Spotlight Downloader"
+    intro="Save public Snapchat Spotlight clips and creator stories directly in your browser with zero pop-ups or app installs."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Snapchat Stories & Spotlight" />
+  <RelatedLinks
+    heading="Related Snapchat Tools & Guides"
+    links={[
+      { href: '/snapchat-story-viewer', label: 'Anonymous Snapchat Story Viewer' },
+      { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
+      { href: '/blog/how-to-download-snapchat-spotlight-videos-without-watermark', label: 'Guide: Download Spotlight Videos' },
+      { href: '/blog/how-to-view-public-snapchat-stories-anonymously-without-account', label: 'Guide: View Public Snap Stories Anonymously' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

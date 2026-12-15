@@ -1,0 +1,46 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="DMCA & Copyright Policy — SocialStorySaver"
+  description="Copyright compliance and DMCA notice instructions for SocialStorySaver."
+  canonicalPath="/dmca"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'DMCA & Copyright', href: '/dmca' },
+  ]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">DMCA &amp; Copyright Policy</h1>
+    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: February 2026</p>
+
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white">
+      <section>
+        <h2 class="text-lg font-semibold text-slate-900">1. No Hosted Media</h2>
+        <p class="mt-2">
+          SocialStorySaver does not host, cache, or store any user videos, photos, or audio files
+          on its servers. All downloads occur directly from the original third-party platform CDNs
+          for publicly accessible content.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-semibold text-slate-900">2. Reporting Copyright Concerns</h2>
+        <p class="mt-2">
+          We respect the intellectual property rights of creators and comply with the Digital
+          Millennium Copyright Act (DMCA). If you believe your work is being referenced
+          improperly or wish to request a domain/URL block on our extractor, please submit a
+          written notice via our <a href="/contact" class="text-indigo-600 hover:underline">Contact page</a>{' '}
+          including:
+        </p>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>Identification of the copyrighted work claimed to have been infringed.</li>
+          <li>The specific public URL(s) or profile handle you wish to have blocked.</li>
+          <li>Your contact information (name and email address).</li>
+          <li>A good-faith statement that the use is not authorized by the copyright owner.</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</MainLayout>

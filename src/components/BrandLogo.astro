@@ -1,0 +1,44 @@
+---
+export interface Props {
+  size?: 'sm' | 'md';
+}
+
+const { size = 'md' } = Astro.props;
+const iconDim = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8 sm:h-9 sm:w-9';
+const textSize = size === 'sm' ? 'text-base' : 'text-[15px] sm:text-xl';
+---
+
+<span class="inline-flex items-center gap-2 sm:gap-2.5 select-none">
+  <svg
+    class={`${iconDim} shrink-0 shadow-sm rounded-xl`}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="sss-brand-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4F46E5" />
+        <stop offset="55%" stop-color="#EC4899" />
+        <stop offset="100%" stop-color="#F97316" />
+      </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sss-brand-grad)" />
+    <path
+      d="M32 38V17.5C32 16.67 32.69 16.02 33.51 16.11C41.67 16.95 48 23.84 48 32.2C48 41.15 40.75 48.4 31.8 48.4C22.85 48.4 15.6 41.15 15.6 32.2C15.6 26.86 18.18 22.12 22.17 19.18"
+      stroke="#FFFFFF"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M24.5 31.5L32 39L39.5 31.5"
+      stroke="#FFFFFF"
+      stroke-width="4.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <span class={`${textSize} font-heading tracking-tight text-slate-900 dark:text-slate-50`}>
+    <span class="font-extrabold">Social</span><span class="font-medium">Story</span><span class="font-extrabold">Saver</span>
+  </span>
+</span>

@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const toolGroups = [
+  {
+    heading: 'Core & Instagram Tools',
+    links: [
+      { href: '/', label: 'All-in-One Story Saver & Video Downloader (SSS)' },
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+      { href: '/instagram-story-viewer', label: 'Anonymous Instagram Story Viewer' },
+      { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
+    ],
+  },
+  {
+    heading: 'Snapchat, TikTok, Facebook & YouTube Tools',
+    links: [
+      { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+      { href: '/snapchat-story-viewer', label: 'Snapchat Story Viewer' },
+      { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader Without Watermark' },
+      { href: '/tiktok-to-mp3', label: 'TikTok to MP3 Audio & Sounds Downloader' },
+      { href: '/tiktok-slideshow-downloader', label: 'TikTok Photo Slideshow Downloader' },
+      { href: '/tiktok-story-downloader', label: 'TikTok Story Downloader Online' },
+      { href: '/facebook-video-downloader', label: 'Facebook Video & Reels Downloader' },
+      { href: '/facebook-reels-downloader', label: 'Facebook Reels Downloader (No Watermark)' },
+      { href: '/facebook-story-downloader', label: 'Facebook Story Downloader (24h Saver)' },
+      { href: '/facebook-to-mp3', label: 'Facebook Video to MP3 Audio Converter' },
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD' },
+      { href: '/youtube-shorts-to-mp4', label: 'YouTube Shorts to MP4 (1080p HD Converter)' },
+      { href: '/youtube-shorts-to-mp3', label: 'YouTube Shorts to MP3 Audio Converter' },
+    ],
+  },
+  {
+    heading: 'Company, Help & Legal',
+    links: [
+      { href: '/about', label: 'About SocialStorySaver' },
+      { href: '/how-it-works', label: 'How It Works' },
+      { href: '/faq', label: 'Help & FAQ' },
+      { href: '/blog', label: 'Guides & Tutorials Hub' },
+      { href: '/contact', label: 'Contact Us' },
+      { href: '/privacy-policy', label: 'Privacy Policy' },
+      { href: '/terms-of-service', label: 'Terms of Service' },
+      { href: '/dmca', label: 'DMCA & Copyright Policy' },
+    ],
+  },
+];
+---
+
+<MainLayout
+  title="HTML Sitemap — SocialStorySaver (SSS) Complete Page Directory"
+  description="Browse every downloader tool, anonymous story viewer, tutorial guide, and legal page on SocialStorySaver (SSS)."
+  canonicalPath="/sitemap"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Sitemap', href: '/sitemap' },
+  ]}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      SocialStorySaver Sitemap
+    </h1>
+    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+      Complete directory of all downloader tools, guides, and support pages. XML sitemaps are also
+      available at{' '}
+      <a href="/sitemap-index.xml" class="text-indigo-600 hover:underline dark:text-indigo-400">
+        /sitemap-index.xml
+      </a>{' '}
+      and{' '}
+      <a href="/image-sitemap.xml" class="text-indigo-600 hover:underline dark:text-indigo-400">
+        /image-sitemap.xml
+      </a>
+      .
+    </p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        toolGroups.map((group) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-gray-800 dark:bg-gray-900">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">{group.heading}</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-gray-800 dark:bg-gray-900">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Blog Guides &amp; Tutorials</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            posts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.id}`}
+                  class="text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  {post.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+</MainLayout>

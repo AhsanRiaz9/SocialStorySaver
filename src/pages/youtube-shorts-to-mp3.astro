@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'YouTube Shorts to MP3 Converter — Extract YT Shorts Audio Online Free';
+const description =
+  'Convert YouTube Shorts to MP3/M4A audio online for free. Extract music, voiceovers, and soundbites from public YT Shorts on iPhone, Android, and PC with zero pop-ups.';
+
+const seoItems = [
+  {
+    title: 'One-Click YT Shorts Audio Extraction',
+    body: 'Paste any public YouTube Shorts URL and download the clean audio track without saving the full video file.',
+  },
+  {
+    title: 'High-Bitrate Clear Sound',
+    body: 'Preserves the original source audio quality from music clips, podcasts, tutorials, and trending Shorts sounds.',
+  },
+  {
+    title: 'Lightweight Files for Mobile & Desktop',
+    body: 'Audio-only downloads are tiny compared to 1080p video, saving storage space on iPhone and Android.',
+  },
+  {
+    title: 'No Software or Account Required',
+    body: 'Convert YouTube Shorts to audio straight inside Safari, Chrome, or desktop browsers—100% free and registration-free.',
+  },
+  {
+    title: 'Also Includes 1080p MP4 Video Options',
+    body: 'Need the full video too? Every preview card lets you choose between audio-only or HD MP4 in one place.',
+  },
+  {
+    title: 'Privacy-First & Zero Pop-Ups',
+    body: 'We do not store your download history or ambush you with fake download buttons and redirect pop-ups.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I convert a YouTube Short to MP3 audio online?',
+    answer:
+      'Tap Share -> Copy Link on any public YouTube Short, paste the URL into SocialStorySaver above, click "Extract Audio", and choose the Audio (MP3/M4A) button on the preview card.',
+  },
+  {
+    question: 'Can I extract audio from YouTube Shorts on iPhone and Android?',
+    answer:
+      'Yes. On iPhone Safari, the audio file saves to your Files app (Downloads folder). On Android Chrome, it saves directly to your Downloads/Audio library.',
+  },
+  {
+    question: 'Does this tool work for music clips and voiceovers in Shorts?',
+    answer:
+      'Yes. As long as the YouTube Short is publicly accessible, you can extract its audio track for personal offline listening.',
+  },
+  {
+    question: 'Why does the audio sometimes download as M4A instead of MP3?',
+    answer:
+      'YouTube natively streams high-efficiency AAC audio in M4A containers. Modern iOS, Android, Windows, and macOS players play M4A natively with better quality per megabyte than legacy MP3.',
+  },
+  {
+    question: 'Is converting YouTube Shorts to audio free?',
+    answer:
+      'Yes, SocialStorySaver is 100% free with no login, no subscription, and no software installation required.',
+  },
+  {
+    question: 'Can I also download the full video in 1080p MP4?',
+    answer:
+      'Yes. Use the HD MP4 button on the same preview card or visit our dedicated YouTube Shorts to MP4 Converter page.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'YouTube Shorts to MP3 Audio Converter — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/youtube-shorts-to-mp3',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/youtube-shorts-to-mp3"
+  ogImage="/images/youtube-shorts-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'YouTube Shorts Downloader', href: '/youtube-shorts-downloader' },
+    { label: 'YouTube Shorts to MP3', href: '/youtube-shorts-to-mp3' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-rose-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-rose-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        YT Shorts to MP3 &bull; Fast Audio Extractor
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        YouTube Shorts to <span class="gradient-brand-text">MP3 Audio</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Extract crisp audio from any public YouTube Short in seconds—free, browser-based, and
+        compatible with iPhone, Android, Windows, and Mac.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="youtube"
+        allowUsername={false}
+        placeholder="Paste YouTube Shorts link to extract audio..."
+        buttonLabel="Extract Audio"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Extract Audio from YouTube Shorts" />
+  <VisualGuideFigure
+    src="/images/youtube-shorts-downloader-guide.png"
+    alt="YouTube Shorts to MP3 audio extraction guide on SocialStorySaver"
+    caption="Paste a YouTube Shorts link and click Audio on the preview card to save lightweight audio files."
+  />
+  <SeoContentSection
+    heading="Fast YouTube Shorts Audio Downloader"
+    intro="Save soundbites, music clips, and educational Shorts as lightweight audio files without installing third-party apps."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="YouTube Shorts Audio" />
+  <RelatedLinks
+    heading="More YouTube Shorts & Audio Tools"
+    links={[
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD (Main Tool)' },
+      { href: '/youtube-shorts-to-mp4', label: 'YouTube Shorts to MP4 1080p Converter' },
+      { href: '/blog/how-to-save-youtube-shorts-to-gallery-iphone-android', label: 'Guide: Save YT Shorts to iPhone & Android Gallery' },
+      { href: '/blog/youtube-shorts-not-downloading-fixes', label: 'Fix: YouTube Shorts Not Downloading' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video & MP3 Downloader' },
+      { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

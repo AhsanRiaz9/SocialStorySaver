@@ -442,6 +442,27 @@ async def health() -> dict[str, Any]:
     return {"ok": True, "engine": "yt-dlp", "ffmpeg": HAS_FFMPEG}
 
 
+def _friendly_extract_error(raw_msg: str) -> str:
+    msg = (raw_msg or "").lower()
+    if "empty media response" in msg or ("instagram" in msg and ("login" in msg or "cookies" in msg)):
+        return (
+            "This Instagram post is private, age-restricted, photo-only, or requires login. "
+            "Only publicly accessible Instagram Reels and videos can be downloaded."
+        )
+    if "confirm you’re not a bot" in msg or "confirm you're not a bot" in msg or ("youtube" in msg and "cookies" in msg):
+        return (
+            "YouTube temporarily rate-limited this request. Please verify the Short is public and try again shortly."
+        )
+    if "private" in msg or "login" in msg or "cookies" in msg or "restricted" in msg:
+        return (
+            "This link is private, restricted, or requires logging in. "
+            "SocialStorySaver only supports publicly accessible posts."
+        )
+    if "unavailable" in msg or "not found" in msg or "404" in msg or "removed" in msg:
+        return "This video or story is no longer available, expired, or was deleted."
+    return "Could not extract downloadable public media from this link. Please verify the URL is public and try again."
+
+
 @app.post("/extract")
 async def extract_media(
     payload: ExtractRequest,
@@ -467,7 +488,7 @@ async def extract_media(
     except yt_dlp.utils.DownloadError as exc:
         raise HTTPException(
             status_code=422,
-            detail=f"Could not extract public media: {str(exc).splitlines()[0]}",
+            detail=_friendly_extract_error(str(exc)),
         ) from exc
     except Exception as exc:
         raise HTTPException(

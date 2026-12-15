@@ -455,6 +455,53 @@ const ttSubTabs = [
         return;
       }
 
+      if (/^https?:\/\//i.test(rawValue)) {
+        let parsedHost = '';
+        try {
+          parsedHost = new URL(rawValue).hostname.toLowerCase();
+        } catch {
+          showStatus('Invalid URL format. Please paste a full https:// link.', 'error');
+          input.focus();
+          return;
+        }
+
+        const detectClientPlatform = (h: string): string => {
+          if (h === 'instagram.com' || h.endsWith('.instagram.com') || h === 'instagr.am' || h.endsWith('.instagr.am')) return 'instagram';
+          if (h === 'tiktok.com' || h.endsWith('.tiktok.com')) return 'tiktok';
+          if (h === 'facebook.com' || h.endsWith('.facebook.com') || h === 'fb.watch' || h.endsWith('.fb.watch') || h === 'fb.com' || h.endsWith('.fb.com')) return 'facebook';
+          if (h === 'snapchat.com' || h.endsWith('.snapchat.com')) return 'snapchat';
+          if (h === 'youtube.com' || h.endsWith('.youtube.com') || h === 'youtu.be' || h.endsWith('.youtu.be')) return 'youtube';
+          return 'unknown';
+        };
+
+        const labels: Record<string, string> = {
+          instagram: 'Instagram',
+          tiktok: 'TikTok',
+          facebook: 'Facebook',
+          snapchat: 'Snapchat',
+          youtube: 'YouTube',
+        };
+
+        const detected = detectClientPlatform(parsedHost);
+        if (detected === 'unknown') {
+          showStatus(
+            'Unsupported domain. Supported platforms: Instagram, TikTok, Facebook, Snapchat, and YouTube.',
+            'error'
+          );
+          input.focus();
+          return;
+        }
+
+        if (platform !== 'all' && labels[platform] && detected !== platform) {
+          showStatus(
+            `This looks like a ${labels[detected]} link. Please paste a ${labels[platform]} link here, or switch to the ${labels[detected]} tab above.`,
+            'error'
+          );
+          input.focus();
+          return;
+        }
+      }
+
       const originalText = btnText.textContent;
       submitBtn.setAttribute('disabled', 'true');
       btnIcon?.classList.add('hidden');

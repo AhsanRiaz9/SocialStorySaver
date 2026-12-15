@@ -55,6 +55,13 @@ describe('Input validation & SSRF protection', () => {
     const ig = parseUserInput('https://www.instagram.com/reel/DLU_pe9P9dc/', 'all');
     assert.equal(ig.mode, 'url');
     assert.equal(ig.platform, 'instagram');
+
+    // Cross-platform mismatch must be rejected on platform-specific tool pages
+    const ytWithIg = parseUserInput('https://www.instagram.com/reel/DLU_pe9P9dc/', 'youtube');
+    assert.match(ytWithIg.error || '', /Instagram.*YouTube/i);
+
+    const fbWithTt = parseUserInput('https://www.tiktok.com/@user/video/123', 'facebook');
+    assert.match(fbWithTt.error || '', /TikTok.*Facebook/i);
   });
 
   it('normalizes @username inputs for Instagram and Snapchat', () => {

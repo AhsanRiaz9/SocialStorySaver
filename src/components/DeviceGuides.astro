@@ -1,0 +1,60 @@
+---
+export interface Props {
+  platformLabel?: string;
+}
+
+const { platformLabel = 'Stories & Videos' } = Astro.props;
+
+const devices = [
+  {
+    badge: 'iOS Safari',
+    badgeClass: 'bg-pink-50 text-pink-700 border-pink-200 dark:bg-pink-950/50 dark:text-pink-300 dark:border-pink-900/60',
+    name: 'iPhone & iPad (iOS Safari)',
+    steps:
+      'Open Safari, paste the public link or @username above, and tap Download HD (1080p MP4). Tap the Downloads icon in Safari’s address bar, open the clip, and choose Share -> Save Video to store it in Photos.',
+  },
+  {
+    badge: 'Android Chrome',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900/60',
+    name: 'Android (Google Chrome)',
+    steps:
+      'Tap the 1-click Paste button in Chrome, click Download, and press the green Download HD button. Android saves the MP4 or image directly into your Downloads folder and Gallery automatically.',
+  },
+  {
+    badge: 'Windows & macOS',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-900/60',
+    name: 'PC & Mac (Desktop Browsers)',
+    steps:
+      'Paste any public story, highlight, or reel link in Chrome, Edge, Firefox, or Safari and select 1080p Full HD MP4 or Audio (MP3 / M4A). Files save directly to your computer’s Downloads folder with zero extensions needed.',
+  },
+];
+---
+
+<section class="bg-white py-14 dark:bg-[#0B0F19]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="text-center">
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        How to Save {platformLabel} on Any Device
+      </h2>
+      <p class="mx-auto mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+        No Login Required &bull; No Watermark &bull; Only Public Accounts Supported
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-6 md:grid-cols-3">
+      {
+        devices.map((device) => (
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 shadow-xs transition hover:border-indigo-300 hover:bg-white hover:shadow-md dark:border-gray-800 dark:bg-gray-900/70 dark:hover:border-indigo-700 dark:hover:bg-gray-900">
+            <span class={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${device.badgeClass}`}>
+              {device.badge}
+            </span>
+            <h3 class="mt-3 text-base font-bold text-slate-900 dark:text-white">{device.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {device.steps}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

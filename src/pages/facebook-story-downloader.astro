@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Facebook Story Downloader — Save Public FB Stories Online Before 24 Hours';
+const description =
+  'Download public Facebook Stories in HD MP4 or JPG online before they disappear after 24 hours. Free, anonymous, no login required on iPhone, Android, and PC.';
+
+const seoItems = [
+  {
+    title: 'Save Facebook Stories Before 24 Hours',
+    body: 'Archive public Page and creator Facebook Stories permanently to your phone gallery or desktop before they expire.',
+  },
+  {
+    title: 'Original HD Video & Music Preserved',
+    body: 'Download video stories in clean MP4 with sound intact, or save photo stories at full resolution.',
+  },
+  {
+    title: 'No Facebook Login Required',
+    body: 'Never share your Facebook password. Only publicly shared Facebook Story links are fetched.',
+  },
+  {
+    title: '100% Browser-Based on Mobile & PC',
+    body: 'Works directly in Safari, Chrome, Edge, and Firefox without installing risky third-party apps.',
+  },
+  {
+    title: 'Zero Pop-Ups & Fast Preview',
+    body: 'See the story thumbnail and download options immediately without redirect tabs.',
+  },
+  {
+    title: 'All-in-One Facebook Toolkit',
+    body: 'Switch seamlessly between FB Stories, FB Reels, Watch videos, and FB to MP3 from one clean interface.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download a Facebook Story before it disappears in 24 hours?',
+    answer:
+      'Open the public Facebook Story, tap the three dots (...) or Share icon -> Copy link, paste it into the box above, and tap Download Story to save the HD MP4 or photo.',
+  },
+  {
+    question: 'Can I download Friends-only or private Facebook Stories?',
+    answer:
+      'No. Only publicly posted Facebook Stories from public Pages or public profiles can be accessed without signing in.',
+  },
+  {
+    question: 'Does the creator know if I save their public Facebook Story?',
+    answer:
+      'No. SocialStorySaver does not log into your Facebook account, so no download notification is ever sent.',
+  },
+  {
+    question: 'Can I save Facebook Stories with music on iPhone and Android?',
+    answer:
+      'Yes. Video stories include their original audio track in the downloaded MP4 file.',
+  },
+  {
+    question: 'Is this Facebook Story Saver free to use?',
+    answer:
+      'Yes, 100% free with unlimited downloads of publicly available stories for personal offline viewing.',
+  },
+  {
+    question: 'What if the Facebook Story link says unavailable?',
+    answer:
+      'The story may have already expired past 24 hours, been deleted by the creator, or restricted to Friends only.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Facebook Story Downloader — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/facebook-story-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/facebook-story-downloader"
+  ogImage="/images/facebook-video-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Facebook Video Downloader', href: '/facebook-video-downloader' },
+    { label: 'Facebook Story Downloader', href: '/facebook-story-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-blue-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-blue-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        FB Story Saver &bull; Public Stories &bull; No Login
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Facebook Story <span class="gradient-brand-text">Downloader Online</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Save public Facebook Stories in HD MP4 or JPG before they expire in 24 hours—anonymous,
+        browser-based, and free.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="facebook"
+        allowUsername={false}
+        placeholder="Paste public Facebook Story link..."
+        buttonLabel="Download Story"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Save a Facebook Story Online" />
+  <VisualGuideFigure
+    src="/images/facebook-video-downloader-guide.png"
+    alt="Facebook Story Downloader workflow showing 24-hour story saving"
+    caption="Save public Facebook Stories with music to iPhone Photos, Android Gallery, or PC before they expire."
+  />
+  <SeoContentSection
+    heading="Save Public Facebook Stories in HD"
+    intro="Keep public creator and Page stories saved offline without logging in or installing browser extensions."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Facebook Stories" />
+  <RelatedLinks
+    heading="More Facebook & Story Saver Tools"
+    links={[
+      { href: '/facebook-video-downloader', label: 'Facebook Video Downloader HD (Main Tool)' },
+      { href: '/facebook-reels-downloader', label: 'Facebook Reels Downloader (No Watermark)' },
+      { href: '/facebook-to-mp3', label: 'Facebook Video to MP3 Converter' },
+      { href: '/blog/how-to-download-facebook-stories-before-24-hours', label: 'Guide: Download FB Stories Before 24 Hours' },
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver (Anonymous)' },
+      { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

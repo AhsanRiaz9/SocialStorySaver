@@ -1,0 +1,55 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+---
+
+<MainLayout
+  title="Page Not Found (404) — SocialStorySaver (SSS)"
+  description="The page you are looking for could not be found. Choose a SocialStorySaver downloader tool below."
+  canonicalPath="/404"
+  noindex={true}
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: '404 Not Found', href: '/404' },
+  ]}
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+    <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+      404 &bull; Page Not Found
+    </span>
+    <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      Oops! This page doesn&rsquo;t exist.
+    </h1>
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
+      The link may have moved or expired. Jump straight back into any of our free, zero-pop-up
+      social media story and video downloaders below.
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="gradient-brand inline-flex items-center rounded-xl px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
+      >
+        Back to Story Saver Home &rarr;
+      </a>
+      <a
+        href="/blog"
+        class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-gray-700 dark:bg-gray-900 dark:text-slate-200 dark:hover:bg-gray-800"
+      >
+        Browse Guides
+      </a>
+    </div>
+  </section>
+
+  <RelatedLinks
+    heading="Popular SocialStorySaver (SSS) Tools"
+    links={[
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Downloader (No Watermark)' },
+      { href: '/facebook-video-downloader', label: 'Facebook Video & Reels Downloader' },
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD' },
+      { href: '/snapchat-story-saver', label: 'Snapchat Story & Spotlight Saver' },
+      { href: '/instagram-story-viewer', label: 'Anonymous Instagram Story Viewer' },
+    ]}
+  />
+</MainLayout>

@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  buildBreadcrumbSchema,
+  normalizeCanonicalUrl,
+  type BreadcrumbItem,
+} from '../utils/schema';
+import {
+  getHreflangLinks,
+  LOCALE_META,
+  stripLocalePrefix,
+  type Locale,
+} from '../data/i18n';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  lang?: Locale;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  lang,
+  ogType = 'website',
+  ogImage = '/images/story-saver-hero-preview.png',
+  breadcrumbs,
+  schema,
+  noindex = false,
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://socialstorysaver.com';
+const canonicalUrl = normalizeCanonicalUrl(canonicalPath, siteOrigin);
+const resolvedLang: Locale = lang || stripLocalePrefix(canonicalPath).locale;
+const localeMeta = LOCALE_META[resolvedLang];
+const hreflangLinks = noindex ? [] : getHreflangLinks(canonicalPath, siteOrigin);
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+
+const baseSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const schemas =
+  breadcrumbs && breadcrumbs.length > 0
+    ? [...baseSchemas, buildBreadcrumbSchema(breadcrumbs, siteOrigin)]
+    : baseSchemas;
+---
+
+<!doctype html>
+<html lang={localeMeta.code} dir={localeMeta.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      hreflangLinks.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Google Fonts: Plus Jakarta Sans (700, 800) + Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Zero-flash Dark Mode initializer -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('sss-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content={localeMeta.ogLocale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="SocialStorySaver" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- JSON-LD Structured Data -->
+    {
+      schemas.map((item) => (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(item)}
+        />
+      ))
+    }
+  </head>
+  <body id="top" class="min-h-screen flex flex-col">
+    <Header locale={resolvedLang} />
+    {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Global Toast Notification -->
+    <div
+      id="sss-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 translate-y-4 items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-white opacity-0 shadow-lg shadow-emerald-950/20 transition-all duration-200 sm:text-sm"
+    >
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path
+          fill-rule="evenodd"
+          d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.3a1 1 0 0 1-1.42 0l-3.75-3.78a1 1 0 1 1 1.42-1.408l3.04 3.065 6.54-6.585a1 1 0 0 1 1.414-.006Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      <span id="sss-toast-text">Done!</span>
+    </div>
+
+    <script is:inline>
+      window.showSssToast = (msg) => {
+        const toast = document.getElementById('sss-toast');
+        const text = document.getElementById('sss-toast-text');
+        if (!toast || !text) return;
+        text.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(window.__sssToastTimer);
+        window.__sssToastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      };
+    </script>
+  </body>
+</html>

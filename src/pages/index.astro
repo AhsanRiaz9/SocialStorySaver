@@ -1,0 +1,200 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FeaturesGrid from '../components/FeaturesGrid.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas, buildWebsiteSchemas } from '../utils/schema';
+
+const title = 'Story Saver — Free Instagram Story Downloader & Social Video Saver (SSS)';
+const description =
+  'Free online Story Saver & SocialStorySaver (SSS). Download Instagram Stories, Highlights, and Reels in 1080p HD, plus watermark-free TikTok, Facebook, Snapchat & YT Shorts. No login required.';
+
+const seoItems = [
+  {
+    title: 'Instagram Story Downloader & Viewer',
+    body: 'Use our Insta Story Saver to view and download Instagram Stories anonymously by link or public @username with zero login.',
+  },
+  {
+    title: 'Save Instagram Story With Music (1080p HD)',
+    body: 'Download Instagram Story videos and Highlights in 1080p Full HD MP4 while keeping their original background music.',
+  },
+  {
+    title: 'TikTok & Reels Without Watermark',
+    body: 'Save TikTok videos, Instagram Reels, and YouTube Shorts in clean MP4 without watermarks or extract MP3 audio.',
+  },
+  {
+    title: 'Instagram Profile Picture & Highlights',
+    body: 'Save public Instagram Highlights directly to your gallery or fetch public media assets in full original resolution.',
+  },
+  {
+    title: 'Facebook & Snapchat Story Saver',
+    body: 'Download public 24-hour Facebook Stories, FB Reels, and Snapchat Spotlight videos before they expire.',
+  },
+  {
+    title: 'Fast Edge CDN & Zero Pop-Ups',
+    body: 'Built on Astro + Cloudflare Pages for sub-second load times and clean mobile usability without pop-unders.',
+  },
+];
+
+const platformCards = [
+  {
+    href: '/instagram-story-saver',
+    title: 'Instagram Story Saver',
+    desc: 'Save public IG stories, highlights with music, and reels anonymously by link or @username.',
+  },
+  {
+    href: '/instagram-story-viewer',
+    title: 'Anonymous IG Story Viewer',
+    desc: 'View and download public Instagram Stories anonymously without an account.',
+  },
+  {
+    href: '/instagram-highlights-downloader',
+    title: 'IG Highlights Downloader',
+    desc: 'Save Instagram Highlights with original music directly to your phone gallery.',
+  },
+  {
+    href: '/instagram-reels-downloader',
+    title: 'Instagram Reels Downloader',
+    desc: 'Download Instagram Reels in 1080p HD MP4 without watermarks.',
+  },
+  {
+    href: '/tiktok-video-downloader',
+    title: 'TikTok Downloader (No Watermark)',
+    desc: 'Download watermark-free TikTok videos in 1080p MP4 or extract crisp MP3 audio.',
+  },
+  {
+    href: '/facebook-video-downloader',
+    title: 'Facebook Video & Reels Saver',
+    desc: 'Save public Facebook Reels, Watch videos, and 24-hour stories in HD.',
+  },
+  {
+    href: '/snapchat-story-saver',
+    title: 'Snapchat Story & Spotlight Saver',
+    desc: 'Download public Snapchat Spotlight videos and creator stories without an app.',
+  },
+  {
+    href: '/youtube-shorts-downloader',
+    title: 'YouTube Shorts Downloader',
+    desc: 'Save vertical YT Shorts directly to your phone or desktop gallery as MP4.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What does SSS stand for on SocialStorySaver?',
+    answer:
+      'SSS stands for SocialStorySaver—an all-in-one, free online Story Saver and social video downloader supporting Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts with zero pop-up ads.',
+  },
+  {
+    question: 'Is this Story Saver free with no login required?',
+    answer:
+      'Yes. SocialStorySaver is 100% free, requires no Instagram or TikTok login, adds no watermarks, and avoids pop-unders or forced redirects.',
+  },
+  {
+    question: 'How do I download Instagram Stories without them knowing?',
+    answer:
+      'Paste the public Instagram Story URL or creator @username into the box above and click Download. Because no personal account logs in, your view stays completely anonymous.',
+  },
+  {
+    question: 'Can I download stories from private accounts?',
+    answer:
+      'No. Only public accounts and publicly accessible stories, highlights, and videos are supported.',
+  },
+  {
+    question: 'Does this free Story Saver work on iPhone (iOS) and Android Chrome?',
+    answer:
+      'Yes. Use Safari on iPhone/iPad or Google Chrome on Android to save 1080p HD MP4 videos directly to your Files or Gallery without installing any app.',
+  },
+  {
+    question: 'Can I save Instagram Highlights with music in Full HD?',
+    answer:
+      'Yes. Enter the public @username or Highlight URL in our Story Saver or open our Instagram Highlights Downloader to save slides in 1080p HD with original audio.',
+  },
+  {
+    question: 'Can I download TikTok videos and Reels without watermark?',
+    answer:
+      'Yes. Paste any public TikTok or Instagram Reel link above to save a clean watermark-free MP4 or extract MP3 audio.',
+  },
+];
+
+const schemas = [
+  ...buildWebsiteSchemas(),
+  ...buildToolSchemas({
+    name: 'Story Saver — SocialStorySaver (SSS) Video & Story Downloader',
+    description,
+    url: 'https://socialstorysaver.com/',
+    faqs,
+  }),
+];
+---
+
+<MainLayout title={title} description={description} canonicalPath="/" schema={schemas}>
+  <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-indigo-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        SSS &bull; No Login Required &bull; No Watermark &bull; 1080p HD
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Free Online <span class="gradient-brand-text">Story Saver</span> &amp; Video Downloader
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        SocialStorySaver (SSS) lets you download public Instagram Stories, Highlights, and Reels,
+        plus watermark-free TikToks, Facebook Reels, Snapchat Spotlight clips, and YouTube Shorts.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="all"
+        allowUsername={true}
+        placeholder="Paste video or story link, or enter @username..."
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <!-- Multi-Platform Silo Directory -->
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <h2 class="text-center text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
+      Dedicated Story Saver &amp; Video Downloader Tools
+    </h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        platformCards.map((card) => (
+          <a
+            href={card.href}
+            class="group rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-xs transition hover:border-pink-300 hover:bg-white hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-pink-700 dark:hover:bg-gray-900"
+          >
+            <h3 class="font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-pink-400">
+              {card.title} &rarr;
+            </h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{card.desc}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <HowToSteps />
+  <VisualGuideFigure
+    src="/images/story-saver-hero-preview.png"
+    alt="SocialStorySaver (SSS) free online story saver interface showing 3-step copy, paste, and 1080p HD MP4 download workflow"
+    caption="Visual workflow: Copy any public story or video link, paste into SocialStorySaver (SSS), and download in 1080p HD MP4 or MP3."
+  />
+  <SeoContentSection
+    heading="All-in-One Story Saver & Social Video Downloader (SSS)"
+    intro="Everything you need to download public Instagram Stories, Highlights, Reels, TikToks without watermark, Facebook videos, Snapchat Spotlight, and YouTube Shorts from one clean interface."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Stories & Reels" />
+  <FeaturesGrid />
+  <FaqSection items={faqs} />
+</MainLayout>

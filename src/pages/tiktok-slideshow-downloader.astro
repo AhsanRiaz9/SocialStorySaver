@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'TikTok Slideshow Downloader — Save TikTok Photo Mode Without Watermark';
+const description =
+  'Download TikTok Photo Mode slideshows and carousels without watermark in HD JPG or MP4 online. Save TikTok slideshow images and audio free on iPhone, Android, and PC.';
+
+const seoItems = [
+  {
+    title: 'Download TikTok Photo Mode Cleanly',
+    body: 'Save public TikTok slideshow posts without the bouncing TikTok logo or username overlay.',
+  },
+  {
+    title: 'Original High-Resolution Media',
+    body: 'Preserves sharp image clarity and crisp audio so slides look great in your phone gallery.',
+  },
+  {
+    title: 'Includes Slideshow Background Audio',
+    body: 'Grab the accompanying TikTok sound in MP3/M4A right from the same preview card.',
+  },
+  {
+    title: 'Works on iOS Safari & Android Chrome',
+    body: 'No third-party APK, iOS shortcut pack, or browser extension needed—just paste and save.',
+  },
+  {
+    title: 'Supports Short Links (vm.tiktok.com)',
+    body: 'Paste any public slideshow link copied directly from the TikTok app Share menu.',
+  },
+  {
+    title: 'Zero Pop-Ups & No Login',
+    body: 'Fast, clean experience without intrusive redirects or account sign-in walls.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download a TikTok Photo Slideshow without watermark?',
+    answer:
+      'Open the TikTok Photo Mode slideshow, tap Share -> Copy Link, paste the URL into SocialStorySaver above, and click Download Slideshow to save the clean media.',
+  },
+  {
+    question: 'Can I save TikTok slideshows on iPhone (iOS)?',
+    answer:
+      'Yes. Open SocialStorySaver in Safari, paste the slideshow link, and save the downloaded files to your Photos app from Safari Downloads.',
+  },
+  {
+    question: 'Can I also download the music used in a TikTok slideshow?',
+    answer:
+      'Yes. Use the Audio option on the preview card or visit our TikTok to MP3 Downloader page.',
+  },
+  {
+    question: 'Does it work if the creator disabled TikTok downloads?',
+    answer:
+      'Yes, provided the TikTok account and slideshow post are set to Public.',
+  },
+  {
+    question: 'Are private TikTok photo slideshows supported?',
+    answer:
+      'No. Only publicly shared TikTok posts can be fetched without signing in.',
+  },
+  {
+    question: 'Is there any watermark added to downloaded slides?',
+    answer:
+      'No. SocialStorySaver never adds any watermark or branding to your saved files.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'TikTok Slideshow Downloader — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/tiktok-slideshow-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/tiktok-slideshow-downloader"
+  ogImage="/images/tiktok-no-watermark-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'TikTok Video Downloader', href: '/tiktok-video-downloader' },
+    { label: 'TikTok Slideshow Downloader', href: '/tiktok-slideshow-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-slate-100 via-white to-white px-4 pb-12 pt-10 dark:from-gray-900/60 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        TikTok Photo Mode &bull; No Watermark &bull; HD
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        TikTok Slideshow <span class="gradient-brand-text">Downloader</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Save public TikTok Photo Mode slideshows and their background audio cleanly without
+        watermarks on iPhone, Android, and PC.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="tiktok"
+        allowUsername={false}
+        placeholder="Paste TikTok Photo Slideshow link..."
+        buttonLabel="Download Slideshow"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Save TikTok Photo Slideshows" />
+  <VisualGuideFigure
+    src="/images/tiktok-no-watermark-guide.png"
+    alt="TikTok Photo Slideshow Downloader without watermark guide"
+    caption="Paste any public TikTok Photo Mode link to save watermark-free slides and audio."
+  />
+  <SeoContentSection
+    heading="Clean TikTok Photo Mode & Carousel Saver"
+    intro="Download public TikTok photo carousels and slideshows directly in your browser without app installs or pop-ups."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="TikTok Slideshows" />
+  <RelatedLinks
+    heading="More TikTok Tools & Guides"
+    links={[
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark HD)' },
+      { href: '/tiktok-to-mp3', label: 'TikTok to MP3 Audio Downloader' },
+      { href: '/tiktok-story-downloader', label: 'TikTok Story Downloader Online' },
+      { href: '/blog/tiktok-slideshow-and-mp3-audio-guide', label: 'Guide: Download TikTok Slideshows & MP3 Sounds' },
+      { href: '/blog/how-to-save-tiktok-without-watermark-iphone-android', label: 'Guide: Save TikTok Without Watermark on iPhone & Android' },
+      { href: '/instagram-story-saver', label: 'Instagram Story & Carousel Saver' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

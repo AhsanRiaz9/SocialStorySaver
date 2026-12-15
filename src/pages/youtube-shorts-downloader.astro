@@ -1,0 +1,148 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'SSS YouTube Shorts Downloader — Save YT Shorts to MP4 HD & MP3 Free';
+const description =
+  'Free SSS YouTube Shorts Downloader. Save YT Shorts videos in 1080p HD MP4 directly to your phone gallery or convert YouTube Shorts to MP3 audio online with zero pop-ups.';
+
+const seoItems = [
+  {
+    title: 'Save YT Shorts HD (1080p MP4)',
+    body: 'Download vertical YouTube Shorts videos in crisp 1080p Full HD or 720p MP4 ready for offline playback.',
+  },
+  {
+    title: 'Download YouTube Shorts to Gallery',
+    body: 'Save Shorts straight to your iPhone Photos app or Android Gallery without installing risky third-party apps.',
+  },
+  {
+    title: 'YT Shorts to MP3 Audio Converter',
+    body: 'Extract clean MP3 audio from music clips, tutorials, and soundbites with one click on the preview card.',
+  },
+  {
+    title: 'Supports youtube.com/shorts & youtu.be',
+    body: 'Works seamlessly with standard YouTube Shorts URLs, mobile share links, and youtu.be short links.',
+  },
+  {
+    title: 'Zero Pop-Ups & Instant Preview',
+    body: 'See the Short title, duration, and quality options right away without fighting redirect ad tabs.',
+  },
+  {
+    title: '100% Browser-Based & Free',
+    body: 'Use our YouTube Shorts to MP4 online free downloader on iOS Safari, Android Chrome, Windows, and macOS.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download a YouTube Shorts video to my phone gallery?',
+    answer:
+      'Tap Share -> Copy Link on any YouTube Short, paste the URL into SocialStorySaver (SSS) above, and tap Download HD (1080p MP4). On iPhone, save from Safari Downloads to Photos; on Android, it saves directly to your Gallery/Downloads.',
+  },
+  {
+    question: 'Can I convert YouTube Shorts to MP4 online free without software?',
+    answer:
+      'Yes. SocialStorySaver is 100% web-based—no desktop software, APK, or browser extension is required.',
+  },
+  {
+    question: 'Can I extract MP3 audio from a YouTube Short?',
+    answer:
+      'Yes. After fetching your Short link, click "Extract Audio (MP3)" on the instant preview card.',
+  },
+  {
+    question: 'What video resolutions are supported for YT Shorts HD downloads?',
+    answer:
+      'Depending on the source upload, you can download 1080p Full HD MP4, 720p SD MP4, or audio-only MP3.',
+  },
+  {
+    question: 'Does this YouTube Shorts downloader work with youtu.be share links?',
+    answer:
+      'Yes. Both youtube.com/shorts/... links and shortened youtu.be/... links work cleanly.',
+  },
+  {
+    question: 'Are private or unlisted member-only Shorts supported?',
+    answer:
+      'No. Only publicly accessible YouTube Shorts can be fetched and saved for personal offline viewing.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'SSS YouTube Shorts Downloader — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/youtube-shorts-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/youtube-shorts-downloader"
+  ogImage="/images/youtube-shorts-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'YouTube Shorts Downloader', href: '/youtube-shorts-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-rose-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-rose-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        SSS YT Shorts Saver &bull; 1080p MP4 &amp; MP3
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        YouTube Shorts <span class="gradient-brand-text">Downloader HD</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download YouTube Shorts videos to your gallery in 1080p HD MP4 or convert YT Shorts to
+        MP3 audio online for free.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="youtube"
+        allowUsername={false}
+        placeholder="Paste YouTube Shorts URL (https://youtube.com/shorts/...)..."
+        buttonLabel="Download Short"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download YouTube Shorts" />
+  <VisualGuideFigure
+    src="/images/youtube-shorts-downloader-guide.png"
+    alt="SSS YouTube Shorts Downloader guide showing 1080p MP4 and MP3 audio extraction"
+    caption="Download vertical YouTube Shorts videos in 1080p Full HD MP4 or convert Shorts to MP3 audio."
+  />
+  <SeoContentSection
+    heading="Save YT Shorts to MP4 Online Free"
+    intro="Download vertical YouTube Shorts in 1080p Full HD or extract MP3 audio cleanly without pop-ups or registration."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="YouTube Shorts" />
+  <RelatedLinks
+    heading="YouTube Shorts Tools, Guides & Short-Form Downloaders"
+    links={[
+      { href: '/youtube-shorts-to-mp4', label: 'YouTube Shorts to MP4 (1080p HD Converter)' },
+      { href: '/youtube-shorts-to-mp3', label: 'YouTube Shorts to MP3 Audio Converter' },
+      { href: '/blog/how-to-save-youtube-shorts-to-gallery-iphone-android', label: 'Guide: Save YT Shorts to iPhone & Android Gallery' },
+      { href: '/blog/youtube-shorts-not-downloading-fixes', label: 'Troubleshooting: YouTube Shorts Not Downloading' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark)' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader HD' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

@@ -1,0 +1,84 @@
+import asyncio
+import unittest
+from fastapi import BackgroundTasks, HTTPException
+import app as backend_app
+
+
+class BackendUnitTests(unittest.TestCase):
+    def test_normalize_ext(self):
+        self.assertEqual(backend_app._normalize_ext("mp4"), "mp4")
+        self.assertEqual(backend_app._normalize_ext(".m4a"), "m4a")
+        self.assertEqual(backend_app._normalize_ext("irzxsoy"), "mp4")
+        self.assertEqual(backend_app._normalize_ext(""), "mp4")
+        self.assertEqual(backend_app._normalize_ext("unknown", default="m4a"), "m4a")
+
+    def test_effective_resolution(self):
+        # Portrait 1080x1920 YouTube Short should report 1080p, not 1920p
+        self.assertEqual(backend_app._effective_resolution({"width": 1080, "height": 1920}), 1080)
+        # Landscape 1920x1080 video should report 1080p
+        self.assertEqual(backend_app._effective_resolution({"width": 1920, "height": 1080}), 1080)
+        self.assertEqual(backend_app._effective_resolution({"height": 720}), 720)
+        self.assertEqual(backend_app._effective_resolution({}), 0)
+
+    def test_is_direct_http_format(self):
+        self.assertTrue(
+            backend_app._is_direct_http_format(
+                {"url": "https://cdn.example.com/v.mp4", "protocol": "https"}
+            )
+        )
+        self.assertFalse(
+            backend_app._is_direct_http_format(
+                {"url": "https://cdn.example.com/playlist.m3u8", "protocol": "m3u8_native"}
+            )
+        )
+        self.assertFalse(
+            backend_app._is_direct_http_format(
+                {"url": "https://cdn.example.com/v.m3u8?token=1", "protocol": "https"}
+            )
+        )
+        self.assertFalse(
+            backend_app._is_direct_http_format(
+                {"url": "https://cdn.example.com/manifest.mpd?sig=abc", "protocol": "https"}
+            )
+        )
+
+    def test_pick_variants_progressive_instagram_mp4(self):
+        info = {
+            "title": "Sample Reel",
+            "formats": [
+                {
+                    "format_id": "1",
+                    "url": "https://scontent.cdninstagram.com/v/reel.mp4",
+                    "ext": "mp4",
+                    "protocol": "https",
+                    "width": 720,
+                    "height": 1280,
+                    "vcodec": None,
+                    "acodec": None,
+                },
+                {
+                    "format_id": "2",
+                    "url": "https://scontent.cdninstagram.com/v/audio.m4a",
+                    "ext": "m4a",
+                    "protocol": "https",
+                    "vcodec": "none",
+                    "acodec": "mp4a.40.2",
+                    "abr": 128,
+                },
+            ],
+        }
+        variants = backend_app._pick_variants(info, False, "http://127.0.0.1:7860", None)
+        self.assertTrue(any(v["type"] == "video" and "MP4" in v["label"] for v in variants))
+        self.assertTrue(any(v["type"] == "audio" for v in variants))
+
+    def test_health_and_ticket_not_found(self):
+        res = asyncio.run(backend_app.health())
+        self.assertEqual(res.get("ok"), True)
+
+        with self.assertRaises(HTTPException) as ctx:
+            backend_app.stream_download("nonexistent-ticket-id-12345", BackgroundTasks())
+        self.assertEqual(ctx.exception.status_code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()

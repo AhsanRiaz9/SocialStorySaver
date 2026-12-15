@@ -1,0 +1,125 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Snapchat Spotlight Downloader — Save Spotlight Videos Without Watermark HD (SSS)';
+const description =
+  'Free Snapchat Spotlight Downloader by SocialStorySaver (SSS). Download public Snapchat Spotlight videos in clean HD MP4 on iPhone, Android, and PC with zero pop-ups.';
+
+const seoItems = [
+  {
+    title: 'Clean HD MP4 Spotlight Downloads',
+    body: 'Save vertical Snapchat Spotlight clips in crisp MP4 format ready for your phone gallery or offline viewing.',
+  },
+  {
+    title: 'Supports Full & Short Spotlight Links',
+    body: 'Paste any public snapchat.com/spotlight or snapchat.com/@user/spotlight share URL and save in one click.',
+  },
+  {
+    title: 'Zero Pop-Ups & Mobile-First',
+    body: 'Fast, clean downloading inside iPhone Safari and Android Chrome with zero app installs.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download Snapchat Spotlight videos without watermark?',
+    answer:
+      'Open any public Spotlight clip in Snapchat, tap Share -> Copy Link, paste it into SocialStorySaver above, and tap Download HD (MP4).',
+  },
+  {
+    question: 'Does the creator get notified when I save a Spotlight video?',
+    answer:
+      'No. Saving public Spotlight videos through SocialStorySaver does not notify the creator.',
+  },
+  {
+    question: 'What file format are Snapchat Spotlight downloads saved in?',
+    answer:
+      'Spotlight clips are automatically normalized and saved as standard .mp4 video files compatible with iPhone Photos, Android Gallery, and desktop players.',
+  },
+  {
+    question: 'Is this Snapchat Spotlight downloader free with no daily limits?',
+    answer:
+      'Yes. You can save public Spotlight videos for personal offline viewing completely free with zero login.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Snapchat Spotlight Downloader — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/snapchat-spotlight-downloader/',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/snapchat-spotlight-downloader"
+  ogImage="/images/snapchat-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Snapchat Story Saver', href: '/snapchat-story-saver' },
+    { label: 'Spotlight Downloader', href: '/snapchat-spotlight-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-amber-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-amber-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Spotlight MP4 Saver &bull; HD Quality &bull; No App
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Snapchat <span class="gradient-brand-text">Spotlight Downloader</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download public Snapchat Spotlight videos in clean HD MP4 directly to your iPhone,
+        Android, or desktop browser.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="snapchat"
+        allowUsername={false}
+        placeholder="Paste Snapchat Spotlight link (https://www.snapchat.com/.../spotlight/...)..."
+        buttonLabel="Download Spotlight"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download Snapchat Spotlight Videos" />
+  <VisualGuideFigure
+    src="/images/snapchat-story-saver-guide.png"
+    alt="Snapchat Spotlight Downloader workflow showing 3-step copy, paste, and HD MP4 save"
+    caption="Copy any public Snapchat Spotlight link, paste above, and download as a clean .mp4 file."
+  />
+  <SeoContentSection
+    heading="Fast Snapchat Spotlight Video Downloader"
+    intro="Save public Spotlight clips cleanly in standard MP4 format without app installs or pop-up ads."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Snapchat Spotlight Videos" />
+  <RelatedLinks
+    heading="Related Snapchat & Short Video Tools"
+    links={[
+      { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+      { href: '/snapchat-story-viewer', label: 'Anonymous Snapchat Story Viewer' },
+      { href: '/blog/how-to-download-snapchat-spotlight-videos-without-watermark', label: 'Guide: Save Snapchat Spotlight Videos' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark)' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

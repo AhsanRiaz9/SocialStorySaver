@@ -1,0 +1,131 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import DownloaderBox from '../../components/DownloaderBox.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import SeoContentSection from '../../components/SeoContentSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import {
+  I18N,
+  LOCALIZED_TOOL_SLUGS,
+  NON_DEFAULT_LOCALES,
+  type NonDefaultLocale,
+} from '../../data/i18n';
+import { buildToolSchemas } from '../../utils/schema';
+
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params as { lang: NonDefaultLocale };
+const bundle = I18N[lang];
+const page = bundle.home;
+
+const canonicalPath = `/${lang}/`;
+const schemas = buildToolSchemas({
+  name: `SocialStorySaver (SSS) — ${lang.toUpperCase()}`,
+  description: page.description,
+  url: `https://socialstorysaver.com/${lang}/`,
+  faqs: page.faqs,
+});
+
+const platformCards = LOCALIZED_TOOL_SLUGS.map((slug) => ({
+  href: `/${lang}/${slug}/`,
+  title: bundle.tools[slug].shortLabel,
+  description: bundle.tools[slug].subtitle,
+}));
+---
+
+<MainLayout
+  title={page.title}
+  description={page.description}
+  canonicalPath={canonicalPath}
+  lang={lang}
+  ogImage="/images/story-saver-hero-preview.png"
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-indigo-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-indigo-950/25 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/50 dark:text-indigo-300">
+        {page.badge}
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        {page.h1Prefix} <span class="gradient-brand-text">{page.h1Accent}</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        {page.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="all"
+        locale={lang}
+        allowUsername={true}
+        placeholder={page.placeholder}
+        buttonLabel={page.buttonLabel}
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <!-- Localized 3-Step Guide -->
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+      {page.howToHeading}
+    </h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-3">
+      {
+        bundle.steps.map((step) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-gray-800 dark:bg-gray-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {step.body}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Localized Supported Platforms Grid -->
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        {bundle.platformsHeading}
+      </h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
+        {bundle.platformsIntro}
+      </p>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        platformCards.map((card) => (
+          <a
+            href={card.href}
+            class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-indigo-400 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-500/60"
+          >
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+              {card.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              {card.description}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <SeoContentSection
+    heading={page.seoHeading}
+    intro={page.seoIntro}
+    items={page.features}
+  />
+
+  <FaqSection items={page.faqs} />
+</MainLayout>

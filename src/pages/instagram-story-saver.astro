@@ -1,0 +1,165 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Instagram Story Saver — Download IG Stories, Highlights & Reels HD (SSS)';
+const description =
+  'Free Instagram Story Saver and anonymous IG story viewer (SSS). Download Instagram Stories with music in 1080p HD, save IG Highlights, and download Reels without login.';
+
+const seoItems = [
+  {
+    title: 'Download Instagram Stories Online',
+    body: 'Save active 24-hour public IG stories as MP4 videos or full-resolution JPGs before they disappear.',
+  },
+  {
+    title: 'Anonymous Instagram Story Viewer',
+    body: 'Watch and save public Instagram stories anonymously without an account—no viewer list trace left behind.',
+  },
+  {
+    title: 'Insta Story Download HD (1080p)',
+    body: 'Fetch public IG Story videos in crisp 1080p HD while preserving original audio and music tracks.',
+  },
+  {
+    title: 'Instagram Highlights Downloader',
+    body: 'Save pinned Instagram Highlights directly to your phone gallery by public @username or Highlight link.',
+  },
+  {
+    title: 'Instagram Reels & Profile Assets',
+    body: 'Download watermark-free Instagram Reels, video posts, and public profile assets in one clean tool.',
+  },
+  {
+    title: 'No Login & Android / iPhone Ready',
+    body: 'Built as the cleanest StorySaver alternative for Android Chrome, iPhone Safari, and desktop browsers.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How to download Instagram story without them knowing?',
+    answer:
+      'Enter the public Instagram @username or Story link above and click Fetch IG Media. Because SocialStorySaver requires no login, your handle never appears in the poster’s Story viewer list.',
+  },
+  {
+    question: 'How can I download Instagram story with music on iPhone?',
+    answer:
+      'Open this page in iPhone Safari, paste the public @username or Story link, and tap Download HD (1080p MP4). Saved story videos retain their original music track.',
+  },
+  {
+    question: 'Is this Instagram story downloader online free with no login?',
+    answer:
+      'Yes. You never need to sign into an Instagram account, and there are zero subscription fees or pop-up ads.',
+  },
+  {
+    question: 'How to save Instagram highlights in gallery?',
+    answer:
+      'Use our dedicated Instagram Highlights Downloader or paste the Highlight share link / public @username above to save each slide directly to your Android or iPhone gallery.',
+  },
+  {
+    question: 'What is the best free Instagram story saver for Android Chrome?',
+    answer:
+      'SocialStorySaver runs directly inside Android Chrome with 1-click clipboard Paste, zero redirects, and 1080p HD MP4 downloads straight to your Downloads folder.',
+  },
+  {
+    question: 'Can I download Instagram story videos in 1080p HD?',
+    answer:
+      'Yes. When the original story was uploaded in HD, our Insta Story Saver provides the 1080p HD MP4 download button alongside a lighter 720p option.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Instagram Story Saver — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/instagram-story-saver',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/instagram-story-saver"
+  ogImage="/images/instagram-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Instagram Story Saver', href: '/instagram-story-saver' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-pink-50/60 via-white to-white px-4 pb-12 pt-10 dark:from-pink-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Insta Story Saver &bull; Anonymous &bull; 1080p HD
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Instagram <span class="gradient-brand-text">Story Saver</span> &amp; Downloader
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download public Instagram Stories, Highlights with music, and watermark-free Reels in
+        1080p HD. No login required—only public accounts supported.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="instagram"
+        allowUsername={true}
+        placeholder="Paste Instagram URL or public @username..."
+        buttonLabel="Fetch IG Media"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Use Our Instagram Story Saver" />
+  <VisualGuideFigure
+    src="/images/instagram-story-saver-guide.png"
+    alt="SSS Instagram Story Saver workflow showing how to save public Instagram Stories, Highlights, and Reels in 1080p HD"
+    caption="Save public Instagram Stories, Highlights with music, and Reels anonymously in 1080p Full HD."
+  />
+  <SeoContentSection
+    heading="Complete IG Story Downloader & Anonymous Viewer"
+    intro="Save Instagram Stories, Highlights with music, and watermark-free Reels online with no Instagram account required."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Instagram Stories" />
+
+  <section class="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+    <div class="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-6 dark:border-indigo-900/50 dark:bg-indigo-950/30">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Related Instagram Tools &amp; Guides</h2>
+      <ul class="mt-3 grid gap-2 text-sm text-indigo-700 dark:text-indigo-300 sm:grid-cols-2">
+        <li>
+          <a href="/instagram-story-viewer" class="hover:underline">
+            Anonymous Instagram Story Viewer &rarr;
+          </a>
+        </li>
+        <li>
+          <a href="/instagram-highlights-downloader" class="hover:underline">
+            Instagram Highlights Downloader &rarr;
+          </a>
+        </li>
+        <li>
+          <a href="/instagram-reels-downloader" class="hover:underline">
+            Instagram Reels Downloader (HD) &rarr;
+          </a>
+        </li>
+        <li>
+          <a href="/blog/download-instagram-stories-without-them-knowing" class="hover:underline">
+            Guide: Save IG Stories Without Them Knowing &rarr;
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</MainLayout>

@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Facebook to MP3 Converter — Extract Audio From FB Videos & Reels Free';
+const description =
+  'Convert public Facebook videos, Watch clips, and FB Reels to MP3/M4A audio online for free. Fast, browser-based Facebook audio extractor for iPhone, Android, and PC.';
+
+const seoItems = [
+  {
+    title: 'Convert FB Video & Reels to Audio',
+    body: 'Extract clean audio from public Facebook speeches, podcasts, live replays, music clips, and Reels.',
+  },
+  {
+    title: 'Small, Fast Audio Files',
+    body: 'Save storage space by downloading only the audio stream instead of large 1080p video files.',
+  },
+  {
+    title: 'Works With Watch, Reels & fb.watch Links',
+    body: 'Paste any public Facebook video link and select the Audio option on the instant preview card.',
+  },
+  {
+    title: 'No Software or Registration',
+    body: 'Runs 100% inside Chrome, Safari, Firefox, and Edge—no desktop converter or APK required.',
+  },
+  {
+    title: 'Switch to 1080p Video Anytime',
+    body: 'Every preview card also displays HD and SD MP4 buttons if you decide you want the video too.',
+  },
+  {
+    title: 'Privacy-First & Zero Pop-Ups',
+    body: 'Clean UI with no fake buttons, pop-under ads, or account sign-in prompts.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I convert a Facebook video to MP3 audio online?',
+    answer:
+      'Copy the public Facebook video or Reel link via Share -> Copy Link, paste it into SocialStorySaver above, click Extract Audio, and choose the Audio (MP3/M4A) button on the preview card.',
+  },
+  {
+    question: 'Does this work for Facebook Reels and Watch live replays?',
+    answer:
+      'Yes. Any publicly accessible Facebook Reel, Watch clip, or finished Live video replay can be converted to audio.',
+  },
+  {
+    question: 'Can I extract Facebook audio on iPhone and Android?',
+    answer:
+      'Yes. On iPhone Safari the audio file saves into your Files -> Downloads folder; on Android Chrome it saves straight to Downloads/Audio.',
+  },
+  {
+    question: 'Why does some Facebook audio download as M4A?',
+    answer:
+      'Facebook natively streams AAC audio inside M4A containers, which plays natively on iOS, Android, macOS, and Windows with crisp sound quality and smaller file size.',
+  },
+  {
+    question: 'Is there any limit on Facebook to MP3 conversions?',
+    answer:
+      'No account or subscription is needed—you can convert public Facebook videos for personal offline listening free of charge.',
+  },
+  {
+    question: 'Can I extract audio from a private Facebook group video?',
+    answer:
+      'No. Only publicly shared Facebook videos and Reels are supported.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Facebook to MP3 Audio Converter — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/facebook-to-mp3',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/facebook-to-mp3"
+  ogImage="/images/facebook-video-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Facebook Video Downloader', href: '/facebook-video-downloader' },
+    { label: 'Facebook to MP3', href: '/facebook-to-mp3' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-blue-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-blue-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Facebook to MP3 &bull; Fast Audio Extractor
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Facebook Video to <span class="gradient-brand-text">MP3 Audio</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Extract crisp audio from public Facebook videos, Watch clips, and Reels online for free—no
+        software, no login, and zero pop-ups.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="facebook"
+        allowUsername={false}
+        placeholder="Paste public Facebook video or Reel link for audio..."
+        buttonLabel="Extract Audio"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Convert Facebook Videos to Audio" />
+  <VisualGuideFigure
+    src="/images/facebook-video-downloader-guide.png"
+    alt="Facebook to MP3 audio extraction guide on SocialStorySaver"
+    caption="Paste any public Facebook video or Reel link and click the Audio option to save lightweight soundtracks."
+  />
+  <SeoContentSection
+    heading="Fast Facebook Audio Extractor Online"
+    intro="Save podcasts, lectures, interviews, and music clips from public Facebook videos in lightweight audio format."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Facebook Audio" />
+  <RelatedLinks
+    heading="More Facebook & Audio Converter Tools"
+    links={[
+      { href: '/facebook-video-downloader', label: 'Facebook Video Downloader HD (Main Tool)' },
+      { href: '/facebook-reels-downloader', label: 'Facebook Reels Downloader (No Watermark)' },
+      { href: '/facebook-story-downloader', label: 'Facebook Story Downloader' },
+      { href: '/blog/how-to-download-facebook-reels-iphone-android-pc', label: 'Guide: Save FB Videos & Reels on iPhone, Android & PC' },
+      { href: '/youtube-shorts-to-mp3', label: 'YouTube Shorts to MP3 Converter' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video & MP3 Downloader' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

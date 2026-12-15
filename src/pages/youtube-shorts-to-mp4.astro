@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'YouTube Shorts to MP4 Converter — Download YT Shorts 1080p HD Free';
+const description =
+  'Convert and download YouTube Shorts to MP4 in 1080p Full HD or 720p online without watermark or software. Save YT Shorts videos directly to iPhone, Android, and PC gallery.';
+
+const seoItems = [
+  {
+    title: 'YouTube Shorts Downloader 1080p Full HD',
+    body: 'Save crisp 1080×1920 vertical YouTube Shorts as universally compatible H.264 MP4 files with synchronized AAC audio.',
+  },
+  {
+    title: 'Download YouTube Shorts Without Watermark',
+    body: 'Get clean MP4 files with zero third-party logos, banners, or overlays added by SocialStorySaver.',
+  },
+  {
+    title: 'Fast YT Shorts to MP4 Online Free',
+    body: 'Works directly in Safari, Chrome, Edge, and Firefox—no APK, browser extension, or desktop installer required.',
+  },
+  {
+    title: 'Instant Quality Picker (1080p, 720p & Audio)',
+    body: 'Preview the Short thumbnail, duration, and every available MP4 resolution before clicking Download.',
+  },
+  {
+    title: 'Works With Shorts & youtu.be Share Links',
+    body: 'Paste any public youtube.com/shorts/... URL or shortened youtu.be/... share link and convert in seconds.',
+  },
+  {
+    title: 'Clean UX — Zero Pop-Up Redirects',
+    body: 'Unlike cluttered downloader sites, SocialStorySaver keeps the download flow clean, fast, and distraction-free.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I convert a YouTube Short to MP4 in 1080p HD?',
+    answer:
+      'Copy the public YouTube Shorts link using the Share button, paste it into the converter box above, click "Convert to MP4", and select the 1080p Full HD MP4 option on the preview card.',
+  },
+  {
+    question: 'Does the converted YouTube Shorts MP4 include sound?',
+    answer:
+      'Yes. Both 720p and 1080p MP4 downloads include synchronized audio so the saved video plays smoothly in iPhone Photos, Android Gallery, VLC, and desktop players.',
+  },
+  {
+    question: 'Are YouTube Shorts downloaded without watermark?',
+    answer:
+      'Yes. SocialStorySaver never adds any watermark or branding to your MP4 file. You receive the original clean public video stream.',
+  },
+  {
+    question: 'Can I save YouTube Shorts to MP4 on iPhone and Android?',
+    answer:
+      'Yes. On iPhone Safari, tap Download MP4 and then choose Share -> Save Video from the Downloads list to move it into Photos. On Android Chrome, the MP4 saves straight into your Downloads/Gallery folder.',
+  },
+  {
+    question: 'Is there any daily limit on YouTube Shorts to MP4 conversions?',
+    answer:
+      'No account or subscription is needed. You can convert and save publicly available Shorts for personal offline viewing anytime for free.',
+  },
+  {
+    question: 'Why does a 1080p YouTube Short sometimes take a few seconds to prepare?',
+    answer:
+      'YouTube serves 1080p video and audio as separate DASH streams, so merging them into a single playable MP4 file with fast-start playback takes a few extra seconds compared to 720p.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'YouTube Shorts to MP4 Converter — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/youtube-shorts-to-mp4',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/youtube-shorts-to-mp4"
+  ogImage="/images/youtube-shorts-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'YouTube Shorts Downloader', href: '/youtube-shorts-downloader' },
+    { label: 'YouTube Shorts to MP4', href: '/youtube-shorts-to-mp4' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-rose-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-rose-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        YT Shorts to MP4 &bull; 1080p HD &bull; No Watermark
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        YouTube Shorts to <span class="gradient-brand-text">MP4 Converter</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Convert any public YouTube Short into a clean 1080p Full HD or 720p MP4 video file online
+        for free—no app install and zero pop-ups.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="youtube"
+        allowUsername={false}
+        placeholder="Paste YouTube Shorts link (https://youtube.com/shorts/...)..."
+        buttonLabel="Convert to MP4"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Convert YouTube Shorts to MP4" />
+  <VisualGuideFigure
+    src="/images/youtube-shorts-downloader-guide.png"
+    alt="YouTube Shorts to MP4 1080p HD converter steps on SocialStorySaver"
+    caption="Convert public YouTube Shorts links into 1080p HD or 720p MP4 files with synchronized audio."
+  />
+  <SeoContentSection
+    heading="Why Use SocialStorySaver for YT Shorts to MP4?"
+    intro="Save clean, high-resolution YouTube Shorts MP4 files for offline viewing on mobile and desktop without dealing with intrusive pop-under ads."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="YouTube Shorts MP4" />
+  <RelatedLinks
+    heading="More YouTube Shorts & Short-Form Video Tools"
+    links={[
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD (Main Tool)' },
+      { href: '/youtube-shorts-to-mp3', label: 'YouTube Shorts to MP3 Audio Converter' },
+      { href: '/blog/how-to-save-youtube-shorts-to-gallery-iphone-android', label: 'Guide: Save YT Shorts to iPhone & Android Gallery' },
+      { href: '/blog/youtube-shorts-not-downloading-fixes', label: 'Fix: YouTube Shorts Not Downloading' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark)' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader HD' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

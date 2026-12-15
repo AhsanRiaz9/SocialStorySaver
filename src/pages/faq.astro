@@ -1,0 +1,94 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import FaqSection from '../components/FaqSection.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+
+const faqs = [
+  {
+    question: 'What is SocialStorySaver (SSS)?',
+    answer:
+      'SocialStorySaver (SSS) is a free, browser-based all-in-one Story Saver and video downloader for publicly available Instagram Stories, Highlights, Reels, TikToks (without watermark), Facebook Reels, Snapchat Spotlight, and YouTube Shorts.',
+  },
+  {
+    question: 'Do I need to log into Instagram, TikTok, or Snapchat?',
+    answer:
+      'No. SocialStorySaver never asks for passwords or social media logins. Only publicly available content is supported.',
+  },
+  {
+    question: 'Can I view and save Instagram or Snapchat stories anonymously?',
+    answer:
+      'Yes. Because no personal account is logged in when fetching public profiles or links, your username does not appear in viewer lists and no screenshot alerts are sent.',
+  },
+  {
+    question: 'Why did a private video or Friends-only story fail to load?',
+    answer:
+      'Private accounts, Friends-only Facebook posts, and private Snapchat friend Snaps require authenticated permissions and cannot be accessed by public web tools.',
+  },
+  {
+    question: 'How do I save MP4 videos to my iPhone Photos app?',
+    answer:
+      'Open SocialStorySaver in iPhone Safari, paste your link, and tap Download HD (MP4). Tap the Safari Downloads icon in the address bar, open the file, and choose Share -> Save Video.',
+  },
+  {
+    question: 'How do I extract audio (MP3 / M4A) from a video?',
+    answer:
+      'After fetching any public video link, click the "Extract Audio" button on the preview card to save the audio track directly to your device.',
+  },
+  {
+    question: 'Are there any download limits or subscription fees?',
+    answer:
+      'No. SocialStorySaver is 100% free with zero pop-up ads and no account registration.',
+  },
+  {
+    question: 'Does SocialStorySaver store downloaded videos on its servers?',
+    answer:
+      'No. Media files are streamed directly from public platform CDNs and are never permanently stored or archived on our servers.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<MainLayout
+  title="Help & FAQ — SocialStorySaver (SSS) Story Viewer & Downloader"
+  description="Answers to frequently asked questions about SocialStorySaver (SSS): anonymous story viewing, iPhone & Android MP4 saving, privacy, public vs private accounts, and audio extraction."
+  canonicalPath="/faq"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Help & FAQ', href: '/faq' },
+  ]}
+  schema={faqSchema}
+>
+  <section class="mx-auto max-w-4xl px-4 pt-12 text-center sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      SocialStorySaver <span class="gradient-brand-text">Help &amp; FAQ</span>
+    </h1>
+    <p class="mx-auto mt-3 max-w-2xl text-base text-slate-600 dark:text-slate-400">
+      Quick answers on anonymous story viewing, watermark-free HD downloads, iOS/Android saving,
+      and privacy.
+    </p>
+  </section>
+
+  <FaqSection heading="All Frequently Asked Questions" items={faqs} />
+
+  <RelatedLinks
+    heading="Still Need Help?"
+    links={[
+      { href: '/how-it-works', label: 'Step-by-Step How It Works Guide' },
+      { href: '/contact', label: 'Contact Support Team' },
+      { href: '/blog', label: 'Browse Tutorials & Troubleshooting Guides' },
+      { href: '/', label: 'Open All-in-One Story Saver' },
+    ]}
+  />
+</MainLayout>

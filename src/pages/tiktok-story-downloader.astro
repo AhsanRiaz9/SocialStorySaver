@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'TikTok Story Downloader — Save Public TikTok Stories Without Watermark';
+const description =
+  'Download public 24-hour TikTok Stories without watermark in HD MP4 online. Save TikTok stories anonymously on iPhone, Android, and PC with no login or app install.';
+
+const seoItems = [
+  {
+    title: 'Save 24-Hour TikTok Stories Before Expiry',
+    body: 'Download public TikTok Stories cleanly before they vanish after 24 hours.',
+  },
+  {
+    title: 'No TikTok Watermark Added',
+    body: 'Get crisp vertical MP4 clips without the bouncing TikTok logo or end screen.',
+  },
+  {
+    title: '100% Anonymous — No Login Needed',
+    body: 'Save public TikTok Stories without signing into your TikTok account.',
+  },
+  {
+    title: 'Works on iPhone Safari, Android & PC',
+    body: 'Instant browser-based downloading with zero APK files or extensions.',
+  },
+  {
+    title: 'Includes Audio & Original HD Quality',
+    body: 'Preserves full audio and original resolution directly from public links.',
+  },
+  {
+    title: 'Zero Pop-Ups & Clean UX',
+    body: 'Fast preview card with inline download progress and no intrusive redirects.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download a TikTok Story before it expires in 24 hours?',
+    answer:
+      'Open the public TikTok Story, tap Share -> Copy Link, paste the URL into SocialStorySaver above, and tap Download Story to save the watermark-free HD MP4.',
+  },
+  {
+    question: 'Will the creator know I downloaded their TikTok Story?',
+    answer:
+      'No. Because you do not sign into TikTok on SocialStorySaver, no download alert is ever sent.',
+  },
+  {
+    question: 'Can I save TikTok Stories on iPhone and Android?',
+    answer:
+      'Yes. Use Safari on iPhone or Chrome on Android—no app installation required.',
+  },
+  {
+    question: 'Can I download Stories from private TikTok accounts?',
+    answer:
+      'No. Only publicly accessible TikTok Stories can be saved.',
+  },
+  {
+    question: 'Does this TikTok Story Saver work for regular TikTok videos too?',
+    answer:
+      'Yes. Any public TikTok video, Story, or short link works in the same downloader box.',
+  },
+  {
+    question: 'Is this TikTok Story Downloader completely free?',
+    answer:
+      'Yes, 100% free with no daily limits or registration.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'TikTok Story Downloader — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/tiktok-story-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/tiktok-story-downloader"
+  ogImage="/images/tiktok-no-watermark-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'TikTok Video Downloader', href: '/tiktok-video-downloader' },
+    { label: 'TikTok Story Downloader', href: '/tiktok-story-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-slate-100 via-white to-white px-4 pb-12 pt-10 dark:from-gray-900/60 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        TikTok Story Saver &bull; Anonymous &bull; No Watermark
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        TikTok Story <span class="gradient-brand-text">Downloader Online</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Save public 24-hour TikTok Stories in HD MP4 without watermark—anonymous, free, and
+        browser-based on mobile and desktop.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="tiktok"
+        allowUsername={false}
+        placeholder="Paste public TikTok Story link..."
+        buttonLabel="Download Story"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Save TikTok Stories Online" />
+  <VisualGuideFigure
+    src="/images/tiktok-no-watermark-guide.png"
+    alt="TikTok Story Downloader without watermark workflow"
+    caption="Save public 24-hour TikTok Stories in clean HD MP4 before they disappear."
+  />
+  <SeoContentSection
+    heading="Fast & Anonymous TikTok Story Saver"
+    intro="Keep public TikTok Stories offline in HD MP4 without logging in or installing third-party apps."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="TikTok Stories" />
+  <RelatedLinks
+    heading="More TikTok & Story Saver Tools"
+    links={[
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark HD)' },
+      { href: '/tiktok-to-mp3', label: 'TikTok to MP3 Audio Downloader' },
+      { href: '/tiktok-slideshow-downloader', label: 'TikTok Photo Slideshow Downloader' },
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver (Anonymous)' },
+      { href: '/snapchat-story-saver', label: 'Snapchat Story Saver' },
+      { href: '/facebook-story-downloader', label: 'Facebook Story Downloader' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

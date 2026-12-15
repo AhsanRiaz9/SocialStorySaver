@@ -1,0 +1,44 @@
+---
+export interface RelatedLinkItem {
+  href: string;
+  label: string;
+}
+
+export interface Props {
+  heading?: string;
+  links: RelatedLinkItem[];
+}
+
+const { heading = 'Related Tools & Guides', links } = Astro.props;
+---
+
+<section class="border-y border-slate-200/80 bg-slate-50/90 py-12 dark:border-gray-800/80 dark:bg-gray-900/40">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
+          {heading}
+        </h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Explore more fast, zero-pop-up tools and step-by-step saving tutorials.
+        </p>
+      </div>
+    </div>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-2xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-700 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-300"
+            >
+              <span>{link.label}</span>
+              <span class="shrink-0 text-pink-500 transition-transform group-hover:translate-x-0.5">&rarr;</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

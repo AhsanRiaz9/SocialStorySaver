@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Facebook Reels Downloader — Download FB Reels HD 1080p Without Watermark';
+const description =
+  'Download Facebook Reels online in 1080p Full HD MP4 without watermark. Fast, free FB Reels video saver for iPhone Safari, Android Chrome, Windows, and Mac with zero pop-ups.';
+
+const seoItems = [
+  {
+    title: 'Download FB Reels Without Watermark',
+    body: 'Save clean vertical Facebook Reels in original MP4 quality without any third-party logos or overlays.',
+  },
+  {
+    title: 'Full HD 1080p & 720p MP4 Output',
+    body: 'Automatically detects the highest available resolution and keeps synchronized audio intact.',
+  },
+  {
+    title: 'Supports /reel/, /share/r/ & fb.watch Links',
+    body: 'Paste any public Facebook Reels link copied straight from the Facebook mobile app or desktop browser.',
+  },
+  {
+    title: 'Works on iPhone (iOS Safari) & Android',
+    body: 'Save FB Reels straight to Android Gallery or iPhone Photos via Safari Downloads—no APK or App Store app needed.',
+  },
+  {
+    title: 'Extract Audio (MP3) From Any Reel',
+    body: 'Want just the trending soundtrack or voiceover? Use the audio download option right on the preview card.',
+  },
+  {
+    title: 'Zero Pop-Ups & No Facebook Login',
+    body: 'Unlike cluttered FB downloaders, SocialStorySaver never asks for your Facebook credentials or opens redirect tabs.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download Facebook Reels without watermark?',
+    answer:
+      'Open the Facebook Reel, tap Share -> Copy Link, paste it into the box above, and click Download FB Reel. Select HD MP4 on the preview card to save the clean video.',
+  },
+  {
+    question: 'Can I download Facebook Reels on iPhone (iOS Safari)?',
+    answer:
+      'Yes. Copy the Reel link from the Facebook app, open Safari, paste it above, and tap Download HD. Open Safari Downloads, tap the video, and choose Share -> Save Video to add it to Apple Photos.',
+  },
+  {
+    question: 'Where are downloaded Facebook Reels saved on Android?',
+    answer:
+      'On Android Chrome, downloaded MP4 Reels are saved in your Downloads folder and automatically appear inside your Gallery or Google Photos app.',
+  },
+  {
+    question: 'Does SocialStorySaver support facebook.com/share/r/ short links?',
+    answer:
+      'Yes. Modern mobile share links like facebook.com/share/r/... as well as facebook.com/reel/... and fb.watch URLs are fully supported.',
+  },
+  {
+    question: 'Can I download a Reel from a private Facebook profile or closed group?',
+    answer:
+      'No. We respect user privacy and only fetch publicly accessible Facebook Reels without requiring a login.',
+  },
+  {
+    question: 'Do you store copies of downloaded Facebook Reels?',
+    answer:
+      'No. Videos are fetched in real time from Facebook CDN links and streamed directly to your browser.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Facebook Reels Downloader — SocialStorySaver',
+  description,
+  url: 'https://socialstorysaver.com/facebook-reels-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/facebook-reels-downloader"
+  ogImage="/images/facebook-video-downloader-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Facebook Video Downloader', href: '/facebook-video-downloader' },
+    { label: 'Facebook Reels Downloader', href: '/facebook-reels-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-blue-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-blue-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        FB Reels Saver &bull; 1080p HD &bull; No Watermark
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Facebook Reels <span class="gradient-brand-text">Downloader HD</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download public Facebook Reels in Full HD MP4 without watermark—fast, free, and compatible
+        with iPhone, Android, Windows, and Mac.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="facebook"
+        allowUsername={false}
+        placeholder="Paste Facebook Reel link (facebook.com/reel/... or /share/r/...)..."
+        buttonLabel="Download FB Reel"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download Facebook Reels Without Watermark" />
+  <VisualGuideFigure
+    src="/images/facebook-video-downloader-guide.png"
+    alt="Facebook Reels Downloader HD workflow on SocialStorySaver"
+    caption="Copy any public Facebook Reel link and save it in 1080p Full HD MP4 without watermark."
+  />
+  <SeoContentSection
+    heading="Fast & Clean FB Reels Video Saver"
+    intro="Save public Facebook Reels directly to your camera roll or PC without installing browser extensions or fighting pop-under ads."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Facebook Reels" />
+  <RelatedLinks
+    heading="More Facebook Tools & Guides"
+    links={[
+      { href: '/facebook-video-downloader', label: 'Facebook Video Downloader HD (Main Tool)' },
+      { href: '/facebook-story-downloader', label: 'Facebook Story Downloader (24h Saver)' },
+      { href: '/facebook-to-mp3', label: 'Facebook Video to MP3 Audio Converter' },
+      { href: '/blog/how-to-download-facebook-reels-iphone-android-pc', label: 'Guide: Save FB Reels on iPhone, Android & PC' },
+      { href: '/blog/how-to-download-facebook-stories-before-24-hours', label: 'Guide: Save Facebook Stories Before 24 Hours' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader HD' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

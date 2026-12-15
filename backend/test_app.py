@@ -75,8 +75,17 @@ class BackendUnitTests(unittest.TestCase):
         res = asyncio.run(backend_app.health())
         self.assertEqual(res.get("ok"), True)
 
+        class _DummyRequest:
+            base_url = "http://127.0.0.1:7860/"
+            async def is_disconnected(self):
+                return False
+
         with self.assertRaises(HTTPException) as ctx:
-            backend_app.stream_download("nonexistent-ticket-id-12345", BackgroundTasks())
+            asyncio.run(
+                backend_app.stream_download(
+                    "nonexistent-ticket-id-12345", _DummyRequest(), BackgroundTasks()
+                )
+            )
         self.assertEqual(ctx.exception.status_code, 404)
 
     def test_friendly_extract_error_strips_raw_ytdlp_cli(self):
@@ -104,6 +113,32 @@ class BackendUnitTests(unittest.TestCase):
 
         ig_opts = backend_app._build_ydl_opts("https://www.instagram.com/reel/DLU_pe9P9dc/")
         self.assertNotIn("extractor_args", ig_opts)
+
+    def test_concurrency_semaphore_limits_are_bounded(self):
+        self.assertGreaterEqual(backend_app.MAX_CONCURRENT_EXTRACTS, 1)
+        self.assertGreaterEqual(backend_app.MAX_CONCURRENT_MUX, 1)
+        self.assertGreater(backend_app.SEMAPHORE_WAIT_TIMEOUT_SECONDS, 0)
+
+    def test_extract_returns_503_when_concurrency_saturated(self):
+        orig_timeout = backend_app.SEMAPHORE_WAIT_TIMEOUT_SECONDS
+        orig_get_sem = backend_app._get_loop_semaphore
+
+        class _DummyRequest:
+            base_url = "http://127.0.0.1:7860/"
+            async def is_disconnected(self):
+                return False
+
+        try:
+            backend_app.SEMAPHORE_WAIT_TIMEOUT_SECONDS = 0.01
+            backend_app._get_loop_semaphore = lambda name, limit: asyncio.Semaphore(0)
+            payload = backend_app.ExtractRequest(url="https://www.instagram.com/reel/DLU_pe9P9dc/")
+            with self.assertRaises(HTTPException) as ctx:
+                asyncio.run(backend_app.extract_media(payload, _DummyRequest(), None))
+            self.assertEqual(ctx.exception.status_code, 503)
+            self.assertIn("busy", str(ctx.exception.detail).lower())
+        finally:
+            backend_app.SEMAPHORE_WAIT_TIMEOUT_SECONDS = orig_timeout
+            backend_app._get_loop_semaphore = orig_get_sem
 
 
 if __name__ == "__main__":

@@ -48,6 +48,9 @@ ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "*").strip() or "*"
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
 POT_PROVIDER_URL = os.getenv("POT_PROVIDER_URL", "http://127.0.0.1:4416").strip().rstrip("/")
 YT_MIN_INTERVAL_SECONDS = float(os.getenv("YT_MIN_INTERVAL_SECONDS", "2.0"))
+MAX_CONCURRENT_EXTRACTS = max(1, int(os.getenv("MAX_CONCURRENT_EXTRACTS", "4")))
+MAX_CONCURRENT_MUX = max(1, int(os.getenv("MAX_CONCURRENT_MUX", "2")))
+SEMAPHORE_WAIT_TIMEOUT_SECONDS = float(os.getenv("SEMAPHORE_WAIT_TIMEOUT_SECONDS", "15.0"))
 HAS_FFMPEG = bool(shutil.which("ffmpeg"))
 
 TICKET_TTL_SECONDS = 900
@@ -59,6 +62,20 @@ MAX_CACHE_ENTRIES = 200
 _EXTRACT_CACHE: dict[tuple[str, bool], tuple[float, list[dict[str, Any]]]] = {}
 _YT_RATE_LOCK = threading.Lock()
 _YT_LAST_REQUEST_TS = 0.0
+_LOOP_SEMAPHORES: dict[tuple[int, str], asyncio.Semaphore] = {}
+
+
+def _get_loop_semaphore(name: str, limit: int) -> asyncio.Semaphore:
+    """Return an asyncio.Semaphore bound to the current running event loop."""
+    loop = asyncio.get_running_loop()
+    key = (id(loop), name)
+    sem = _LOOP_SEMAPHORES.get(key)
+    if sem is None:
+        if len(_LOOP_SEMAPHORES) > 16:
+            _LOOP_SEMAPHORES.clear()
+        sem = asyncio.Semaphore(limit)
+        _LOOP_SEMAPHORES[key] = sem
+    return sem
 
 app = FastAPI(title="SocialStorySaver Extractor", version="1.3.0")
 
@@ -559,10 +576,24 @@ async def extract_media(
 
     base_url = PUBLIC_BASE_URL or str(request.base_url).rstrip("/")
 
+    sem = _get_loop_semaphore("extract", MAX_CONCURRENT_EXTRACTS)
     try:
+        await asyncio.wait_for(sem.acquire(), timeout=SEMAPHORE_WAIT_TIMEOUT_SECONDS)
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Server is currently busy processing other downloads. Please try again in a few seconds.",
+        ) from exc
+
+    try:
+        if await request.is_disconnected():
+            raise HTTPException(status_code=499, detail="Client disconnected.")
+
         items = await asyncio.to_thread(
             _extract_sync, payload.url.strip(), payload.audioOnly, base_url
         )
+    except HTTPException:
+        raise
     except yt_dlp.utils.DownloadError as exc:
         raise HTTPException(
             status_code=422,
@@ -573,6 +604,8 @@ async def extract_media(
             status_code=502,
             detail="Upstream media extraction failed.",
         ) from exc
+    finally:
+        sem.release()
 
     if not items:
         raise HTTPException(
@@ -656,7 +689,9 @@ def _download_stream_to_file(
 
 
 @app.get("/download/{ticket_id}")
-def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
+async def stream_download(
+    ticket_id: str, request: Request, background_tasks: BackgroundTasks
+):
     _purge_expired_tickets()
     ticket = _DOWNLOAD_TICKETS.get(ticket_id)
     if not ticket:
@@ -664,6 +699,15 @@ def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
 
     # Download DASH video + audio in parallel and mux locally via ffmpeg (-c copy)
     if ticket.get("audio_url") and HAS_FFMPEG:
+        mux_sem = _get_loop_semaphore("mux", MAX_CONCURRENT_MUX)
+        try:
+            await asyncio.wait_for(mux_sem.acquire(), timeout=SEMAPHORE_WAIT_TIMEOUT_SECONDS)
+        except asyncio.TimeoutError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Server is busy preparing HD downloads. Please try again in a few seconds.",
+            ) from exc
+
         fd_v, tmp_v = tempfile.mkstemp(prefix="sss-v-", suffix=".mp4")
         fd_a, tmp_a = tempfile.mkstemp(prefix="sss-a-", suffix=".m4a")
         fd_out, tmp_out = tempfile.mkstemp(prefix="sss-out-", suffix=".mp4")
@@ -672,23 +716,34 @@ def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
         os.close(fd_out)
 
         try:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-                fv = pool.submit(
-                    _download_stream_to_file,
-                    ticket["url"],
-                    ticket["headers"],
-                    ticket.get("cookiejar"),
-                    tmp_v,
-                )
-                fa = pool.submit(
-                    _download_stream_to_file,
-                    ticket["audio_url"],
-                    ticket["headers"],
-                    ticket.get("cookiejar"),
-                    tmp_a,
-                )
-                fv.result()
-                fa.result()
+            if await request.is_disconnected():
+                _cleanup_file(tmp_out)
+                raise HTTPException(status_code=499, detail="Client disconnected.")
+
+            def _fetch_dash_pair() -> None:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                    fv = pool.submit(
+                        _download_stream_to_file,
+                        ticket["url"],
+                        ticket["headers"],
+                        ticket.get("cookiejar"),
+                        tmp_v,
+                    )
+                    fa = pool.submit(
+                        _download_stream_to_file,
+                        ticket["audio_url"],
+                        ticket["headers"],
+                        ticket.get("cookiejar"),
+                        tmp_a,
+                    )
+                    fv.result()
+                    fa.result()
+
+            await asyncio.to_thread(_fetch_dash_pair)
+
+            if await request.is_disconnected():
+                _cleanup_file(tmp_out)
+                raise HTTPException(status_code=499, detail="Client disconnected.")
 
             cmd = [
                 "ffmpeg",
@@ -705,7 +760,9 @@ def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
                 "+faststart",
                 tmp_out,
             ]
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            result = await asyncio.to_thread(
+                subprocess.run, cmd, capture_output=True, text=True, timeout=30
+            )
             if (
                 result.returncode != 0
                 or not os.path.exists(tmp_out)
@@ -721,6 +778,7 @@ def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
         finally:
             _cleanup_file(tmp_v)
             _cleanup_file(tmp_a)
+            mux_sem.release()
 
         background_tasks.add_task(_cleanup_file, tmp_out)
         return FileResponse(
@@ -735,8 +793,9 @@ def stream_download(ticket_id: str, background_tasks: BackgroundTasks):
         ydl.cookiejar = ticket["cookiejar"]
 
     try:
-        upstream = ydl.urlopen(
-            yt_dlp.networking.Request(ticket["url"], headers=ticket["headers"])
+        upstream = await asyncio.to_thread(
+            ydl.urlopen,
+            yt_dlp.networking.Request(ticket["url"], headers=ticket["headers"]),
         )
     except Exception as exc:
         raise HTTPException(status_code=502, detail="Failed to stream media from upstream CDN.") from exc

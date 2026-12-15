@@ -431,7 +431,17 @@ const ttSubTabs = [
       }
     });
 
+    let activeFetchController: AbortController | null = null;
+    let activeDownloadController: AbortController | null = null;
+
+    window.addEventListener('beforeunload', () => {
+      activeFetchController?.abort();
+      activeDownloadController?.abort();
+    });
+
     clearBtn?.addEventListener('click', () => {
+      activeFetchController?.abort();
+      activeDownloadController?.abort();
       input.value = '';
       clearOutput();
       syncInputAction();
@@ -509,10 +519,16 @@ const ttSubTabs = [
       btnText.textContent = 'Fetching...';
       skeletonBox.classList.remove('hidden');
 
+      activeFetchController?.abort();
+      const fetchController = new AbortController();
+      activeFetchController = fetchController;
+      const fetchTimeoutId = window.setTimeout(() => fetchController.abort(), 25000);
+
       try {
         const res = await fetch('/api/fetch-media', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: fetchController.signal,
           body: JSON.stringify({
             input: rawValue,
             platform,
@@ -635,8 +651,13 @@ const ttSubTabs = [
                   dlLoader.classList.remove('hidden');
                   window.showSssToast?.('Preparing file download...');
 
+                  activeDownloadController?.abort();
+                  const dlController = new AbortController();
+                  activeDownloadController = dlController;
+                  const dlTimeoutId = window.setTimeout(() => dlController.abort(), 45000);
+
                   try {
-                    const dlRes = await fetch(variant.url);
+                    const dlRes = await fetch(variant.url, { signal: dlController.signal });
                     if (!dlRes.ok) {
                       const errPayload = await dlRes.json().catch(() => ({}));
                       showStatus(
@@ -674,6 +695,10 @@ const ttSubTabs = [
                       'error'
                     );
                   } finally {
+                    window.clearTimeout(dlTimeoutId);
+                    if (activeDownloadController === dlController) {
+                      activeDownloadController = null;
+                    }
                     btn.dataset.downloading = 'false';
                     btn.textContent = origLabel;
                     btn.classList.remove('opacity-70', 'pointer-events-none');
@@ -712,6 +737,10 @@ const ttSubTabs = [
           'error'
         );
       } finally {
+        window.clearTimeout(fetchTimeoutId);
+        if (activeFetchController === fetchController) {
+          activeFetchController = null;
+        }
         submitBtn.removeAttribute('disabled');
         btnIcon?.classList.remove('hidden');
         btnSpinner?.classList.add('hidden');

@@ -100,6 +100,19 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
     assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/sitemap-index\.xml/);
     assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/image-sitemap\.xml/);
+    assert.match(robots, /User-agent:\s*OAI-SearchBot/);
+    assert.match(robots, /User-agent:\s*PerplexityBot/);
+    assert.match(robots, /User-agent:\s*ClaudeBot/);
+    assert.match(robots, /User-agent:\s*Google-Extended/);
+
+    const llmsTxt = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
+    assert.match(llmsTxt, /# SocialStorySaver \(SSS\)/);
+    assert.match(llmsTxt, /https:\/\/socialstorysaver\.com\/instagram-story-saver\//);
+    assert.match(llmsTxt, /contact@socialstorysaver\.com/);
+
+    const llmsFullTxt = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
+    assert.match(llmsFullTxt, /Complete LLM & AI Search Reference/);
+    assert.match(llmsFullTxt, /Published Creator Guides & Tutorials \(20 Articles\)/);
 
     const sitemapIndex = fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
     assert.match(sitemapIndex, /sitemap-0\.xml/);

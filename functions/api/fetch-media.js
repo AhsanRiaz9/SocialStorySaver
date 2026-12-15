@@ -392,6 +392,101 @@ function extractYouTubeFromHtml(html, audioOnly) {
   return buildYouTubeItemsFromPlayer(player, audioOnly);
 }
 
+async function extractTikTokViaTikWm(targetUrl, audioOnly) {
+  try {
+    const apiUrl = `https://www.tikwm.com/api/?url=${encodeURIComponent(targetUrl)}&hd=1`;
+    const res = await fetch(apiUrl, {
+      method: 'GET',
+      headers: {
+        'User-Agent': WORKER_USER_AGENT,
+        Accept: 'application/json',
+      },
+    });
+    if (!res.ok) return null;
+    const payload = await res.json().catch(() => null);
+    const data = payload?.code === 0 ? payload.data : null;
+    if (!data) return null;
+
+    // Photo Mode Slideshow support (individual JPG slides + optional audio)
+    if (Array.isArray(data.images) && data.images.length > 0) {
+      const slideItems = data.images
+        .filter((imgUrl) => typeof imgUrl === 'string' && /^https:\/\//i.test(imgUrl))
+        .map((imgUrl, idx) => ({
+          title: `${data.title || 'TikTok Slideshow'} — Slide ${idx + 1}`,
+          mediaType: 'image',
+          quality: 'HD JPG',
+          duration: null,
+          thumbnail: imgUrl,
+          downloadUrl: imgUrl,
+          variants: [
+            {
+              label: `Download Slide ${idx + 1} (JPG)`,
+              quality: 'Original',
+              type: 'image',
+              url: imgUrl,
+            },
+          ],
+        }));
+
+      if (data.music && /^https:\/\//i.test(data.music) && slideItems.length > 0) {
+        slideItems[0].variants.push({
+          label: 'Extract Audio (MP3)',
+          quality: 'MP3',
+          type: 'audio',
+          url: data.music,
+        });
+      }
+      if (slideItems.length > 0) return slideItems;
+    }
+
+    const variants = [];
+    if (!audioOnly) {
+      const hdUrl = data.hdplay && /^https:\/\//i.test(data.hdplay) ? data.hdplay : null;
+      const sdUrl = data.play && /^https:\/\//i.test(data.play) ? data.play : null;
+      if (sdUrl) {
+        variants.push({
+          label: 'Download HD (MP4)',
+          quality: 'No Watermark',
+          type: 'video',
+          url: sdUrl,
+        });
+      }
+      if (hdUrl && hdUrl !== sdUrl) {
+        variants.push({
+          label: 'Download Full HD (1080p MP4)',
+          quality: '1080p',
+          type: 'video',
+          url: hdUrl,
+        });
+      }
+    }
+    if (data.music && /^https:\/\//i.test(data.music)) {
+      variants.push({
+        label: 'Extract Audio (MP3)',
+        quality: 'MP3',
+        type: 'audio',
+        url: data.music,
+      });
+    }
+
+    if (variants.length === 0) return null;
+
+    return [
+      {
+        title: data.title || 'TikTok Video',
+        mediaType: variants[0].type,
+        quality: variants[0].quality,
+        duration: formatDuration(data.duration),
+        thumbnail: data.cover || data.origin_cover || null,
+        downloadUrl: variants[0].url,
+        variants,
+      },
+    ];
+  } catch {
+    return null;
+  }
+}
+
 function extractTikTokFromHtml(html, audioOnly) {
   const rehydration = extractBalancedJson(
     html,
@@ -552,6 +647,9 @@ async function extractDirectInWorker(parsedInput, options) {
     page = await fetchPublicPage(targetUrl);
     if (parsedInput.platform === 'tiktok') {
       items = extractTikTokFromHtml(page.html, options.audioOnly);
+      if (!items) {
+        items = await extractTikTokViaTikWm(targetUrl, options.audioOnly);
+      }
     }
   }
 

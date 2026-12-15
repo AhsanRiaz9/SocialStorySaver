@@ -1,8 +1,10 @@
-# SocialStorySaver
+# SocialStorySaver (SSS)
 
-An ultra-fast, zero-pop-up, browser-based **all-in-one social media video and story downloader** built on **Astro** and **Cloudflare Pages**.
+> **Live Site:** https://socialstorysaver.com/ &bull; **85 Static Pages** &bull; **7 Languages (EN, ES, PT, DE, HI, UR, AR)** &bull; **20 Creator Guides** &bull; **44 Automated Tests**
 
-Designed for 100/100 Core Web Vitals, clean AdSense-ready UX, programmatic multi-platform SEO silos, and zero monthly hosting cost.
+An ultra-fast, zero-pop-up, browser-based **all-in-one social media video and story downloader** built on **Astro** and **Cloudflare Pages** with automated GitHub Actions CI/CD.
+
+Designed for 100/100 Core Web Vitals, clean AdSense-ready UX, programmatic multi-platform SEO silos, AI/LLM search discoverability (`/llms.txt` + `/llms-full.txt`), and zero monthly hosting cost.
 
 ---
 

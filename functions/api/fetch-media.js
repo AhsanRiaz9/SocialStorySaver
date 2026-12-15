@@ -193,6 +193,43 @@ function extractBalancedJson(source, anchorRegex) {
   return null;
 }
 
+function unescapeJsonUrl(raw) {
+  if (!raw) return '';
+  return decodeHtmlEntities(
+    String(raw)
+      .replace(/\\\//g, '/')
+      .replace(/\\u0026/gi, '&')
+      .replace(/\\u0025/gi, '%')
+      .replace(/\\u003d/gi, '=')
+  );
+}
+
+function extractCookieHeader(headers) {
+  const rawList =
+    typeof headers.getSetCookie === 'function'
+      ? headers.getSetCookie()
+      : headers.get('set-cookie')
+        ? [headers.get('set-cookie')]
+        : [];
+  const pairs = [];
+  for (const raw of rawList) {
+    if (!raw) continue;
+    const first = String(raw).split(';')[0]?.trim();
+    if (first && first.includes('=')) {
+      pairs.push(first);
+    }
+  }
+  return pairs.join('; ');
+}
+
+function toBase64Url(str) {
+  if (!str) return '';
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
 async function fetchPublicPage(url, extraHeaders = {}) {
   const response = await fetch(url, {
     method: 'GET',
@@ -201,15 +238,84 @@ async function fetchPublicPage(url, extraHeaders = {}) {
       'User-Agent': WORKER_USER_AGENT,
       Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
       'Accept-Language': 'en-US,en;q=0.9',
+      'Sec-Fetch-Dest': 'document',
+      'Sec-Fetch-Mode': 'navigate',
+      'Sec-Fetch-Site': 'none',
       ...extraHeaders,
     },
   });
   const html = await response.text();
-  return { ok: response.ok, status: response.status, url: response.url, html };
+  const cookies = extractCookieHeader(response.headers);
+  return { ok: response.ok, status: response.status, url: response.url, html, cookies };
 }
 
-function extractYouTubeFromHtml(html, audioOnly) {
-  const player = extractBalancedJson(html, /ytInitialPlayerResponse\s*=\s*\{/);
+function extractYouTubeVideoId(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    const host = u.hostname.toLowerCase();
+    if (host === 'youtu.be') {
+      const id = u.pathname.replace(/^\/+/, '').split('/')[0];
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    }
+    const shortsMatch = u.pathname.match(/^\/shorts\/([a-zA-Z0-9_-]{11})/);
+    if (shortsMatch) return shortsMatch[1];
+    const v = u.searchParams.get('v');
+    if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+  } catch {}
+  return null;
+}
+
+async function fetchYouTubeInnertubePlayer(videoId) {
+  const clients = [
+    {
+      clientName: 'IOS',
+      clientVersion: '20.10.4',
+      deviceModel: 'iPhone16,2',
+      userAgent: 'com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)',
+    },
+    {
+      clientName: 'ANDROID',
+      clientVersion: '20.10.38',
+      androidSdkVersion: 34,
+      userAgent: 'com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip',
+    },
+  ];
+
+  for (const client of clients) {
+    try {
+      const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': client.userAgent,
+        },
+        body: JSON.stringify({
+          videoId,
+          context: {
+            client: {
+              clientName: client.clientName,
+              clientVersion: client.clientVersion,
+              hl: 'en',
+              gl: 'US',
+              ...(client.androidSdkVersion ? { androidSdkVersion: client.androidSdkVersion } : {}),
+              ...(client.deviceModel ? { deviceModel: client.deviceModel } : {}),
+            },
+          },
+          contentCheckOk: true,
+          racyCheckOk: true,
+        }),
+      });
+      if (!res.ok) continue;
+      const data = await res.json().catch(() => null);
+      if (data?.streamingData && (data.streamingData.formats?.length || data.streamingData.adaptiveFormats?.length)) {
+        return data;
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function buildYouTubeItemsFromPlayer(player, audioOnly, videoId = null) {
   if (!player) return null;
 
   const details = player.videoDetails || {};
@@ -220,7 +326,12 @@ function extractYouTubeFromHtml(html, audioOnly) {
 
   const audioOnlyFormats = (streaming.adaptiveFormats || [])
     .filter((f) => f.url && f.mimeType && f.mimeType.startsWith('audio/'))
-    .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+    .sort((a, b) => {
+      const aM4a = a.mimeType.includes('audio/mp4') ? 1 : 0;
+      const bM4a = b.mimeType.includes('audio/mp4') ? 1 : 0;
+      if (bM4a !== aM4a) return bM4a - aM4a;
+      return (b.bitrate || 0) - (a.bitrate || 0);
+    });
 
   const variants = [];
   if (!audioOnly && progressive.length > 0) {
@@ -230,6 +341,8 @@ function extractYouTubeFromHtml(html, audioOnly) {
       quality: `${hd.height || 720}p`,
       type: 'video',
       url: hd.url,
+      ytid: videoId || details.videoId || null,
+      itag: hd.itag || null,
     });
     const sd = progressive.find((f) => f.url !== hd.url && (f.height || 0) <= 480);
     if (sd) {
@@ -238,16 +351,21 @@ function extractYouTubeFromHtml(html, audioOnly) {
         quality: `${sd.height || 360}p`,
         type: 'video',
         url: sd.url,
+        ytid: videoId || details.videoId || null,
+        itag: sd.itag || null,
       });
     }
   }
 
   if (audioOnlyFormats.length > 0) {
+    const bestAudio = audioOnlyFormats[0];
     variants.push({
       label: 'Extract Audio (M4A)',
       quality: 'Audio',
       type: 'audio',
-      url: audioOnlyFormats[0].url,
+      url: bestAudio.url,
+      ytid: videoId || details.videoId || null,
+      itag: bestAudio.itag || null,
     });
   }
 
@@ -267,6 +385,11 @@ function extractYouTubeFromHtml(html, audioOnly) {
       variants,
     },
   ];
+}
+
+function extractYouTubeFromHtml(html, audioOnly) {
+  const player = extractBalancedJson(html, /ytInitialPlayerResponse\s*=\s*\{/);
+  return buildYouTubeItemsFromPlayer(player, audioOnly);
 }
 
 function extractTikTokFromHtml(html, audioOnly) {
@@ -328,17 +451,39 @@ function extractOpenGraphFallback(html, platform) {
     extractMetaTag(html, 'og:title') ||
     `${platform.toUpperCase()} Public Media`;
 
-  // Also check JSON-LD / inline contentUrl or playable_url patterns on public pages
-  const playableMatch =
+  // Also check JSON-LD / inline Facebook & Instagram escaped video URL patterns
+  const hdMatch =
+    html.match(/"browser_native_hd_url"\s*:\s*"([^"]+)"/) ||
     html.match(/"playable_url_quality_hd"\s*:\s*"([^"]+)"/) ||
+    html.match(/"hd_src(?:_no_ratelimit)?"\s*:\s*"([^"]+)"/);
+  const sdMatch =
+    html.match(/"browser_native_sd_url"\s*:\s*"([^"]+)"/) ||
     html.match(/"playable_url"\s*:\s*"([^"]+)"/) ||
+    html.match(/"sd_src(?:_no_ratelimit)?"\s*:\s*"([^"]+)"/) ||
     html.match(/"video_url"\s*:\s*"([^"]+)"/) ||
     html.match(/"contentUrl"\s*:\s*"([^"]+\.mp4[^"]*)"/);
 
-  const directVideo = videoUrl || (playableMatch?.[1] ? decodeHtmlEntities(playableMatch[1]) : null);
+  const hdUrl = hdMatch?.[1] ? unescapeJsonUrl(hdMatch[1]) : null;
+  const sdUrl = sdMatch?.[1] ? unescapeJsonUrl(sdMatch[1]) : null;
+  const directVideo = videoUrl || hdUrl || sdUrl;
 
   const variants = [];
-  if (directVideo && /^https?:\/\//i.test(directVideo)) {
+  if (hdUrl && /^https?:\/\//i.test(hdUrl)) {
+    variants.push({
+      label: 'Download HD (MP4)',
+      quality: 'HD MP4',
+      type: 'video',
+      url: hdUrl,
+    });
+    if (sdUrl && sdUrl !== hdUrl && /^https?:\/\//i.test(sdUrl)) {
+      variants.push({
+        label: 'Download SD (MP4)',
+        quality: 'SD MP4',
+        type: 'video',
+        url: sdUrl,
+      });
+    }
+  } else if (directVideo && /^https?:\/\//i.test(directVideo)) {
     variants.push({
       label: 'Download HD (MP4)',
       quality: 'HD MP4',
@@ -375,16 +520,43 @@ async function extractDirectInWorker(parsedInput, options) {
       ? buildUsernameTargetUrl(parsedInput)
       : parsedInput.url;
 
-  const page = await fetchPublicPage(targetUrl);
-
   let items = null;
+  let page = { ok: false, status: 0, url: targetUrl, html: '', cookies: '' };
+
   if (parsedInput.platform === 'youtube') {
-    items = extractYouTubeFromHtml(page.html, options.audioOnly);
-  } else if (parsedInput.platform === 'tiktok') {
-    items = extractTikTokFromHtml(page.html, options.audioOnly);
+    const videoId = extractYouTubeVideoId(targetUrl);
+    const [innertubePlayer, ytPage] = await Promise.all([
+      videoId ? fetchYouTubeInnertubePlayer(videoId) : Promise.resolve(null),
+      fetchPublicPage(targetUrl),
+    ]);
+    page = ytPage;
+    const htmlPlayer = extractBalancedJson(page.html, /ytInitialPlayerResponse\s*=\s*\{/);
+    const mergedPlayer =
+      innertubePlayer || htmlPlayer
+        ? {
+            videoDetails: innertubePlayer?.videoDetails || htmlPlayer?.videoDetails || {},
+            streamingData: {
+              formats: [
+                ...(innertubePlayer?.streamingData?.formats || []),
+                ...(htmlPlayer?.streamingData?.formats || []),
+              ],
+              adaptiveFormats: [
+                ...(innertubePlayer?.streamingData?.adaptiveFormats || []),
+                ...(htmlPlayer?.streamingData?.adaptiveFormats || []),
+              ],
+            },
+          }
+        : null;
+    items = buildYouTubeItemsFromPlayer(mergedPlayer, options.audioOnly, videoId);
+  } else {
+    page = await fetchPublicPage(targetUrl);
+    if (parsedInput.platform === 'tiktok') {
+      items = extractTikTokFromHtml(page.html, options.audioOnly);
+    }
   }
 
   if (!items) {
+    if (!page.html) page = await fetchPublicPage(targetUrl);
     items = extractOpenGraphFallback(page.html, parsedInput.platform);
   }
 
@@ -407,6 +579,9 @@ async function extractDirectInWorker(parsedInput, options) {
     );
   }
 
+  const cookieParam =
+    parsedInput.platform === 'tiktok' && page.cookies ? toBase64Url(page.cookies) : '';
+
   const streamedItems = items.map((item) => ({
     ...item,
     variants: Array.isArray(item.variants)
@@ -419,9 +594,15 @@ async function extractDirectInWorker(parsedInput, options) {
             .slice(0, 48)
             .toLowerCase();
           const filename = `sss-${safeTitle || 'media'}.${ext}`;
+          const params = new URLSearchParams({ url: v.url, filename });
+          if (cookieParam) params.set('ck', cookieParam);
+          if (v.ytid) params.set('ytid', v.ytid);
+          if (v.itag) params.set('itag', String(v.itag));
           return {
-            ...v,
-            url: `/api/stream?url=${encodeURIComponent(v.url)}&filename=${encodeURIComponent(filename)}`,
+            label: v.label,
+            quality: v.quality,
+            type: v.type,
+            url: `/api/stream?${params.toString()}`,
             directSave: true,
           };
         })
@@ -606,7 +787,7 @@ async function buildCacheKey(requestUrl, parsed, options) {
     q: options.quality,
     a: String(options.audioOnly),
   });
-  return new Request(`${origin}/__cache/v9/fetch-media?${params.toString()}`, {
+  return new Request(`${origin}/__cache/v10/fetch-media?${params.toString()}`, {
     method: 'GET',
   });
 }

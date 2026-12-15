@@ -58,11 +58,97 @@ function getRefererForHost(hostname) {
   return null;
 }
 
+function fromBase64Url(encoded) {
+  if (!encoded || encoded.length > 2048) return '';
+  try {
+    const padded = encoded.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return '';
+  }
+}
+
+async function resolveFreshYouTubeUrl(videoId, preferredItag) {
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId || '')) return null;
+  const clients = [
+    {
+      clientName: 'IOS',
+      clientVersion: '20.10.4',
+      deviceModel: 'iPhone16,2',
+      userAgent: 'com.google.ios.youtube/20.10.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)',
+    },
+    {
+      clientName: 'ANDROID',
+      clientVersion: '20.10.38',
+      androidSdkVersion: 34,
+      userAgent: 'com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip',
+    },
+  ];
+  for (const client of clients) {
+    try {
+      const res = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': client.userAgent },
+        body: JSON.stringify({
+          videoId,
+          context: {
+            client: {
+              clientName: client.clientName,
+              clientVersion: client.clientVersion,
+              hl: 'en',
+              gl: 'US',
+              ...(client.androidSdkVersion ? { androidSdkVersion: client.androidSdkVersion } : {}),
+              ...(client.deviceModel ? { deviceModel: client.deviceModel } : {}),
+            },
+          },
+          contentCheckOk: true,
+          racyCheckOk: true,
+        }),
+      });
+      if (!res.ok) continue;
+      const data = await res.json().catch(() => null);
+      const all = [
+        ...(data?.streamingData?.formats || []),
+        ...(data?.streamingData?.adaptiveFormats || []),
+      ].filter((f) => f.url);
+      if (!all.length) continue;
+      if (preferredItag) {
+        const exact = all.find((f) => String(f.itag) === String(preferredItag));
+        if (exact?.url) return { url: exact.url, userAgent: client.userAgent };
+      }
+      const fallback = all[0];
+      if (fallback?.url) return { url: fallback.url, userAgent: client.userAgent };
+    } catch {}
+  }
+
+  // Fallback for progressive web formats (e.g. itag 18) from watch HTML on this exact Worker IP
+  try {
+    const htmlRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+      headers: { 'User-Agent': WORKER_USER_AGENT, 'Accept-Language': 'en-US,en;q=0.9' },
+    });
+    if (htmlRes.ok) {
+      const html = await htmlRes.text();
+      const m = html.match(/"itag"\s*:\s*(\d+)\s*,\s*"url"\s*:\s*"([^"]+)"/);
+      if (m?.[2]) {
+        const cleanUrl = m[2].replace(/\\u0026/gi, '&').replace(/\\\//g, '/');
+        return { url: cleanUrl, userAgent: WORKER_USER_AGENT };
+      }
+    }
+  } catch {}
+  return null;
+}
+
 export async function onRequestGet(context) {
   const { request } = context;
   const reqUrl = new URL(request.url);
   const targetParam = reqUrl.searchParams.get('url');
   const rawFilename = reqUrl.searchParams.get('filename') || 'socialstorysaver.mp4';
+  const ckParam = reqUrl.searchParams.get('ck') || '';
+  const ytid = reqUrl.searchParams.get('ytid') || '';
+  const itag = reqUrl.searchParams.get('itag') || '';
 
   if (!targetParam) {
     return new Response(JSON.stringify({ error: 'Missing required "url" query parameter.' }), {
@@ -104,6 +190,13 @@ export async function onRequestGet(context) {
   if (referer) {
     upstreamHeaders.set('Referer', referer);
   }
+  if (parsedTarget.hostname.toLowerCase().includes('tiktok')) {
+    upstreamHeaders.set('Origin', 'https://www.tiktok.com');
+    const decodedCookies = fromBase64Url(ckParam);
+    if (decodedCookies) {
+      upstreamHeaders.set('Cookie', decodedCookies);
+    }
+  }
 
   const rangeHeader = request.headers.get('Range');
   if (rangeHeader) {
@@ -122,6 +215,31 @@ export async function onRequestGet(context) {
       status: 502,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
+  }
+
+  // YouTube googlevideo.com URLs are IP-bound to the Worker edge IP; if routed to a
+  // different edge IP (403), re-resolve a fresh URL via Innertube on THIS exact IP.
+  if (
+    !upstream.ok &&
+    upstream.status !== 206 &&
+    ytid &&
+    parsedTarget.hostname.toLowerCase().includes('googlevideo')
+  ) {
+    const fresh = await resolveFreshYouTubeUrl(ytid, itag);
+    if (fresh?.url) {
+      const retryHeaders = new Headers({
+        'User-Agent': fresh.userAgent || WORKER_USER_AGENT,
+        Accept: '*/*',
+      });
+      if (rangeHeader) retryHeaders.set('Range', rangeHeader);
+      try {
+        upstream = await fetch(fresh.url, {
+          method: 'GET',
+          redirect: 'follow',
+          headers: retryHeaders,
+        });
+      } catch {}
+    }
   }
 
   if (!upstream.ok && upstream.status !== 206) {

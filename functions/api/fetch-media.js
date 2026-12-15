@@ -61,11 +61,21 @@ function detectPlatformFromHost(hostname) {
   return 'unknown';
 }
 
+const PLATFORM_LABELS = {
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  facebook: 'Facebook',
+  snapchat: 'Snapchat',
+  youtube: 'YouTube',
+};
+
 function parseUserInput(rawInput, requestedPlatform) {
   const trimmed = (rawInput || '').trim();
   if (!trimmed) {
     return { error: 'Please paste a public video/story URL or enter a @username.' };
   }
+
+  const normalizedRequested = (requestedPlatform || 'all').toLowerCase();
 
   if (/^https?:\/\//i.test(trimmed)) {
     let parsed;
@@ -86,10 +96,30 @@ function parseUserInput(rawInput, requestedPlatform) {
       };
     }
 
+    const detected = detectPlatformFromHost(parsed.hostname);
+    if (
+      normalizedRequested !== 'all' &&
+      PLATFORM_LABELS[normalizedRequested] &&
+      detected !== normalizedRequested
+    ) {
+      const detectedLabel = PLATFORM_LABELS[detected] || 'another platform';
+      const expectedLabel = PLATFORM_LABELS[normalizedRequested];
+      return {
+        error: `This looks like a ${detectedLabel} link. Please paste a ${expectedLabel} link here, or switch to the ${detectedLabel} Downloader.`,
+      };
+    }
+
     return {
       mode: 'url',
       url: parsed.toString(),
-      platform: detectPlatformFromHost(parsed.hostname),
+      platform: detected,
+    };
+  }
+
+  if (normalizedRequested !== 'all' && !USERNAME_PLATFORMS.has(normalizedRequested)) {
+    const expectedLabel = PLATFORM_LABELS[normalizedRequested] || 'public';
+    return {
+      error: `Please paste a full ${expectedLabel} URL starting with https://`,
     };
   }
 
@@ -101,8 +131,8 @@ function parseUserInput(rawInput, requestedPlatform) {
     };
   }
 
-  const platform = USERNAME_PLATFORMS.has(requestedPlatform)
-    ? requestedPlatform
+  const platform = USERNAME_PLATFORMS.has(normalizedRequested)
+    ? normalizedRequested
     : 'instagram';
 
   return {

@@ -79,6 +79,32 @@ class BackendUnitTests(unittest.TestCase):
             backend_app.stream_download("nonexistent-ticket-id-12345", BackgroundTasks())
         self.assertEqual(ctx.exception.status_code, 404)
 
+    def test_friendly_extract_error_strips_raw_ytdlp_cli(self):
+        ig_err = backend_app._friendly_extract_error(
+            "ERROR: [Instagram] DZHtmivjBBn: Instagram sent an empty media response. Use --cookies-from-browser"
+        )
+        self.assertNotIn("--cookies", ig_err)
+        self.assertIn("Instagram", ig_err)
+
+        yt_err = backend_app._friendly_extract_error(
+            "ERROR: [youtube] RQ87eBCnK-Q: Sign in to confirm you're not a bot. Use --cookies"
+        )
+        self.assertNotIn("--cookies", yt_err)
+        self.assertIn("YouTube", yt_err)
+
+    def test_youtube_po_token_opts_and_detection(self):
+        self.assertTrue(backend_app._is_youtube_url("https://www.youtube.com/shorts/RQ87eBCnK-Q"))
+        self.assertTrue(backend_app._is_youtube_url("https://youtu.be/HoF46gHQb4Y"))
+        self.assertFalse(backend_app._is_youtube_url("https://www.instagram.com/reel/DLU_pe9P9dc/"))
+
+        yt_opts = backend_app._build_ydl_opts("https://www.youtube.com/shorts/RQ87eBCnK-Q")
+        self.assertIn("extractor_args", yt_opts)
+        self.assertIn("youtubepot-bgutilhttp", yt_opts["extractor_args"])
+        self.assertEqual(yt_opts.get("sleep_interval_requests"), 1)
+
+        ig_opts = backend_app._build_ydl_opts("https://www.instagram.com/reel/DLU_pe9P9dc/")
+        self.assertNotIn("extractor_args", ig_opts)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -708,7 +708,7 @@ const ttSubTabs = [
       } catch {
         skeletonBox.classList.add('hidden');
         showStatus(
-          'Network error reaching /api/fetch-media. If running locally, use "npm run pages:dev" to test Cloudflare Functions.',
+          'Connection timed out or server is waking up. Please try again in a few seconds.',
           'error'
         );
       } finally {

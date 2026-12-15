@@ -22,6 +22,7 @@ import threading
 import time
 from typing import Any
 from urllib.parse import urlparse, parse_qs
+from urllib.request import urlopen as std_urlopen
 
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -45,11 +46,19 @@ API_KEY = os.getenv("YTDLP_API_KEY", "").strip()
 COOKIES_FILE = os.getenv("YTDLP_COOKIES_FILE", "").strip()
 ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "*").strip() or "*"
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")
+POT_PROVIDER_URL = os.getenv("POT_PROVIDER_URL", "http://127.0.0.1:4416").strip().rstrip("/")
+YT_MIN_INTERVAL_SECONDS = float(os.getenv("YT_MIN_INTERVAL_SECONDS", "2.0"))
 HAS_FFMPEG = bool(shutil.which("ffmpeg"))
 
 TICKET_TTL_SECONDS = 900
 MAX_TICKETS = 500
 _DOWNLOAD_TICKETS: dict[str, dict[str, Any]] = {}
+
+EXTRACT_CACHE_TTL_SECONDS = 600
+MAX_CACHE_ENTRIES = 200
+_EXTRACT_CACHE: dict[tuple[str, bool], tuple[float, list[dict[str, Any]]]] = {}
+_YT_RATE_LOCK = threading.Lock()
+_YT_LAST_REQUEST_TS = 0.0
 
 app = FastAPI(title="SocialStorySaver Extractor", version="1.3.0")
 
@@ -408,7 +417,37 @@ def _normalize_entry(
     }
 
 
-def _extract_sync(url: str, audio_only: bool, base_url: str) -> list[dict[str, Any]]:
+def _is_youtube_url(url: str) -> bool:
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except Exception:
+        return False
+    return host in ("youtube.com", "youtu.be") or host.endswith(".youtube.com")
+
+
+def _check_pot_provider() -> bool:
+    if not POT_PROVIDER_URL:
+        return False
+    try:
+        with std_urlopen(f"{POT_PROVIDER_URL}/ping", timeout=1.5) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
+def _pace_youtube_request() -> None:
+    global _YT_LAST_REQUEST_TS
+    if YT_MIN_INTERVAL_SECONDS <= 0:
+        return
+    with _YT_RATE_LOCK:
+        now = time.monotonic()
+        elapsed = now - _YT_LAST_REQUEST_TS
+        if _YT_LAST_REQUEST_TS > 0 and elapsed < YT_MIN_INTERVAL_SECONDS:
+            time.sleep(YT_MIN_INTERVAL_SECONDS - elapsed)
+        _YT_LAST_REQUEST_TS = time.monotonic()
+
+
+def _build_ydl_opts(url: str) -> dict[str, Any]:
     ydl_opts: dict[str, Any] = {
         "quiet": True,
         "no_warnings": True,
@@ -418,6 +457,34 @@ def _extract_sync(url: str, audio_only: bool, base_url: str) -> list[dict[str, A
     }
     if COOKIES_FILE and os.path.exists(COOKIES_FILE):
         ydl_opts["cookiefile"] = COOKIES_FILE
+
+    if _is_youtube_url(url):
+        ydl_opts["sleep_interval_requests"] = 1
+        extractor_args: dict[str, Any] = {
+            "youtube": {
+                "player_client": ["mweb", "web"],
+            },
+        }
+        if POT_PROVIDER_URL:
+            extractor_args["youtubepot-bgutilhttp"] = {
+                "base_url": [POT_PROVIDER_URL],
+            }
+        ydl_opts["extractor_args"] = extractor_args
+
+    return ydl_opts
+
+
+def _extract_sync(url: str, audio_only: bool, base_url: str) -> list[dict[str, Any]]:
+    cache_key = (url, bool(audio_only))
+    now = time.time()
+    cached = _EXTRACT_CACHE.get(cache_key)
+    if cached and (now - cached[0]) < EXTRACT_CACHE_TTL_SECONDS:
+        return cached[1]
+
+    if _is_youtube_url(url):
+        _pace_youtube_request()
+
+    ydl_opts = _build_ydl_opts(url)
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
@@ -434,12 +501,23 @@ def _extract_sync(url: str, audio_only: bool, base_url: str) -> list[dict[str, A
         normalized = _normalize_entry(entry, audio_only, base_url, cookiejar)
         if normalized:
             items.append(normalized)
+
+    if items:
+        if len(_EXTRACT_CACHE) >= MAX_CACHE_ENTRIES:
+            _EXTRACT_CACHE.pop(next(iter(_EXTRACT_CACHE)), None)
+        _EXTRACT_CACHE[cache_key] = (now, items)
+
     return items
 
 
 @app.get("/health")
 async def health() -> dict[str, Any]:
-    return {"ok": True, "engine": "yt-dlp", "ffmpeg": HAS_FFMPEG}
+    return {
+        "ok": True,
+        "engine": "yt-dlp",
+        "ffmpeg": HAS_FFMPEG,
+        "pot_provider": _check_pot_provider(),
+    }
 
 
 def _friendly_extract_error(raw_msg: str) -> str:

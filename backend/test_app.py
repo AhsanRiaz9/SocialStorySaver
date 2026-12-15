@@ -92,6 +92,19 @@ class BackendUnitTests(unittest.TestCase):
         self.assertNotIn("--cookies", yt_err)
         self.assertIn("YouTube", yt_err)
 
+    def test_youtube_po_token_opts_and_detection(self):
+        self.assertTrue(backend_app._is_youtube_url("https://www.youtube.com/shorts/RQ87eBCnK-Q"))
+        self.assertTrue(backend_app._is_youtube_url("https://youtu.be/HoF46gHQb4Y"))
+        self.assertFalse(backend_app._is_youtube_url("https://www.instagram.com/reel/DLU_pe9P9dc/"))
+
+        yt_opts = backend_app._build_ydl_opts("https://www.youtube.com/shorts/RQ87eBCnK-Q")
+        self.assertIn("extractor_args", yt_opts)
+        self.assertIn("youtubepot-bgutilhttp", yt_opts["extractor_args"])
+        self.assertEqual(yt_opts.get("sleep_interval_requests"), 1)
+
+        ig_opts = backend_app._build_ydl_opts("https://www.instagram.com/reel/DLU_pe9P9dc/")
+        self.assertNotIn("extractor_args", ig_opts)
+
 
 if __name__ == "__main__":
     unittest.main()

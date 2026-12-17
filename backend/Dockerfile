@@ -16,6 +16,7 @@ RUN apt-get update \
     && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends google-chrome-stable \
+    && google-chrome-stable --version \
     && rm -rf /var/lib/apt/lists/*
 
 # Build bgutil-ytdlp-pot-provider HTTP server (generates fresh YouTube PO Tokens + visitor_data)

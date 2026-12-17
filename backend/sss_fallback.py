@@ -13,13 +13,15 @@ import logging
 import os
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import threading
 import time
 from typing import Any
 from urllib.parse import urlparse
 
-log = logging.getLogger("sss_fallback")
+log = logging.getLogger("uvicorn.error")  # visible in Render logs
 
 SSS_URL = os.getenv("SSS_FALLBACK_SITE", "https://sssinstagram.com/story-saver")
 HEADLESS = os.getenv("SSS_FALLBACK_HEADLESS", "false").strip().lower() in ("1", "true", "yes")
@@ -62,6 +64,58 @@ def _close_extra_tabs(driver: Any, main_window: str) -> None:
     driver.switch_to.window(main_window)
 
 
+def _find_chrome() -> tuple[str | None, int | None]:
+    """Locate the Chrome binary and its major version (so uc picks the matching driver)."""
+    path = None
+    for name in ("google-chrome-stable", "google-chrome", "chromium", "chromium-browser", "chrome"):
+        path = shutil.which(name)
+        if path:
+            break
+    if not path:
+        return None, None
+    try:
+        out = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=15).stdout
+        m = re.search(r"(\d+)\.\d+\.\d+\.\d+", out)
+        return path, int(m.group(1)) if m else None
+    except Exception:
+        return path, None
+
+
+def _start_chrome(uc: Any, profile_dir: str) -> Any:
+    """Start Chrome; on Linux without a display (or if headed fails) fall back to headless."""
+    binary, version = _find_chrome()
+    log.info("Chrome binary=%s major_version=%s DISPLAY=%s", binary, version, os.getenv("DISPLAY"))
+    is_linux = sys.platform.startswith("linux")
+
+    if HEADLESS or (is_linux and not os.getenv("DISPLAY")):
+        modes = [True]
+    elif is_linux:
+        modes = [False, True]  # headed under Xvfb first, headless if that breaks
+    else:
+        modes = [False]
+
+    last_exc: Exception | None = None
+    for headless in modes:
+        options = uc.ChromeOptions()
+        if headless:
+            options.add_argument("--headless=new")
+        options.add_argument("--no-sandbox")
+        options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--disable-gpu")
+        options.add_argument("--window-size=1280,800")
+        try:
+            kwargs: dict[str, Any] = {"options": options, "user_data_dir": profile_dir}
+            if binary:
+                kwargs["browser_executable_path"] = binary
+            if version:
+                kwargs["version_main"] = version
+            return uc.Chrome(**kwargs)
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            log.error("Chrome start failed (headless=%s): %r", headless, exc)
+    raise RuntimeError(f"Could not start Chrome: {last_exc!r}")
+
+
 def fetch_story_urls(story_url: str) -> list[dict[str, Any]]:
     """Return [{'url': direct media URL, 'thumbnail': preview URL|None}] for a story. Raises on failure."""
     import undetected_chromedriver as uc
@@ -71,15 +125,10 @@ def fetch_story_urls(story_url: str) -> list[dict[str, Any]]:
     from selenium.webdriver.support.ui import WebDriverWait
 
     with _BROWSER_LOCK:
-        options = uc.ChromeOptions()
-        if HEADLESS:
-            options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
         # Own temp profile so we can always delete it (Chrome profiles can reach 100+ MB).
         profile_dir = tempfile.mkdtemp(prefix="sss-chrome-")
         try:
-            driver = uc.Chrome(options=options, user_data_dir=profile_dir)
+            driver = _start_chrome(uc, profile_dir)
         except Exception:
             _remove_dir(profile_dir)
             raise

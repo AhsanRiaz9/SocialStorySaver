@@ -8,8 +8,11 @@
  *   without opening a popup tab.
  */
 
+import { checkRateLimit, getSigningSecret, verifyDownloadToken } from '../lib/tiktok-fallback.js';
+
 const ALLOWED_CDN_DOMAINS = [
   'fbcdn.net',
+  'fbsbx.com',
   'cdninstagram.com',
   'tiktokcdn.com',
   'tiktokcdn-us.com',
@@ -23,14 +26,16 @@ const ALLOWED_CDN_DOMAINS = [
   'snapchat.com',
 ];
 
+const STREAM_CONNECT_TIMEOUT_MS = 8000;
+const STREAM_MAX_BYTES = 100 * 1024 * 1024;
+
 const WORKER_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-function isAllowedCdnHost(hostname) {
+function isAllowedCdnHost(hostname, extraHosts = []) {
   const host = (hostname || '').toLowerCase();
-  return ALLOWED_CDN_DOMAINS.some(
-    (domain) => host === domain || host.endsWith(`.${domain}`)
-  );
+  const list = extraHosts.length > 0 ? [...ALLOWED_CDN_DOMAINS, ...extraHosts] : ALLOWED_CDN_DOMAINS;
+  return list.some((domain) => host === domain || host.endsWith(`.${domain}`));
 }
 
 function sanitizeFilename(rawName, fallbackExt = 'mp4') {
@@ -143,18 +148,63 @@ async function resolveFreshYouTubeUrl(videoId, preferredItag) {
 }
 
 export async function onRequestGet(context) {
-  const { request } = context;
+  const { request, env = {} } = context;
   const reqUrl = new URL(request.url);
-  const targetParam = reqUrl.searchParams.get('url');
-  const rawFilename = reqUrl.searchParams.get('filename') || 'socialstorysaver.mp4';
+  const tokenParam = reqUrl.searchParams.get('t') || '';
+  let targetParam = reqUrl.searchParams.get('url');
+  let rawFilename = reqUrl.searchParams.get('filename') || 'socialstorysaver.mp4';
   const ckParam = reqUrl.searchParams.get('ck') || '';
   const ytid = reqUrl.searchParams.get('ytid') || '';
   const itag = reqUrl.searchParams.get('itag') || '';
+
+  const secret = getSigningSecret(env);
+  if (tokenParam) {
+    if (!secret) {
+      return new Response(JSON.stringify({ error: 'Signed download service is not configured.' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      });
+    }
+    const payload = await verifyDownloadToken(secret, tokenParam);
+    if (!payload) {
+      return new Response(
+        JSON.stringify({ error: 'This download link is invalid or has expired. Please fetch again.' }),
+        {
+          status: 400,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        }
+      );
+    }
+    targetParam = payload.u;
+    if (payload.f) rawFilename = payload.f;
+  } else if (env?.REQUIRE_SIGNED_STREAM === 'true' && secret) {
+    return new Response(
+      JSON.stringify({ error: 'Signed download token is required.' }),
+      {
+        status: 403,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      }
+    );
+  }
 
   if (!targetParam) {
     return new Response(JSON.stringify({ error: 'Missing required "url" query parameter.' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    });
+  }
+
+  const limit = await checkRateLimit(
+    env,
+    `stream:${request.headers.get('cf-connecting-ip') || 'unknown'}`
+  );
+  if (!limit.allowed) {
+    return new Response(JSON.stringify({ error: 'Too many download requests. Please wait a minute.' }), {
+      status: 429,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Retry-After': String(limit.retryAfter),
+      },
     });
   }
 
@@ -175,7 +225,11 @@ export async function onRequestGet(context) {
     });
   }
 
-  if (!isAllowedCdnHost(parsedTarget.hostname)) {
+  const extraHosts =
+    typeof env?.MEDIA_DOWNLOAD_HOSTS === 'string'
+      ? env.MEDIA_DOWNLOAD_HOSTS.split(',').map((h) => h.trim().toLowerCase()).filter(Boolean)
+      : [];
+  if (!isAllowedCdnHost(parsedTarget.hostname, extraHosts)) {
     return new Response(JSON.stringify({ error: 'CDN host is not in the allowed social media list.' }), {
       status: 403,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -205,18 +259,23 @@ export async function onRequestGet(context) {
   }
 
   let upstream;
+  const connectController = new AbortController();
+  const connectTimer = setTimeout(() => connectController.abort(), STREAM_CONNECT_TIMEOUT_MS);
   try {
     upstream = await fetch(parsedTarget.toString(), {
       method: 'GET',
       redirect: 'follow',
       headers: upstreamHeaders,
+      signal: connectController.signal,
     });
   } catch {
+    clearTimeout(connectTimer);
     return new Response(JSON.stringify({ error: 'Failed to connect to upstream media CDN.' }), {
       status: 502,
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
   }
+  clearTimeout(connectTimer);
 
   // YouTube googlevideo.com URLs are IP-bound to the Worker edge IP; if routed to a
   // different edge IP (403), re-resolve a fresh URL via Innertube on THIS exact IP.
@@ -253,6 +312,18 @@ export async function onRequestGet(context) {
     );
   }
 
+  const declaredBytes = Number(upstream.headers.get('Content-Length'));
+  if (declaredBytes > STREAM_MAX_BYTES) {
+    await upstream.body?.cancel?.().catch(() => {});
+    return new Response(
+      JSON.stringify({ error: 'This media file exceeds the 100 MB proxy download limit.' }),
+      {
+        status: 413,
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      }
+    );
+  }
+
   const contentType = upstream.headers.get('Content-Type') || 'application/octet-stream';
   const fallbackExt = contentType.includes('audio')
     ? 'm4a'
@@ -266,6 +337,7 @@ export async function onRequestGet(context) {
     'Content-Disposition': `attachment; filename="${safeFilename}"`,
     'Access-Control-Expose-Headers': 'Content-Disposition',
     'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
   });
 
   const contentLength = upstream.headers.get('Content-Length');
@@ -277,8 +349,17 @@ export async function onRequestGet(context) {
   const contentRange = upstream.headers.get('Content-Range');
   if (contentRange) responseHeaders.set('Content-Range', contentRange);
 
-  // Zero-copy ReadableStream passthrough (stays well under 128 MB RAM limit)
-  return new Response(upstream.body, {
+  // Zero-copy ReadableStream passthrough with 100 MB byte cap (safe within 128 MB Worker RAM)
+  let sent = 0;
+  const limiter = new TransformStream({
+    transform(chunk, controller) {
+      sent += chunk.byteLength;
+      if (sent > STREAM_MAX_BYTES) controller.error(new Error('stream size limit'));
+      else controller.enqueue(chunk);
+    },
+  });
+
+  return new Response(upstream.body ? upstream.body.pipeThrough(limiter) : null, {
     status: upstream.status,
     headers: responseHeaders,
   });

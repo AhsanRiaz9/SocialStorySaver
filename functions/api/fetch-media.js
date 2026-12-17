@@ -10,6 +10,10 @@
  */
 
 import { ApiError as TikTokFallbackError, tryTikTokFallback } from '../lib/tiktok-fallback.js';
+import {
+  MediaFallbackError,
+  tryPlatformFallback,
+} from '../lib/media-fallback.js';
 
 const ALLOWED_DOMAINS = [
   'instagram.com',
@@ -992,12 +996,14 @@ export async function onRequestPost(context) {
       primaryError = err;
     }
 
-    // TikTok multi-layer fallback:
-    // 1. If Cobalt / yt-dlp failed, try existing Cloudflare Worker extraction (HTML + TikWM + OG).
-    // 2. If Worker extraction also failed (e.g. edge IP rate-limit), run the new TikTok fallback
-    //    (short-link resolver + oEmbed + configurable provider + browser-side clientProvider).
+    // Multi-layer fallback for ALL platforms (TikTok, Instagram, Facebook, YouTube, Snapchat):
+    // 1. If Cobalt / yt-dlp failed, fall back to existing Cloudflare Worker direct extraction.
+    // 2. If Worker direct extraction also failed, run platform fallback:
+    //    - TikTok: short-link resolver + oEmbed + TIKTOK_PROVIDER_URL + browser clientProvider
+    //    - IG/FB/YT/Snap: short-link resolver + YouTube oEmbed + *_PROVIDER_URL / MEDIA_PROVIDER_URL
+    //      + optional browser clientProvider
     const hasItems = result && Array.isArray(result.items) && result.items.length > 0;
-    if (!hasItems && parsed.mode === 'url' && parsed.platform === 'tiktok') {
+    if (!hasItems && parsed.mode === 'url') {
       if (env.COBALT_API_URL || env.YTDLP_API_URLS || env.YTDLP_API_URL) {
         try {
           result = await extractDirectInWorker(parsed, options);
@@ -1008,15 +1014,34 @@ export async function onRequestPost(context) {
 
       const stillMissing = !result || !Array.isArray(result.items) || result.items.length === 0;
       if (stillMissing) {
-        try {
-          result = await tryTikTokFallback(parsed.url, env, {
-            audioOnly: options.audioOnly,
-          });
-        } catch (fallbackErr) {
-          if (fallbackErr instanceof TikTokFallbackError && fallbackErr.code === 'video_unavailable') {
-            throw fallbackErr;
+        if (parsed.platform === 'tiktok') {
+          try {
+            result = await tryTikTokFallback(parsed.url, env, {
+              audioOnly: options.audioOnly,
+            });
+          } catch (fallbackErr) {
+            if (fallbackErr instanceof TikTokFallbackError && fallbackErr.code === 'video_unavailable') {
+              throw fallbackErr;
+            }
+            throw primaryError || fallbackErr;
           }
-          throw primaryError || fallbackErr;
+        } else {
+          let fallbackResult = null;
+          try {
+            fallbackResult = await tryPlatformFallback(parsed.url, parsed.platform, env, {
+              audioOnly: options.audioOnly,
+            });
+          } catch (fallbackErr) {
+            if (fallbackErr instanceof MediaFallbackError && fallbackErr.code === 'video_unavailable') {
+              throw fallbackErr;
+            }
+            throw primaryError || fallbackErr;
+          }
+          if (fallbackResult) {
+            result = fallbackResult;
+          } else if (primaryError) {
+            throw primaryError;
+          }
         }
       }
     } else if (primaryError) {

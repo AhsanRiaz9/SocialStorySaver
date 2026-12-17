@@ -1026,17 +1026,32 @@ export async function onRequestPost(context) {
     }
 
     // Multi-layer fallback for ALL platforms (TikTok, Instagram, Facebook, YouTube, Snapchat):
-    // 1. If Cobalt / yt-dlp failed, fall back to existing Cloudflare Worker direct extraction.
-    // 2. If Worker direct extraction also failed (or only returned a JPG thumbnail on a video URL),
-    //    run platform fallback:
-    //    - TikTok: short-link resolver + oEmbed + TIKTOK_PROVIDER_URL + browser clientProvider
-    //    - IG/FB/YT/Snap: short-link resolver + YouTube oEmbed + *_PROVIDER_URL / MEDIA_PROVIDER_URL
-    //      + optional browser clientProvider
-    // 3. Last-resort credit-saving fallback: RapidAPI (RAPIDAPI_KEY) for IG, FB, YT, TikTok
-    //    (skipped automatically if oEmbed already confirmed the video is private/deleted).
+    // - Instagram & Facebook (when primary Cobalt/yt-dlp fails and RAPIDAPI_KEY is set):
+    //   Priority 2 = RapidAPI directly (fast, 2–5 credits, avoids slow login-wall Worker scrapes),
+    //   Priority 3 = Cloudflare Worker direct extraction + optional platform provider.
+    // - YouTube & TikTok:
+    //   Free Worker extraction (Innertube / HTML + TikWM + browser clientProvider) runs before
+    //   RapidAPI so free requests cost 0 credits and 15-credit YouTube calls stay last-resort.
     const hasItems = hasUsableMedia(result);
     if (!hasItems) {
-      if (env.COBALT_API_URL || env.YTDLP_API_URLS || env.YTDLP_API_URL) {
+      const hasPrimaryBackend = Boolean(
+        env.COBALT_API_URL || env.YTDLP_API_URLS || env.YTDLP_API_URL
+      );
+      const preferRapidApiSecond =
+        hasPrimaryBackend &&
+        Boolean(env.RAPIDAPI_KEY) &&
+        (parsed.platform === 'instagram' || parsed.platform === 'facebook');
+
+      if (preferRapidApiSecond) {
+        const rapidTarget =
+          parsed.mode === 'username' ? buildUsernameTargetUrl(parsed) : parsed.url;
+        const rapid = await tryRapidApiFallback(rapidTarget, parsed.platform, options, env);
+        if (rapid) {
+          result = rapid;
+        }
+      }
+
+      if (!hasUsableMedia(result) && hasPrimaryBackend) {
         try {
           const workerRes = await extractDirectInWorker(parsed, options);
           if (hasUsableMedia(workerRes)) result = workerRes;
@@ -1089,7 +1104,9 @@ export async function onRequestPost(context) {
           if (fallbackResult) {
             result = fallbackResult;
           } else {
-            const rapid = await tryRapidApiFallback(parsed.url, parsed.platform, options, env);
+            const rapid = preferRapidApiSecond
+              ? null
+              : await tryRapidApiFallback(parsed.url, parsed.platform, options, env);
             if (rapid) {
               result = rapid;
             } else if (degradedResult) {
@@ -1100,12 +1117,14 @@ export async function onRequestPost(context) {
           }
         }
       } else if (stillMissing && parsed.mode === 'username' && parsed.platform === 'instagram') {
-        const rapid = await tryRapidApiFallback(
-          buildUsernameTargetUrl(parsed),
-          'instagram',
-          options,
-          env
-        );
+        const rapid = preferRapidApiSecond
+          ? null
+          : await tryRapidApiFallback(
+              buildUsernameTargetUrl(parsed),
+              'instagram',
+              options,
+              env
+            );
         if (rapid) {
           result = rapid;
         } else if (primaryError) {

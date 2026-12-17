@@ -14,6 +14,7 @@ import {
   MediaFallbackError,
   tryPlatformFallback,
 } from '../lib/media-fallback.js';
+import { tryRapidApiFallback } from '../lib/rapidapi-fallback.js';
 
 const ALLOWED_DOMAINS = [
   'instagram.com',
@@ -996,25 +997,58 @@ export async function onRequestPost(context) {
       primaryError = err;
     }
 
+    // Detect degraded OpenGraph thumbnail-only results on known video/story URLs (e.g. IG Reels,
+    // IG Stories/Highlights, FB Reels/Videos/Stories, YT Shorts, Snap Spotlight) so fallbacks
+    // (like RapidAPI) still run to fetch the real story/video instead of returning an og:image avatar.
+    const expectsVideoOrAudio =
+      parsed.mode === 'url' &&
+      /(\/reels?\/|\/stories\/|\/highlights\/|\/watch\b|\/videos?\/|fb\.watch|\/shorts\/|youtu\.be|\/spotlight\/|\/video\/\d+)/i.test(
+        parsed.url
+      );
+    const hasUsableMedia = (res) => {
+      if (!res || !Array.isArray(res.items) || res.items.length === 0) return false;
+      if (!expectsVideoOrAudio) return true;
+      return res.items.some(
+        (it) =>
+          it.mediaType === 'video' ||
+          it.mediaType === 'audio' ||
+          (Array.isArray(it.variants) &&
+            it.variants.some((v) => v.type === 'video' || v.type === 'audio'))
+      );
+    };
+
+    const degradedResult =
+      result && Array.isArray(result.items) && result.items.length > 0 && !hasUsableMedia(result)
+        ? result
+        : null;
+    if (degradedResult) {
+      result = null;
+    }
+
     // Multi-layer fallback for ALL platforms (TikTok, Instagram, Facebook, YouTube, Snapchat):
     // 1. If Cobalt / yt-dlp failed, fall back to existing Cloudflare Worker direct extraction.
-    // 2. If Worker direct extraction also failed, run platform fallback:
+    // 2. If Worker direct extraction also failed (or only returned a JPG thumbnail on a video URL),
+    //    run platform fallback:
     //    - TikTok: short-link resolver + oEmbed + TIKTOK_PROVIDER_URL + browser clientProvider
     //    - IG/FB/YT/Snap: short-link resolver + YouTube oEmbed + *_PROVIDER_URL / MEDIA_PROVIDER_URL
     //      + optional browser clientProvider
-    const hasItems = result && Array.isArray(result.items) && result.items.length > 0;
-    if (!hasItems && parsed.mode === 'url') {
+    // 3. Last-resort credit-saving fallback: RapidAPI (RAPIDAPI_KEY) for IG, FB, YT, TikTok
+    //    (skipped automatically if oEmbed already confirmed the video is private/deleted).
+    const hasItems = hasUsableMedia(result);
+    if (!hasItems) {
       if (env.COBALT_API_URL || env.YTDLP_API_URLS || env.YTDLP_API_URL) {
         try {
-          result = await extractDirectInWorker(parsed, options);
+          const workerRes = await extractDirectInWorker(parsed, options);
+          if (hasUsableMedia(workerRes)) result = workerRes;
         } catch (workerErr) {
           primaryError = primaryError || workerErr;
         }
       }
 
-      const stillMissing = !result || !Array.isArray(result.items) || result.items.length === 0;
-      if (stillMissing) {
+      const stillMissing = !hasUsableMedia(result);
+      if (stillMissing && parsed.mode === 'url') {
         if (parsed.platform === 'tiktok') {
+          let tiktokErr = null;
           try {
             result = await tryTikTokFallback(parsed.url, env, {
               audioOnly: options.audioOnly,
@@ -1023,7 +1057,21 @@ export async function onRequestPost(context) {
             if (fallbackErr instanceof TikTokFallbackError && fallbackErr.code === 'video_unavailable') {
               throw fallbackErr;
             }
-            throw primaryError || fallbackErr;
+            tiktokErr = fallbackErr;
+          }
+
+          const hasTtOutput =
+            (result && Array.isArray(result.items) && result.items.length > 0) ||
+            Boolean(result?.clientProvider);
+          if (!hasTtOutput) {
+            const rapid = await tryRapidApiFallback(parsed.url, 'tiktok', options, env);
+            if (rapid) {
+              result = rapid;
+            } else if (degradedResult) {
+              result = degradedResult;
+            } else {
+              throw primaryError || tiktokErr;
+            }
           }
         } else {
           let fallbackResult = null;
@@ -1035,14 +1083,38 @@ export async function onRequestPost(context) {
             if (fallbackErr instanceof MediaFallbackError && fallbackErr.code === 'video_unavailable') {
               throw fallbackErr;
             }
-            throw primaryError || fallbackErr;
+            primaryError = primaryError || fallbackErr;
           }
+
           if (fallbackResult) {
             result = fallbackResult;
-          } else if (primaryError) {
-            throw primaryError;
+          } else {
+            const rapid = await tryRapidApiFallback(parsed.url, parsed.platform, options, env);
+            if (rapid) {
+              result = rapid;
+            } else if (degradedResult) {
+              result = degradedResult;
+            } else if (primaryError) {
+              throw primaryError;
+            }
           }
         }
+      } else if (stillMissing && parsed.mode === 'username' && parsed.platform === 'instagram') {
+        const rapid = await tryRapidApiFallback(
+          buildUsernameTargetUrl(parsed),
+          'instagram',
+          options,
+          env
+        );
+        if (rapid) {
+          result = rapid;
+        } else if (primaryError) {
+          throw primaryError;
+        }
+      } else if (stillMissing && degradedResult) {
+        result = degradedResult;
+      } else if (stillMissing && primaryError) {
+        throw primaryError;
       }
     } else if (primaryError) {
       throw primaryError;

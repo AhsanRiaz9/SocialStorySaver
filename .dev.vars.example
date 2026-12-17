@@ -47,3 +47,10 @@ INSTAGRAM_PROVIDER_URL=
 FACEBOOK_PROVIDER_URL=
 YOUTUBE_PROVIDER_URL=
 SNAPCHAT_PROVIDER_URL=
+
+# Optional Last-Resort RapidAPI Fallback (Instagram, Facebook, YouTube, TikTok)
+# Only called after free extraction methods fail (to save RapidAPI credits).
+RAPIDAPI_KEY=
+RAPIDAPI_HOST=instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com
+# Set to "false" to skip 15-credit YouTube calls on RapidAPI (IG/FB/TikTok stay enabled)
+RAPIDAPI_YOUTUBE_ENABLED=true

@@ -116,6 +116,28 @@ def _start_chrome(uc: Any, profile_dir: str) -> Any:
     raise RuntimeError(f"Could not start Chrome: {last_exc!r}")
 
 
+def _wait_for_input(driver: Any, WebDriverWait: Any, EC: Any, By: Any) -> Any:
+    """Wait for the URL input; on timeout log what the page actually shows (block page? slow load?)."""
+    try:
+        return WebDriverWait(driver, 30).until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "input#input.form__input"))
+        )
+    except Exception:
+        try:
+            body = driver.find_element(By.TAG_NAME, "body").text or ""
+            body = " ".join(body.split())[:300]
+            log.error(
+                "SSS input not found. title=%r url=%s ready=%s body=%r",
+                driver.title,
+                driver.current_url,
+                driver.execute_script("return document.readyState"),
+                body,
+            )
+        except Exception as diag_exc:  # noqa: BLE001
+            log.error("SSS input not found and diagnostics failed: %r", diag_exc)
+        raise
+
+
 def fetch_story_urls(story_url: str) -> list[dict[str, Any]]:
     """Return [{'url': direct media URL, 'thumbnail': preview URL|None}] for a story. Raises on failure."""
     import undetected_chromedriver as uc
@@ -136,9 +158,7 @@ def fetch_story_urls(story_url: str) -> list[dict[str, Any]]:
             driver.get(SSS_URL)
             main_window = driver.current_window_handle
 
-            input_box = WebDriverWait(driver, 15).until(
-                EC.element_to_be_clickable((By.CSS_SELECTOR, "input#input.form__input"))
-            )
+            input_box = _wait_for_input(driver, WebDriverWait, EC, By)
             input_box.clear()
             input_box.send_keys(story_url + Keys.RETURN)
 

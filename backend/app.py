@@ -30,6 +30,8 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 import yt_dlp
 
+from sss_fallback import fetch_story_urls, is_instagram_story_url, media_type_for
+
 ALLOWED_DOMAINS = (
     "instagram.com",
     "instagr.am",
@@ -52,6 +54,8 @@ MAX_CONCURRENT_EXTRACTS = max(1, int(os.getenv("MAX_CONCURRENT_EXTRACTS", "4")))
 MAX_CONCURRENT_MUX = max(1, int(os.getenv("MAX_CONCURRENT_MUX", "2")))
 SEMAPHORE_WAIT_TIMEOUT_SECONDS = float(os.getenv("SEMAPHORE_WAIT_TIMEOUT_SECONDS", "15.0"))
 HAS_FFMPEG = bool(shutil.which("ffmpeg"))
+# Optional Selenium fallback for Instagram stories (needs Chrome + undetected-chromedriver).
+SSS_FALLBACK_ENABLED = os.getenv("SSS_FALLBACK_ENABLED", "false").strip().lower() in ("1", "true", "yes")
 
 TICKET_TTL_SECONDS = 900
 MAX_TICKETS = 500
@@ -527,6 +531,48 @@ def _extract_sync(url: str, audio_only: bool, base_url: str) -> list[dict[str, A
     return items
 
 
+def _sss_fallback_sync(url: str, base_url: str) -> list[dict[str, Any]]:
+    """Selenium fallback (sssinstagram.com) for Instagram stories when yt-dlp fails."""
+    scraped = fetch_story_urls(url)
+    items: list[dict[str, Any]] = []
+    for idx, entry in enumerate(scraped[:10], start=1):
+        media_url = entry["url"]
+        thumbnail = entry.get("thumbnail")
+        media_type, ext = media_type_for(media_url)
+        mime = "image/jpeg" if media_type == "image" else "video/mp4"
+        title = f"instagram-story-{idx}"
+        proxy_url = _register_ticket(
+            media_url=media_url,
+            http_headers={"User-Agent": "Mozilla/5.0"},
+            cookiejar=None,
+            filename=_safe_filename(title, ext),
+            content_type=mime,
+            base_url=base_url,
+        )
+        label = "Download Photo (HD)" if media_type == "image" else "Download HD (MP4)"
+        quality = "Original" if media_type == "image" else "HD"
+        items.append(
+            {
+                "title": "Instagram Story",
+                "mediaType": media_type,
+                "quality": quality,
+                "duration": None,
+                "thumbnail": thumbnail,  # remote URL only; browser loads it directly, nothing stored here
+                "downloadUrl": proxy_url,
+                "variants": [
+                    {
+                        "label": label,
+                        "quality": quality,
+                        "type": media_type,
+                        "url": proxy_url,
+                        "directSave": True,
+                    }
+                ],
+            }
+        )
+    return items
+
+
 @app.get("/health")
 async def health() -> dict[str, Any]:
     return {
@@ -589,9 +635,25 @@ async def extract_media(
         if await request.is_disconnected():
             raise HTTPException(status_code=499, detail="Client disconnected.")
 
-        items = await asyncio.to_thread(
-            _extract_sync, payload.url.strip(), payload.audioOnly, base_url
-        )
+        target_url = payload.url.strip()
+        items: list[dict[str, Any]] = []
+        primary_exc: Exception | None = None
+        try:
+            items = await asyncio.to_thread(
+                _extract_sync, target_url, payload.audioOnly, base_url
+            )
+        except Exception as exc:  # noqa: BLE001 - decide below whether to fall back
+            primary_exc = exc
+
+        # Fallback ONLY when the primary extractor failed/returned nothing for an Instagram story.
+        if not items and SSS_FALLBACK_ENABLED and is_instagram_story_url(target_url):
+            try:
+                items = await asyncio.to_thread(_sss_fallback_sync, target_url, base_url)
+            except Exception:  # noqa: BLE001 - keep the original error below
+                items = []
+
+        if not items and primary_exc is not None:
+            raise primary_exc
     except HTTPException:
         raise
     except yt_dlp.utils.DownloadError as exc:

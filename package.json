@@ -9,7 +9,7 @@
     "build:fast": "astro build",
     "preview": "astro preview",
     "pages:dev": "npm run build:fast && npx wrangler pages dev dist",
-    "test": "node --test tests/build-seo.test.mjs tests/audit-quality.test.mjs tests/i18n-schema.test.mjs tests/fetch-media.test.mjs tests/stream.test.mjs",
+    "test": "node --test tests/build-seo.test.mjs tests/audit-quality.test.mjs tests/i18n-schema.test.mjs tests/fetch-media.test.mjs tests/stream.test.mjs tests/tiktok-fallback.test.mjs tests/media-fallback.test.mjs",
     "test:regression": "node --test tests/regression-e2e.test.mjs",
     "test:backend": "backend\\.venv\\Scripts\\python.exe -m unittest discover -s backend -p \"test_*.py\" -v"
   },

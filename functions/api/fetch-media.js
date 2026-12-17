@@ -9,6 +9,12 @@
  *    and returns direct upstream CDN URLs without proxying media bytes.
  */
 
+import { ApiError as TikTokFallbackError, tryTikTokFallback } from '../lib/tiktok-fallback.js';
+import {
+  MediaFallbackError,
+  tryPlatformFallback,
+} from '../lib/media-fallback.js';
+
 const ALLOWED_DOMAINS = [
   'instagram.com',
   'instagr.am',
@@ -973,19 +979,81 @@ export async function onRequestPost(context) {
 
   try {
     let result = null;
+    let primaryError = null;
 
-    if (parsed.mode === 'url' && env.COBALT_API_URL) {
-      result = await fetchViaCobalt(parsed, options, env);
-    } else if (env.YTDLP_API_URLS || env.YTDLP_API_URL) {
-      const targetUrl =
-        parsed.mode === 'username' ? buildUsernameTargetUrl(parsed) : parsed.url;
-      result = await fetchViaYtDlpUrls(targetUrl, parsed, options, env);
-    } else {
-      // Default: 100% Pure Cloudflare Worker direct public extraction
-      result = await extractDirectInWorker(parsed, options);
+    try {
+      if (parsed.mode === 'url' && env.COBALT_API_URL) {
+        result = await fetchViaCobalt(parsed, options, env);
+      } else if (env.YTDLP_API_URLS || env.YTDLP_API_URL) {
+        const targetUrl =
+          parsed.mode === 'username' ? buildUsernameTargetUrl(parsed) : parsed.url;
+        result = await fetchViaYtDlpUrls(targetUrl, parsed, options, env);
+      } else {
+        // Default: 100% Pure Cloudflare Worker direct public extraction
+        result = await extractDirectInWorker(parsed, options);
+      }
+    } catch (err) {
+      primaryError = err;
+    }
+
+    // Multi-layer fallback for ALL platforms (TikTok, Instagram, Facebook, YouTube, Snapchat):
+    // 1. If Cobalt / yt-dlp failed, fall back to existing Cloudflare Worker direct extraction.
+    // 2. If Worker direct extraction also failed, run platform fallback:
+    //    - TikTok: short-link resolver + oEmbed + TIKTOK_PROVIDER_URL + browser clientProvider
+    //    - IG/FB/YT/Snap: short-link resolver + YouTube oEmbed + *_PROVIDER_URL / MEDIA_PROVIDER_URL
+    //      + optional browser clientProvider
+    const hasItems = result && Array.isArray(result.items) && result.items.length > 0;
+    if (!hasItems && parsed.mode === 'url') {
+      if (env.COBALT_API_URL || env.YTDLP_API_URLS || env.YTDLP_API_URL) {
+        try {
+          result = await extractDirectInWorker(parsed, options);
+        } catch (workerErr) {
+          primaryError = primaryError || workerErr;
+        }
+      }
+
+      const stillMissing = !result || !Array.isArray(result.items) || result.items.length === 0;
+      if (stillMissing) {
+        if (parsed.platform === 'tiktok') {
+          try {
+            result = await tryTikTokFallback(parsed.url, env, {
+              audioOnly: options.audioOnly,
+            });
+          } catch (fallbackErr) {
+            if (fallbackErr instanceof TikTokFallbackError && fallbackErr.code === 'video_unavailable') {
+              throw fallbackErr;
+            }
+            throw primaryError || fallbackErr;
+          }
+        } else {
+          let fallbackResult = null;
+          try {
+            fallbackResult = await tryPlatformFallback(parsed.url, parsed.platform, env, {
+              audioOnly: options.audioOnly,
+            });
+          } catch (fallbackErr) {
+            if (fallbackErr instanceof MediaFallbackError && fallbackErr.code === 'video_unavailable') {
+              throw fallbackErr;
+            }
+            throw primaryError || fallbackErr;
+          }
+          if (fallbackResult) {
+            result = fallbackResult;
+          } else if (primaryError) {
+            throw primaryError;
+          }
+        }
+      }
+    } else if (primaryError) {
+      throw primaryError;
     }
 
     const payload = { ok: true, ...result };
+
+    // Do not Edge-Cache browser-side clientProvider handoffs (only cache resolved media items).
+    if (result?.clientProvider && (!Array.isArray(result.items) || result.items.length === 0)) {
+      return jsonResponse(payload, 200, env, { 'X-SSS-Cache': 'BYPASS' });
+    }
 
     // Store successful extraction in Cloudflare Edge Cache for 10 minutes
     if (cache && cacheKey) {

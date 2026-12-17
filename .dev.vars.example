@@ -18,3 +18,32 @@ COBALT_API_KEY=
 
 # Optional CORS restriction in production (e.g. https://socialstorysaver.com)
 ALLOWED_ORIGIN=*
+# Optional comma-separated list of additional allowed origins for /api/tiktok/sign
+ALLOWED_ORIGINS=
+
+# Optional TikTok Fallback Provider (used automatically when primary extraction fails)
+# Server-side provider URL (e.g. https://www.tikwm.com/api/ or custom provider)
+TIKTOK_PROVIDER_URL=
+# Optional JSON object of custom headers for TIKTOK_PROVIDER_URL
+TIKTOK_PROVIDER_HEADERS=
+# Optional browser-side fallback provider URL (defaults to https://www.tikwm.com/api/; set "off" to disable)
+TIKTOK_CLIENT_PROVIDER_URL=
+# Optional comma-separated extra CDN host suffixes allowed for TikTok downloads
+TIKTOK_DOWNLOAD_HOSTS=
+# Optional HMAC signing secret (>= 16 chars) to enable signed /api/tiktok/download and /api/stream?t=...
+DOWNLOAD_SIGNING_SECRET=
+# Set to "true" to reject unsigned /api/stream?url=... requests when DOWNLOAD_SIGNING_SECRET is set
+REQUIRE_SIGNED_STREAM=false
+
+# Optional Multi-Platform Fallback Providers (Instagram, Facebook, YouTube, Snapchat)
+# Generic fallback provider for all platforms (or override per platform below)
+MEDIA_PROVIDER_URL=
+MEDIA_PROVIDER_HEADERS=
+MEDIA_CLIENT_PROVIDER_URL=
+MEDIA_DOWNLOAD_HOSTS=
+
+# Optional per-platform provider overrides
+INSTAGRAM_PROVIDER_URL=
+FACEBOOK_PROVIDER_URL=
+YOUTUBE_PROVIDER_URL=
+SNAPCHAT_PROVIDER_URL=

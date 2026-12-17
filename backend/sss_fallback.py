@@ -103,6 +103,27 @@ def _start_chrome(uc: Any, profile_dir: str) -> Any:
         options.add_argument("--disable-dev-shm-usage")
         options.add_argument("--disable-gpu")
         options.add_argument("--window-size=1280,800")
+        # Low-memory profile (Render free tier = 512 MB). We only read link/img src attributes,
+        # so images, extensions and background services are not needed.
+        for arg in (
+            "--disable-extensions",
+            "--disable-background-networking",
+            "--disable-default-apps",
+            "--disable-sync",
+            "--disable-translate",
+            "--no-first-run",
+            "--mute-audio",
+            "--renderer-process-limit=1",
+            "--js-flags=--max-old-space-size=128",
+        ):
+            options.add_argument(arg)
+        options.add_experimental_option(
+            "prefs",
+            {
+                "profile.managed_default_content_settings.images": 2,  # don't download images
+                "profile.managed_default_content_settings.media_stream": 2,
+            },
+        )
         try:
             kwargs: dict[str, Any] = {"options": options, "user_data_dir": profile_dir}
             if binary:

@@ -208,4 +208,47 @@ describe('RapidAPI last-resort fallback inside /api/fetch-media', () => {
     assert.equal(res.status, 422);
     assert.equal(rapidCalled, false);
   });
+
+  it('uses RapidAPI as Priority 2 on Instagram/Facebook when YTDLP_API_URLS fails (skipping slow Worker scrape)', async () => {
+    const calledUrls = [];
+    globalThis.fetch = async (url) => {
+      const target = String(url);
+      calledUrls.push(target);
+      if (target.includes('ytdlp.example')) {
+        return new Response(JSON.stringify({ detail: 'Render cold start' }), { status: 503 });
+      }
+      if (target.includes(DEFAULT_RAPIDAPI_HOST)) {
+        return new Response(
+          JSON.stringify({
+            title: 'Fast Priority-2 IG Story',
+            download_url: 'https://scontent.cdninstagram.com/story-p2.mp4',
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } }
+        );
+      }
+      throw new Error('Worker direct scrape should not be called when RapidAPI Priority 2 succeeds');
+    };
+
+    const res = await fetchMediaPost({
+      request: new Request('https://socialstorysaver.com/api/fetch-media', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          input: 'https://www.instagram.com/stories/creator/1234567890/',
+          platform: 'instagram',
+        }),
+      }),
+      env: {
+        YTDLP_API_URLS: 'https://ytdlp.example/extract',
+        RAPIDAPI_KEY: 'my-rapid-key',
+      },
+    });
+
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.source, 'rapidapi-fallback');
+    assert.equal(calledUrls.length, 2);
+    assert.ok(calledUrls[0].includes('ytdlp.example'));
+    assert.ok(calledUrls[1].includes(DEFAULT_RAPIDAPI_HOST));
+  });
 });

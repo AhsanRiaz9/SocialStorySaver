@@ -15,6 +15,7 @@ const ALLOWED_CDN_DOMAINS = [
   'tiktokcdn-us.com',
   'tiktokcdn-eu.com',
   'tiktokv.com',
+  'tiktokv.us',
   'tiktok.com',
   'googlevideo.com',
   'ytimg.com',

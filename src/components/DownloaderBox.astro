@@ -596,6 +596,68 @@ const ttSubTabs = [
           if (!retryEnabled && res) break;
         }
 
+        // Client-side TikTok provider fallback: when server-side extraction fails (e.g. shared IP
+        // rate limit), the browser fetches the provider directly and sends only the returned CDN
+        // URL fields to /api/tiktok/sign for allowlist validation and signed proxying.
+        if (
+          res &&
+          res.ok &&
+          data.ok &&
+          (!Array.isArray(data.items) || data.items.length === 0) &&
+          data.clientProvider?.requestUrl
+        ) {
+          btnText.textContent = 'Trying browser fallback...';
+          const clientController = new AbortController();
+          activeFetchController = clientController;
+          const clientTimeoutId = window.setTimeout(() => clientController.abort(), 15000);
+          try {
+            const providerRes = await fetch(data.clientProvider.requestUrl, {
+              method: 'GET',
+              headers: { Accept: 'application/json' },
+              signal: clientController.signal,
+            });
+            const providerPayload = await providerRes.json().catch(() => null);
+            const providerData =
+              providerPayload?.data && typeof providerPayload.data === 'object'
+                ? providerPayload.data
+                : providerPayload || {};
+
+            const signRes = await fetch('/api/tiktok/sign', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: clientController.signal,
+              body: JSON.stringify({
+                sourceUrl: data.clientProvider.sourceUrl,
+                video: data.clientProvider.video || {},
+                audioOnly: Boolean(data.clientProvider.audioOnly),
+                data: {
+                  hdplay: providerData.hdplay,
+                  play: providerData.play,
+                  wmplay: providerData.wmplay,
+                  music: providerData.music,
+                  downloads: Array.isArray(providerData.downloads) ? providerData.downloads : undefined,
+                  title: providerData.title,
+                  cover: providerData.cover,
+                  origin_cover: providerData.origin_cover,
+                },
+              }),
+            });
+            const signData = await signRes.json().catch(() => ({}));
+            if (runId !== fetchRunId) return;
+            res = signRes;
+            data = signData;
+          } catch {
+            if (runId !== fetchRunId) return;
+            res = new Response(null, { status: 424 });
+            data = {
+              ok: false,
+              error: 'Could not fetch this TikTok video via browser fallback. Please try again shortly.',
+            };
+          } finally {
+            window.clearTimeout(clientTimeoutId);
+          }
+        }
+
         skeletonBox.classList.add('hidden');
 
         if (!res) {

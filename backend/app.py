@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import hmac
+import logging
 import os
 import re
 import secrets
@@ -31,6 +32,8 @@ from pydantic import BaseModel, Field
 import yt_dlp
 
 from sss_fallback import fetch_story_urls, is_instagram_story_url, media_type_for
+
+logger = logging.getLogger("uvicorn.error")  # shows up in Render logs
 
 ALLOWED_DOMAINS = (
     "instagram.com",
@@ -646,11 +649,19 @@ async def extract_media(
             primary_exc = exc
 
         # Fallback ONLY when the primary extractor failed/returned nothing for an Instagram story.
-        if not items and SSS_FALLBACK_ENABLED and is_instagram_story_url(target_url):
-            try:
-                items = await asyncio.to_thread(_sss_fallback_sync, target_url, base_url)
-            except Exception:  # noqa: BLE001 - keep the original error below
-                items = []
+        if not items and is_instagram_story_url(target_url):
+            if not SSS_FALLBACK_ENABLED:
+                logger.warning("IG story fallback skipped: SSS_FALLBACK_ENABLED is not true")
+            else:
+                try:
+                    logger.info("yt-dlp failed for IG story, trying Selenium fallback")
+                    items = await asyncio.to_thread(_sss_fallback_sync, target_url, base_url)
+                    logger.info("Selenium fallback returned %d item(s)", len(items))
+                except Exception:  # noqa: BLE001 - keep the original error below
+                    logger.exception("Selenium fallback failed")
+                    items = []
+        elif not items and "instagram.com" in target_url:
+            logger.info("IG URL is not a /stories/ link, fallback not applicable: %s", target_url)
 
         if not items and primary_exc is not None:
             raise primary_exc

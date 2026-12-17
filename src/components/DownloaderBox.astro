@@ -433,13 +433,16 @@ const ttSubTabs = [
 
     let activeFetchController: AbortController | null = null;
     let activeDownloadController: AbortController | null = null;
+    let fetchRunId = 0;
 
     window.addEventListener('beforeunload', () => {
+      fetchRunId++;
       activeFetchController?.abort();
       activeDownloadController?.abort();
     });
 
     clearBtn?.addEventListener('click', () => {
+      fetchRunId++; // cancels any pending retry loop
       activeFetchController?.abort();
       activeDownloadController?.abort();
       input.value = '';
@@ -520,25 +523,64 @@ const ttSubTabs = [
       skeletonBox.classList.remove('hidden');
 
       activeFetchController?.abort();
-      const fetchController = new AbortController();
-      activeFetchController = fetchController;
-      const fetchTimeoutId = window.setTimeout(() => fetchController.abort(), 25000);
+      const runId = ++fetchRunId;
+
+      // YouTube / Facebook / Snapchat fail transiently now and then: retry up to 3 times
+      // with a growing delay while the loader (skeleton + spinner) stays visible.
+      const retryEnabled = /(youtube\.com|youtu\.be|facebook\.com|fb\.watch|fb\.com|snapchat\.com)/i.test(rawValue);
+      const maxAttempts = retryEnabled ? 3 : 1;
+      const retryDelaysMs = [2000, 4000];
 
       try {
-        const res = await fetch('/api/fetch-media', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: fetchController.signal,
-          body: JSON.stringify({
-            input: rawValue,
-            platform,
-            quality: '1080',
-            audioOnly: false,
-          }),
-        });
+        let res: Response | null = null;
+        let data: any = {};
 
-        const data = await res.json().catch(() => ({}));
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          if (runId !== fetchRunId) return;
+          if (attempt > 1) {
+            btnText.textContent = `Retrying (${attempt}/${maxAttempts})...`;
+            await new Promise((r) => window.setTimeout(r, retryDelaysMs[attempt - 2] ?? 4000));
+            if (runId !== fetchRunId) return;
+          }
+
+          const fetchController = new AbortController();
+          activeFetchController = fetchController;
+          const fetchTimeoutId = window.setTimeout(() => fetchController.abort(), 25000);
+          try {
+            res = await fetch('/api/fetch-media', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: fetchController.signal,
+              body: JSON.stringify({
+                input: rawValue,
+                platform,
+                quality: '1080',
+                audioOnly: false,
+              }),
+            });
+            data = await res.json().catch(() => ({}));
+          } catch {
+            res = null;
+            data = {};
+            if (runId !== fetchRunId) return; // cancelled by user (clear / new search)
+          } finally {
+            window.clearTimeout(fetchTimeoutId);
+          }
+
+          if (res && res.ok && data.ok) break;
+          // Bad input / auth problems will never succeed on retry.
+          if (res && [400, 401, 403].includes(res.status)) break;
+        }
+
         skeletonBox.classList.add('hidden');
+
+        if (!res) {
+          showStatus(
+            'Connection timed out or server is waking up. Please try again in a few seconds.',
+            'error'
+          );
+          return;
+        }
 
         if (!res.ok || !data.ok) {
           showStatus(
@@ -737,14 +779,14 @@ const ttSubTabs = [
           'error'
         );
       } finally {
-        window.clearTimeout(fetchTimeoutId);
-        if (activeFetchController === fetchController) {
+        // Only the latest run owns the button state (an older cancelled run must not reset it).
+        if (runId === fetchRunId) {
           activeFetchController = null;
+          submitBtn.removeAttribute('disabled');
+          btnIcon?.classList.remove('hidden');
+          btnSpinner?.classList.add('hidden');
+          btnText.textContent = originalText || 'Download';
         }
-        submitBtn.removeAttribute('disabled');
-        btnIcon?.classList.remove('hidden');
-        btnSpinner?.classList.add('hidden');
-        btnText.textContent = originalText || 'Download';
       }
     });
   });

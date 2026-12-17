@@ -1,0 +1,4 @@
+# Optional: only needed when SSS_FALLBACK_ENABLED=true (also requires Google Chrome installed)
+selenium>=4.20.0
+undetected-chromedriver>=3.5.5
+setuptools; python_version >= "3.12"

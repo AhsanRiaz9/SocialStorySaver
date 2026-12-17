@@ -434,6 +434,8 @@ const ttSubTabs = [
     let activeFetchController: AbortController | null = null;
     let activeDownloadController: AbortController | null = null;
     let fetchRunId = 0;
+    const SUBMIT_COOLDOWN_MS = 5000;
+    let cooldownUntil = 0;
 
     window.addEventListener('beforeunload', () => {
       fetchRunId++;
@@ -453,6 +455,16 @@ const ttSubTabs = [
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // Cooldown: stop rapid repeat submits from hammering the backend.
+      const waitMs = cooldownUntil - Date.now();
+      if (waitMs > 0 || submitBtn.hasAttribute('disabled')) {
+        if (waitMs > 0) {
+          showStatus(`Please wait ${Math.ceil(waitMs / 1000)}s before fetching again.`, 'warn');
+        }
+        return;
+      }
+
       clearOutput();
 
       const rawValue = input.value.trim();
@@ -528,8 +540,10 @@ const ttSubTabs = [
       // YouTube / Facebook / Snapchat fail transiently now and then: retry up to 3 times
       // with a growing delay while the loader (skeleton + spinner) stays visible.
       const retryEnabled = /(youtube\.com|youtu\.be|facebook\.com|fb\.watch|fb\.com|snapchat\.com)/i.test(rawValue);
-      const maxAttempts = retryEnabled ? 3 : 1;
+      const maxAttempts = retryEnabled ? 3 : 2; // others: 2nd try only after a timeout/network failure
       const retryDelaysMs = [2000, 4000];
+      // Render free tier cold start (~50s) and the Instagram Chrome fallback are slow: allow 75s per try.
+      const ATTEMPT_TIMEOUT_MS = 75000;
 
       try {
         let res: Response | null = null;
@@ -545,7 +559,14 @@ const ttSubTabs = [
 
           const fetchController = new AbortController();
           activeFetchController = fetchController;
-          const fetchTimeoutId = window.setTimeout(() => fetchController.abort(), 25000);
+          const fetchTimeoutId = window.setTimeout(() => fetchController.abort(), ATTEMPT_TIMEOUT_MS);
+          // Keep the user informed while a slow/cold server works.
+          const slowHintId = window.setTimeout(() => {
+            if (runId === fetchRunId) {
+              btnText.textContent =
+                attempt > 1 ? `Retrying (${attempt}/${maxAttempts})...` : 'Server is waking up...';
+            }
+          }, 8000);
           try {
             res = await fetch('/api/fetch-media', {
               method: 'POST',
@@ -565,11 +586,14 @@ const ttSubTabs = [
             if (runId !== fetchRunId) return; // cancelled by user (clear / new search)
           } finally {
             window.clearTimeout(fetchTimeoutId);
+            window.clearTimeout(slowHintId);
           }
 
           if (res && res.ok && data.ok) break;
           // Bad input / auth problems will never succeed on retry.
           if (res && [400, 401, 403].includes(res.status)) break;
+          // Instagram/TikTok: retry only when the request itself timed out / failed to connect.
+          if (!retryEnabled && res) break;
         }
 
         skeletonBox.classList.add('hidden');
@@ -782,6 +806,7 @@ const ttSubTabs = [
         // Only the latest run owns the button state (an older cancelled run must not reset it).
         if (runId === fetchRunId) {
           activeFetchController = null;
+          cooldownUntil = Date.now() + SUBMIT_COOLDOWN_MS;
           submitBtn.removeAttribute('disabled');
           btnIcon?.classList.remove('hidden');
           btnSpinner?.classList.add('hidden');

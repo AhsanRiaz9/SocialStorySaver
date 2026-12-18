@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import {
   buildBreadcrumbSchema,
   normalizeCanonicalUrl,
@@ -122,6 +123,48 @@ const schemas =
         />
       ))
     }
+
+    {
+      import.meta.env.PROD && (
+        <>
+          <!-- Monetag Domain Verification (Production Only) -->
+          <meta name="monetag" content="205b5be69b8ea2a377cfac2cdefc7ead" />
+
+          <!--
+            Monetag Ad Zone Script Loader (Production Only, Consent-Gated per Monetag Section 9).
+            Loads asynchronously without altering, obscuring, or wrapping the tag in hidden iframes
+            (Monetag Sections 7 & 8). No auto-page-reload or forced redirect chains (Section 8.1).
+            Replace YOUR_MONETAG_ZONE_ID and MONETAG_SCRIPT_SRC with your approved Monetag zone tag.
+          -->
+          <script is:inline>
+            (() => {
+              const MONETAG_ZONE_ID = 'YOUR_MONETAG_ZONE_ID';
+              const MONETAG_SCRIPT_SRC = ''; // e.g., 'https://alwingulla.com/88/tag.min.js'
+
+              window.__loadMonetagAds = () => {
+                if (window.__monetagLoaded) return;
+                if (!MONETAG_SCRIPT_SRC || !MONETAG_ZONE_ID || MONETAG_ZONE_ID === 'YOUR_MONETAG_ZONE_ID') {
+                  return;
+                }
+                window.__monetagLoaded = true;
+                const s = document.createElement('script');
+                s.src = MONETAG_SCRIPT_SRC;
+                s.async = true;
+                s.setAttribute('data-zone', MONETAG_ZONE_ID);
+                s.setAttribute('data-cfasync', 'false');
+                document.head.appendChild(s);
+              };
+
+              try {
+                if (localStorage.getItem('sss-cookie-consent') === 'accepted') {
+                  window.__loadMonetagAds();
+                }
+              } catch {}
+            })();
+          </script>
+        </>
+      )
+    }
   </head>
   <body id="top" class="min-h-screen flex flex-col">
     <Header locale={resolvedLang} />
@@ -130,6 +173,7 @@ const schemas =
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
 
     <!-- Global Toast Notification -->
     <div

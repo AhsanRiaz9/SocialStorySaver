@@ -1,9 +1,9 @@
 ---
 /**
- * Fixed-height AdSense-safe container (CLS = 0).
- * Hidden by default (enabled = false) so real visitors do not see empty dashed boxes
- * before Google AdSense approval. Set enabled = true and insert your <ins class="adsbygoogle">
- * unit once approved.
+ * Fixed-height ad-safe container (CLS = 0).
+ * Hidden by default (enabled = false) so visitors do not see empty dashed boxes
+ * until an approved ad unit (e.g., Monetag display zone) is configured.
+ * Never wrap Monetag scripts in hidden iframes or alter third-party tags.
  */
 export interface Props {
   format?: 'leaderboard' | 'rectangle';
@@ -25,7 +25,7 @@ const heightClass = format === 'rectangle' ? 'min-h-[250px]' : 'min-h-[90px]';
       aria-label="Advertisement"
       class={`mx-auto my-6 flex w-full max-w-4xl items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 text-center dark:border-gray-800 dark:bg-gray-900/50 ${heightClass}`}
     >
-      <!-- Insert your Google AdSense <ins class="adsbygoogle"> unit here -->
+      <!-- Insert your approved display ad unit here -->
       <span class="text-[11px] font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">
         {label}
       </span>

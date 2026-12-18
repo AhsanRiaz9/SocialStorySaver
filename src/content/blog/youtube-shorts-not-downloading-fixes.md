@@ -47,4 +47,4 @@ High-bitrate 1080p Shorts can be 20–30 MB. On unstable mobile data, the connec
 
 Many older downloader sites hijack the download button with pop-under redirects that ad blockers stop, making it look like the download is broken.
 
-**Fix:** Use a zero-pop-up downloader like [SocialStorySaver (SSS)](/) where clicking **Download** streams the clean file directly with an inline progress indicator.
+**Fix:** Use a clean-UX downloader like [SocialStorySaver (SSS)](/) where clicking **Download** streams the clean file directly with an inline progress indicator and no fake download buttons.

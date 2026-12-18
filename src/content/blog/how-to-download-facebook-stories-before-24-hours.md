@@ -13,7 +13,7 @@ keywords:
 
 Facebook Stories vanish automatically after **24 hours**, which makes it frustrating when you want to keep a public creator announcement, event clip, or tutorial for offline viewing.
 
-With [SocialStorySaver's Facebook Story Downloader](/facebook-story-downloader), you can save any **public** Facebook Story in original HD MP4 (with music) or JPG directly from your browser—with zero pop-ups and no Facebook login.
+With [SocialStorySaver's Facebook Story Downloader](/facebook-story-downloader), you can save any **public** Facebook Story in original HD MP4 (with music) or JPG directly from your browser—100% free, ad-supported, with clean UX and no Facebook login.
 
 ## Step-by-Step: Save a Public Facebook Story Online
 

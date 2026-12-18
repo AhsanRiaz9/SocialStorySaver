@@ -13,7 +13,7 @@ keywords:
 
 Saving a video directly inside the TikTok app stamps a bouncing watermark and creator handle over the clip—and sometimes the native **Save video** button is turned off completely.
 
-With [SocialStorySaver's TikTok Video Downloader](/tiktok-video-downloader), you can download any public TikTok video in **1080p Full HD MP4** cleanly without watermarks, without installing iOS shortcut packs, and without pop-under ads.
+With [SocialStorySaver's TikTok Video Downloader](/tiktok-video-downloader), you can download any public TikTok video in **1080p Full HD MP4** cleanly without watermarks, without installing iOS shortcut packs, and with no fake download buttons.
 
 ## How to Save TikTok Videos Without Watermark on iPhone (iOS Safari)
 

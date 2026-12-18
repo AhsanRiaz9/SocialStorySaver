@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const content = `# SocialStorySaver (SSS)
 
-> SocialStorySaver (SSS) is a fast, free, browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Stories/Reels/Highlights, watermark-free TikTok videos/MP3/Slideshows, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Zero pop-ups, no login required, 7 languages (EN, ES, PT, DE, HI, UR, AR), built on Astro + Cloudflare Pages.
+> SocialStorySaver (SSS) is a fast, 100% free, ad-supported browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Stories/Reels/Highlights, watermark-free TikTok videos/MP3/Slideshows, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Clean UX with no fake download buttons, no login required, 7 languages (EN, ES, PT, DE, HI, UR, AR), built on Astro + Cloudflare Pages.
 
 ## Core Downloader Tools
 - [All-in-One Story Saver & Video Downloader](${origin}/): Universal downloader supporting public links across Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.

@@ -4,7 +4,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout
   title="Privacy Policy — SocialStorySaver"
-  description="Read SocialStorySaver's Privacy Policy regarding zero account tracking, temporary URL processing, cookies, and Google AdSense compliance."
+  description="Read SocialStorySaver's Privacy Policy covering zero account tracking, temporary URL processing, EU/GDPR cookie consent, and Monetag advertising compliance."
   canonicalPath="/privacy-policy"
   breadcrumbs={[
     { label: 'Home', href: '/' },
@@ -13,11 +13,11 @@ import MainLayout from '../layouts/MainLayout.astro';
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy</h1>
-    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: January 2026</p>
+    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: April 2026</p>
 
-    <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white">
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-slate-900 dark:[&_h3]:text-white">
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">1. Information We Do Not Collect</h2>
+        <h2>1. Information We Do Not Collect</h2>
         <p class="mt-2">
           SocialStorySaver does not require user accounts, passwords, or social media logins.
           We do not store downloaded media files on our servers, nor do we keep a permanent
@@ -26,30 +26,125 @@ import MainLayout from '../layouts/MainLayout.astro';
       </section>
 
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">2. Temporary Processing &amp; Edge Logs</h2>
+        <h2>2. Temporary Processing &amp; Edge Logs</h2>
         <p class="mt-2">
           When you request media extraction, the URL or public username is processed transiently
           at the edge to locate the public source media link. Standard server security logs
           (such as anonymized IP rate-limiting metadata via Cloudflare) may be retained briefly
-          to prevent automated abuse.
+          to prevent automated abuse and maintain service stability.
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">3. Cookies &amp; Advertising (Google AdSense)</h2>
+        <h2>3. Advertising, Cookies &amp; Third-Party Partners</h2>
         <p class="mt-2">
-          We may display clean, non-intrusive display advertisements via Google AdSense or
-          similar networks. Third-party vendors, including Google, use cookies to serve ads
-          based on a user's prior visits. You may opt out of personalized advertising by visiting
-          Google Ads Settings.
+          We partner with third-party advertising networks, including{' '}
+          <strong>Monetag (Propeller Ads Ltd)</strong>, to keep SocialStorySaver 100% free and
+          maintain high-speed global servers and edge CDN infrastructure.
+        </p>
+
+        <div class="mt-4 space-y-4">
+          <div>
+            <h3>How Advertising Technologies Work</h3>
+            <p class="mt-1">
+              Third-party advertisers and ad networks may place and read cookies, web beacons,
+              pixels, or local shared objects on visitors&rsquo; browsers to serve and measure
+              advertisements based on non-sensitive technical signals such as browser type,
+              operating system, device category, language, or general geographic location.
+            </p>
+          </div>
+
+          <div>
+            <h3>No Access to User Inputs or Media</h3>
+            <p class="mt-1">
+              <strong>
+                Monetag and our advertising partners do not have access to pasted social media
+                URLs, public @usernames, or downloaded media files.
+              </strong>{' '}
+              Your downloader queries are processed strictly between your browser and our
+              ephemeral edge endpoints and are never sold or shared with ad networks.
+            </p>
+          </div>
+
+          <div>
+            <h3>EU / EEA Consent (GDPR Compliance)</h3>
+            <p class="mt-1">
+              Visitors in the European Union (EU) and European Economic Area (EEA) are presented
+              with a Cookie Consent Banner before any third-party advertising scripts, cookies,
+              or local storage technologies are activated. You may accept, reject, or update
+              your advertising cookie preferences at any time:{' '}
+              <button
+                type="button"
+                onclick="window.openCookiePreferences && window.openCookiePreferences()"
+                class="cursor-pointer font-semibold text-indigo-600 underline hover:text-indigo-500 dark:text-indigo-400"
+              >
+                Manage Cookie Preferences
+              </button>
+              .
+            </p>
+          </div>
+
+          <div>
+            <h3>User Opt-Out Instructions</h3>
+            <p class="mt-1">
+              You can opt out of personalized advertising or restrict third-party cookies at any
+              time using the following methods:
+            </p>
+            <ul class="mt-2 list-disc space-y-1.5 pl-5">
+              <li>
+                <strong>Monetag Opt-Out:</strong> Visit Monetag&rsquo;s official opt-out page at{' '}
+                <a
+                  href="https://monetag.com/opt-out/"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="text-indigo-600 hover:underline dark:text-indigo-400"
+                >
+                  https://monetag.com/opt-out/
+                </a>{' '}
+                to opt out of interest-based advertising from Monetag (Propeller Ads Ltd).
+              </li>
+              <li>
+                <strong>Site Cookie Banner:</strong> Click{' '}
+                <button
+                  type="button"
+                  onclick="window.openCookiePreferences && window.openCookiePreferences()"
+                  class="cursor-pointer font-semibold text-indigo-600 underline hover:text-indigo-500 dark:text-indigo-400"
+                >
+                  Cookie Settings
+                </button>{' '}
+                to reject advertising cookies on SocialStorySaver.
+              </li>
+              <li>
+                <strong>Browser Controls:</strong> Clear or block third-party cookies and site
+                data directly in your browser settings (Chrome, Safari, Firefox, Edge, or Brave).
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Essential Browser Storage</h2>
+        <p class="mt-2">
+          We use minimal local browser storage (<code>localStorage</code>) solely to remember
+          your chosen light/dark appearance theme (<code>sss-theme</code>) and your cookie
+          consent preference (<code>sss-cookie-consent</code>).
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">4. Contact</h2>
+        <h2>5. Contact</h2>
         <p class="mt-2">
-          For privacy inquiries, please reach out via our{' '}
-          <a href="/contact" class="text-indigo-600 hover:underline">Contact page</a>.
+          For privacy inquiries or data protection requests, please reach out via our{' '}
+          <a href="/contact" class="text-indigo-600 hover:underline dark:text-indigo-400">Contact page</a>{' '}
+          or email{' '}
+          <a
+            href="mailto:contact@socialstorysaver.com"
+            class="text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            contact@socialstorysaver.com
+          </a>
+          .
         </p>
       </section>
     </div>

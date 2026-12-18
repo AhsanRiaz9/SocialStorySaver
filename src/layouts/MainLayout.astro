@@ -138,8 +138,10 @@ const schemas =
           <script is:inline>
             (() => {
               const MONETAG_ZONES = [
-                { zone: '12516629', src: 'https://al5sm.com/tag.min.js' }, // OnClick
+                // { zone: '12516629', src: 'https://al5sm.com/tag.min.js' }, // OnClick (disabled for clean UX & lower bounce rate)
                 { zone: '12516632', src: 'https://n6wxm.com/vignette.min.js' }, // Vignette Banner
+                { zone: '12517342', src: 'https://nap5k.com/tag.min.js' }, // In-Page Push
+                { src: 'https://5gvci.com/act/files/tag.min.js?z=12517348' }, // Push Notifications (/sw.js)
               ];
 
               window.__loadMonetagAds = () => {
@@ -149,7 +151,7 @@ const schemas =
                 if (!target) return;
                 MONETAG_ZONES.forEach(({ zone, src }) => {
                   const s = document.createElement('script');
-                  s.dataset.zone = zone;
+                  if (zone) s.dataset.zone = zone;
                   s.src = src;
                   s.async = true;
                   s.setAttribute('data-cfasync', 'false');

@@ -13,7 +13,7 @@ keywords:
 
 YouTube lets you watch Shorts offline inside the YouTube app with Premium, but it does **not** let you export a standard `.mp4` file directly into your **iPhone Photos** or **Android Gallery**.
 
-With [SocialStorySaver's YouTube Shorts Downloader](/youtube-shorts-downloader), you can save any public Short in crisp **1080p Full HD MP4** (with sound) or extract **MP3/M4A audio** straight in your browser—no app install and zero pop-ups.
+With [SocialStorySaver's YouTube Shorts Downloader](/youtube-shorts-downloader), you can save any public Short in crisp **1080p Full HD MP4** (with sound) or extract **MP3/M4A audio** straight in your browser—100% free, ad-supported, with no app install and no fake download buttons.
 
 ## How to Save YouTube Shorts on iPhone (iOS Safari)
 

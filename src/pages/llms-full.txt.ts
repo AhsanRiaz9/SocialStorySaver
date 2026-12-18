@@ -21,7 +21,7 @@ Contact: contact@socialstorysaver.com
 Languages: English (/), Spanish (/es/), Portuguese (/pt/), German (/de/), Hindi (/hi/), Urdu (/ur/), Arabic (/ar/)
 
 ## What Makes SocialStorySaver Different
-1. Zero Pop-Ups & Clean Mobile UX: No pop-under ads, no fake download buttons, no APK or browser extension installs required.
+1. Clean UX & No Fake Download Buttons: 100% free and ad-supported with a fast, uncluttered interface and no APK or browser extension installs required.
 2. Multi-Platform Silo Architecture: Covers Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts under one fast domain.
 3. 1080p HD MP4 + Synchronized Audio: Delivers standard H.264 MP4 + AAC audio files compatible with iPhone Photos, Android Gallery, Windows, and macOS.
 4. Privacy & Copyright Boundaries: Strictly supports publicly accessible content for personal offline viewing. Does not ask for social media logins or store downloaded media on its servers.

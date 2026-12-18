@@ -135,14 +135,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. Guarda en HD MP4 o MP3',
-        body: 'Elige 1080p HD, 720p o audio MP3 sin marcas de agua ni ventanas emergentes.',
+        body: 'Elige 1080p HD, 720p o audio MP3 sin marcas de agua ni botones de descarga falsos.',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — Descargar Historias de Instagram, TikTok y Videos HD Gratis',
       description:
         'Descargador gratis todo en uno para guardar historias de Instagram anónimamente, videos de TikTok sin marca de agua, Facebook Reels, Snapchat y YouTube Shorts en 1080p HD.',
-      badge: 'Story Saver Todo-en-Uno • Sin Pop-Ups • 100% Gratis',
+      badge: 'Story Saver Todo-en-Uno • 100% Gratis • Con Anuncios',
       h1Prefix: 'Descarga Historias y',
       h1Accent: 'Videos en HD Gratis',
       subtitle:
@@ -152,10 +152,10 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: 'Cómo descargar historias y videos en 3 pasos',
       seoHeading: 'Por qué elegir SocialStorySaver (SSS)',
       seoIntro:
-        'Rápido, limpio y sin anuncios invasivos: diseñado para móviles (iPhone y Android) y PC.',
+        'Rápido, limpio y 100% gratis con anuncios ligeros: diseñado para móviles (iPhone y Android) y PC.',
       features: [
         {
-          title: 'Sin Ventanas Emergentes (Zero Pop-Ups)',
+          title: 'UX Limpia • Sin Botones Falsos',
           body: 'Experiencia limpia y segura sin redirecciones molestas ni botones falsos de descarga.',
         },
         {
@@ -243,7 +243,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'Videos de TikTok',
         title: 'Descargar Videos de TikTok Sin Marca de Agua HD (MP4 y MP3 Gratis)',
         description:
-          'Descarga videos de TikTok sin marca de agua en 1080p HD MP4 o convierte TikTok a MP3 online gratis sin instalar apps ni anuncios pop-up.',
+          'Descarga videos de TikTok sin marca de agua en 1080p HD MP4 o convierte TikTok a MP3 online gratis sin instalar apps ni botones falsos.',
         badge: 'TikTok Sin Marca de Agua • HD MP4 y MP3',
         h1Prefix: 'Descargar TikTok',
         h1Accent: 'Sin Marca de Agua',
@@ -254,7 +254,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'Cómo descargar videos de TikTok sin marca de agua',
         seoHeading: 'El mejor descargador limpio de TikTok',
         seoIntro:
-          'Olvídate de los pop-ups invasivos: guarda TikToks en MP4 sin marca de agua desde cualquier dispositivo.',
+          'Interfaz limpia y sin botones falsos: guarda TikToks en MP4 sin marca de agua desde cualquier dispositivo.',
         features: [
           {
             title: 'Sin Logo ni Marca de Agua',
@@ -317,7 +317,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'Descarga contenido público de Facebook sin vincular tu cuenta.',
           },
           {
-            title: 'Sin Pop-Ups ni Extensiones',
+            title: 'UX Limpia sin Extensiones',
             body: 'Seguro y rápido directamente desde Safari, Chrome o Edge.',
           },
         ],
@@ -387,7 +387,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'YouTube Shorts',
         title: 'Descargar YouTube Shorts en 1080p HD MP4 y MP3 Gratis Online',
         description:
-          'Convierte y descarga YouTube Shorts a MP4 1080p Full HD con sonido o extrae audio MP3 directamente a tu galería sin programas ni pop-ups.',
+          'Convierte y descarga YouTube Shorts a MP4 1080p Full HD con sonido o extrae audio MP3 directamente a tu galería sin programas ni registro.',
         badge: 'YouTube Shorts HD • 1080p MP4 y MP3',
         h1Prefix: 'Descargar YouTube',
         h1Accent: 'Shorts en HD',
@@ -414,7 +414,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
           },
           {
             title: 'Sin Software ni Extensiones',
-            body: '100% online, rápido y sin anuncios emergentes.',
+            body: '100% online, rápido y con una interfaz limpia sin botones de descarga falsos.',
           },
         ],
         faqs: [
@@ -451,14 +451,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. Salve em HD MP4 ou MP3',
-        body: 'Escolha 1080p Full HD, 720p ou áudio MP3 sem marca d’água e sem pop-ups.',
+        body: 'Escolha 1080p Full HD, 720p ou áudio MP3 sem marca d’água e sem botões de download falsos.',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — Baixar Stories do Instagram, TikTok e Vídeos HD Grátis',
       description:
         'Baixador gratuito tudo-em-um para salvar stories do Instagram anonimamente, vídeos do TikTok sem marca d’água, Reels do Facebook, Snapchat e YouTube Shorts em 1080p.',
-      badge: 'Story Saver Tudo-em-Um • Sem Pop-Ups • 100% Grátis',
+      badge: 'Story Saver Tudo-em-Um • 100% Grátis • Com Anúncios',
       h1Prefix: 'Baixe Stories e',
       h1Accent: 'Vídeos em HD Grátis',
       subtitle:
@@ -468,10 +468,10 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: 'Como baixar stories e vídeos em 3 passos',
       seoHeading: 'Por que usar o SocialStorySaver (SSS)?',
       seoIntro:
-        'Rápido, limpo e sem anúncios invasivos — otimizado para iPhone, Android e computador.',
+        'Rápido, limpo e 100% grátis com anúncios leves — otimizado para iPhone, Android e computador.',
       features: [
         {
-          title: 'Zero Pop-Ups e Redirecionamentos',
+          title: 'UX Limpa • Sem Botões Falsos',
           body: 'Interface limpa sem janelas irritantes nem botões falsos de download.',
         },
         {
@@ -570,7 +570,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'Como baixar vídeo do TikTok sem marca d’água',
         seoHeading: 'Baixador Rápido de TikTok HD e MP3',
         seoIntro:
-          'Sem pop-ups irritantes: baixe vídeos limpos do TikTok direto para o seu celular ou PC.',
+          'Interface limpa e sem botões falsos: baixe vídeos limpos do TikTok direto para o seu celular ou PC.',
         features: [
           {
             title: 'Vídeo Limpo Sem Logo',
@@ -634,7 +634,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
           },
           {
             title: 'Experiência Limpa',
-            body: 'Sem redirecionamentos de anúncios nem extensões obrigatórias.',
+            body: 'Interface limpa sem botões falsos nem extensões obrigatórias.',
           },
         ],
         faqs: [
@@ -729,7 +729,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'Compatível com todos os links públicos compartilhados no app do YouTube.',
           },
           {
-            title: '100% Online e Sem Pop-Ups',
+            title: '100% Online e UX Limpa',
             body: 'Rápido, limpo e gratuito no iPhone, Android e PC.',
           },
         ],
@@ -767,14 +767,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. HD MP4 या MP3 सेव करें',
-        body: 'बिना वॉटरमार्क और बिना पॉप-अप के सीधे अपनी फोन गैलरी में सेव करें।',
+        body: 'बिना वॉटरमार्क और बिना फेक डाउनलोड बटन के सीधे अपनी फोन गैलरी में सेव करें।',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — Instagram Story, YouTube Shorts और Video Downloader फ्री',
       description:
         'फ्री ऑल-इन-वन स्टोरी सेवर और वीडियो डाउनलोडर। Instagram Story, Reels, TikTok (बिना वॉटरमार्क), Facebook, Snapchat और YouTube Shorts 1080p HD में डाउनलोड करें।',
-      badge: 'ऑल-इन-वन स्टोरी सेवर • बिना पॉप-अप • 100% फ्री',
+      badge: 'ऑल-इन-वन स्टोरी सेवर • 100% फ्री • विज्ञापन समर्थित',
       h1Prefix: 'सोशल मीडिया स्टोरी और',
       h1Accent: 'HD वीडियो डाउनलोड करें',
       subtitle:
@@ -784,11 +784,11 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: '3 आसान स्टेप्स में वीडियो और स्टोरी डाउनलोड करें',
       seoHeading: 'SocialStorySaver (SSS) क्यों इस्तेमाल करें?',
       seoIntro:
-        'तेज़, सुरक्षित और बिना परेशान करने वाले पॉप-अप ऐड्स के—Android, iPhone और PC के लिए बनाया गया।',
+        'तेज़, सुरक्षित और साफ़ UX (कोई फेक डाउनलोड बटन नहीं)—Android, iPhone और PC के लिए बनाया गया।',
       features: [
         {
-          title: 'बिना पॉप-अप और रीडायरेक्ट',
-          body: 'साफ़ और तेज़ अनुभव—कोई फेक डाउनलोड बटन या पॉप-अप विज्ञापन नहीं।',
+          title: 'साफ़ UX • कोई फेक डाउनलोड बटन नहीं',
+          body: '100% फ्री और हल्के विज्ञापनों द्वारा समर्थित—कोई फेक डाउनलोड बटन नहीं।',
         },
         {
           title: '1080p Full HD MP4 और MP3',
@@ -875,7 +875,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'TikTok डाउनलोडर',
         title: 'TikTok Video Downloader Without Watermark — HD MP4 और MP3 फ्री',
         description:
-          'बिना वॉटरमार्क के TikTok वीडियो 1080p HD MP4 में डाउनलोड करें या TikTok ऑडियो को MP3 में बदलें—100% फ्री और बिना पॉप-अप ऐड्स।',
+          'बिना वॉटरमार्क के TikTok वीडियो 1080p HD MP4 में डाउनलोड करें या TikTok ऑडियो को MP3 में बदलें—100% फ्री और साफ़ UX।',
         badge: 'TikTok बिना वॉटरमार्क • HD MP4 और MP3',
         h1Prefix: 'TikTok वीडियो',
         h1Accent: 'बिना वॉटरमार्क डाउनलोड करें',
@@ -886,7 +886,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'TikTok वीडियो बिना वॉटरमार्क कैसे डाउनलोड करें',
         seoHeading: 'साफ़ और तेज़ TikTok डाउनलोडर',
         seoIntro:
-          'बिना किसी पॉप-अप रीडायरेक्ट के सीधे अपने मोबाइल या लैपटॉप पर TikTok वीडियो सेव करें।',
+          'बिना किसी फेक डाउनलोड बटन के सीधे अपने मोबाइल या लैपटॉप पर TikTok वीडियो सेव करें।',
         features: [
           {
             title: 'बिना वॉटरमार्क क्लियर MP4',
@@ -950,7 +950,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
           },
           {
             title: 'तेज़ और सुरक्षित',
-            body: 'बिना पॉप-अप ऐड्स के सीधे गैलरी में डाउनलोड।',
+            body: 'साफ़ इंटरफ़ेस के साथ सीधे गैलरी में डाउनलोड।',
           },
         ],
         faqs: [
@@ -1045,7 +1045,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'YouTube ऐप से कॉपी किए गए सभी पब्लिक शेयर लिंक सपोर्टेड हैं।',
           },
           {
-            title: 'बिना सॉफ्टवेयर और बिना पॉप-अप',
+            title: 'बिना सॉफ्टवेयर और साफ़ UX',
             body: 'Android, iPhone और लैपटॉप पर तुरंत फ्री डाउनलोड।',
           },
         ],
@@ -1083,14 +1083,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. احفظ بصيغة MP4 أو MP3',
-        body: 'اختر جودة 1080p HD أو الصوت MP3 بدون علامة مائية وبدون نوافذ منبثقة.',
+        body: 'اختر جودة 1080p HD أو الصوت MP3 بدون علامة مائية وبدون أزرار تحميل وهمية.',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — تحميل ستوري انستقرام وسناب شات وفيديوهات تيك توك HD مجاناً',
       description:
         'أداة مجانية شاملة لتحميل ستوري انستقرام وسناب شات بدون علمهم، وتحميل فيديوهات تيك توك بدون علامة مائية وريلز فيسبوك ويوتيوب شورتس بجودة 1080p HD.',
-      badge: 'تحميل شامل للستوري والفيديو • بدون نوافذ منبثقة • مجاني 100%',
+      badge: 'تحميل شامل للستوري والفيديو • مجاني 100% • مدعوم بالإعلانات',
       h1Prefix: 'حمّل الستوري و',
       h1Accent: 'الفيديوهات بجودة HD',
       subtitle:
@@ -1100,10 +1100,10 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: 'طريقة تحميل الستوري والفيديو في 3 خطوات',
       seoHeading: 'لماذا تختار SocialStorySaver (SSS)؟',
       seoIntro:
-        'سريع ونظيف بدون إعلانات مزعجة — مصمم للعمل بسلاسة على آيفون وأندرويد والكمبيوتر.',
+        'سريع ونظيف ومجاني 100% بدعم إعلانات خفيفة — مصمم للعمل بسلاسة على آيفون وأندرويد والكمبيوتر.',
       features: [
         {
-          title: 'بدون نوافذ منبثقة (Zero Pop-Ups)',
+          title: 'واجهة نظيفة • بدون أزرار تحميل وهمية',
           body: 'تجربة نظيفة وآمنة بدون تحويلات مزعجة أو أزرار تحميل وهمية.',
         },
         {
@@ -1191,7 +1191,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'فيديو تيك توك',
         title: 'تحميل فيديو تيك توك بدون علامة مائية HD — MP4 و MP3 مجاناً',
         description:
-          'حمّل فيديوهات تيك توك بدون علامة مائية بجودة 1080p HD MP4 أو حوّل تيك توك إلى صوت MP3 مجاناً بدون برامج أو إعلانات منبثقة.',
+          'حمّل فيديوهات تيك توك بدون علامة مائية بجودة 1080p HD MP4 أو حوّل تيك توك إلى صوت MP3 مجاناً بدون برامج أو أزرار وهمية.',
         badge: 'تيك توك بدون علامة مائية • HD MP4 و MP3',
         h1Prefix: 'تحميل تيك توك',
         h1Accent: 'بدون علامة مائية',
@@ -1202,7 +1202,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'طريقة تحميل فيديو تيك توك بدون علامة مائية',
         seoHeading: 'أداة تحميل تيك توك نظيفة وسريعة',
         seoIntro:
-          'احفظ فيديوهات تيك توك مباشرة على هاتفك بدون نوافذ منبثقة مزعجة.',
+          'احفظ فيديوهات تيك توك مباشرة على هاتفك بواجهة نظيفة وبدون أزرار تحميل وهمية.',
         features: [
           {
             title: 'بدون شعار تيك توك',
@@ -1265,7 +1265,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'لا حاجة لربط حسابك في فيسبوك لتحميل المقاطع العامة.',
           },
           {
-            title: 'مجاني وبدون إعلانات مزعجة',
+            title: 'مجاني 100% بواجهة نظيفة',
             body: 'واجهة نظيفة وسريعة على جميع الأجهزة.',
           },
         ],
@@ -1361,7 +1361,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'يعمل مع جميع روابط المشاركة العامة من تطبيق يوتيوب.',
           },
           {
-            title: 'أونلاين 100% بدون نوافذ منبثقة',
+            title: 'أونلاين 100% بواجهة نظيفة',
             body: 'سريع وآمن على آيفون وأندرويد والكمبيوتر.',
           },
         ],
@@ -1399,14 +1399,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. In HD MP4 oder MP3 speichern',
-        body: 'Wähle 1080p Full HD, 720p oder MP3-Audio ohne Wasserzeichen und ohne nervige Pop-ups.',
+        body: 'Wähle 1080p Full HD, 720p oder MP3-Audio ohne Wasserzeichen und ohne gefälschte Download-Buttons.',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — Instagram Story, TikTok & Video Downloader HD Kostenlos',
       description:
         'Kostenloser All-in-One Story Saver & Video Downloader. Lade öffentliche Instagram Stories anonym, TikTok ohne Wasserzeichen, Facebook Reels, Snapchat und YouTube Shorts in 1080p HD.',
-      badge: 'All-in-One Story Saver • Keine Pop-Ups • 100% Kostenlos',
+      badge: 'All-in-One Story Saver • 100% Kostenlos • Werbefinanziert',
       h1Prefix: 'Stories & Videos in',
       h1Accent: 'Full HD Herunterladen',
       subtitle:
@@ -1416,11 +1416,11 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: 'Stories & Videos in 3 Schritten herunterladen',
       seoHeading: 'Warum SocialStorySaver (SSS) nutzen?',
       seoIntro:
-        'Schnell, sauber und ohne Pop-up-Werbung — optimiert für iPhone, Android, Windows und Mac.',
+        'Schnell, sauber und 100% kostenlos (werbefinanziert) — optimiert für iPhone, Android, Windows und Mac.',
       features: [
         {
-          title: 'Ohne Pop-Ups & Weiterleitungen',
-          body: 'Saubere Oberfläche ohne aggressive Pop-under-Ads oder gefälschte Download-Buttons.',
+          title: 'Saubere UX • Keine gefälschten Buttons',
+          body: '100% kostenlos und werbefinanziert mit sauberer Oberfläche und ohne gefälschte Download-Buttons.',
         },
         {
           title: 'Originalqualität 1080p Full HD',
@@ -1507,7 +1507,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'TikTok Downloader',
         title: 'TikTok Video Downloader Ohne Wasserzeichen — HD MP4 & MP3 Kostenlos',
         description:
-          'Lade TikTok-Videos ohne Wasserzeichen in 1080p Full HD MP4 herunter oder konvertiere TikTok zu MP3 Audio kostenlos ohne Pop-ups.',
+          'Lade TikTok-Videos ohne Wasserzeichen in 1080p Full HD MP4 herunter oder konvertiere TikTok zu MP3 Audio kostenlos mit sauberer UX.',
         badge: 'TikTok Ohne Wasserzeichen • HD MP4 & MP3',
         h1Prefix: 'TikTok Videos',
         h1Accent: 'Ohne Wasserzeichen',
@@ -1518,7 +1518,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'TikTok ohne Wasserzeichen herunterladen',
         seoHeading: 'Schneller TikTok HD & MP3 Downloader',
         seoIntro:
-          'Saubere Alternative ohne Pop-under-Werbung — unterstützt auch vm.tiktok.com Kurzlinks.',
+          'Saubere Alternative ohne gefälschte Download-Buttons — unterstützt auch vm.tiktok.com Kurzlinks.',
         features: [
           {
             title: 'Kein TikTok-Logo',
@@ -1582,7 +1582,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
           },
           {
             title: 'Sauber & Werbearm',
-            body: 'Keine Erweiterungen und keine Pop-up-Weiterleitungen.',
+            body: 'Keine Erweiterungen und keine gefälschten Download-Buttons.',
           },
         ],
         faqs: [
@@ -1677,7 +1677,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'Alle öffentlichen YouTube-Share-Links werden unterstützt.',
           },
           {
-            title: '100% Online ohne Pop-Ups',
+            title: '100% Online & Saubere UX',
             body: 'Schnell, kostenlos und ohne Software auf Mobilgeräten und PC.',
           },
         ],
@@ -1715,14 +1715,14 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
       {
         title: '3. HD MP4 یا MP3 محفوظ کریں',
-        body: 'بغیر واٹر مارک اور بغیر پاپ اپ اشتہارات کے سیدھا فون گیلری میں سیو کریں۔',
+        body: 'بغیر واٹر مارک اور بغیر جعلی ڈاؤن لوڈ بٹن کے سیدھا فون گیلری میں سیو کریں۔',
       },
     ],
     home: {
       title: 'SocialStorySaver (SSS) — انسٹاگرام اسٹوری، ٹک ٹاک اور یوٹیوب شارٹس ڈاؤن لوڈر مفت',
       description:
         'مفت آل ان ون اسٹوری سیور اور ویڈیو ڈاؤن لوڈر۔ انسٹاگرام اسٹوری، ریلز، ٹک ٹاک بغیر واٹر مارک، فیس بک، اسنیپ چیٹ اور یوٹیوب شارٹس 1080p HD میں ڈاؤن لوڈ کریں۔',
-      badge: 'آل ان ون اسٹوری سیور • بغیر پاپ اپ • 100% مفت',
+      badge: 'آل ان ون اسٹوری سیور • 100% مفت • اشتہارات کے ساتھ',
       h1Prefix: 'سوشل میڈیا اسٹوریز اور',
       h1Accent: 'HD ویڈیوز مفت ڈاؤن لوڈ کریں',
       subtitle:
@@ -1732,11 +1732,11 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       howToHeading: '3 آسان مراحل میں ویڈیوز اور اسٹوریز ڈاؤن لوڈ کریں',
       seoHeading: 'SocialStorySaver (SSS) کیوں استعمال کریں؟',
       seoIntro:
-        'تیز، صاف اور بغیر تنگ کرنے والے پاپ اپ اشتہارات کے — آئی فون، اینڈرائیڈ اور کمپیوٹر کے لیے بہترین۔',
+        'تیز، صاف اور 100% مفت (ہلکے اشتہارات کے ساتھ) — آئی فون، اینڈرائیڈ اور کمپیوٹر کے لیے بہترین۔',
       features: [
         {
-          title: 'بغیر پاپ اپ اور ری ڈائریکٹ',
-          body: 'صاف اور محفوظ انٹرفیس — کوئی جعلی ڈاؤن لوڈ بٹن یا پاپ اپ اشتہار نہیں۔',
+          title: 'صاف انٹرفیس • کوئی جعلی بٹن نہیں',
+          body: '100% مفت اور ہلکے اشتہارات کے ساتھ صاف انٹرفیس — کوئی جعلی ڈاؤن لوڈ بٹن نہیں۔',
         },
         {
           title: 'اصل 1080p Full HD کوالٹی',
@@ -1823,7 +1823,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         shortLabel: 'ٹک ٹاک ڈاؤن لوڈر',
         title: 'ٹک ٹاک ویڈیو ڈاؤن لوڈر بغیر واٹر مارک — HD MP4 اور MP3 مفت',
         description:
-          'ٹک ٹاک ویڈیوز بغیر واٹر مارک کے 1080p HD MP4 میں ڈاؤن لوڈ کریں یا ٹک ٹاک آڈیو MP3 میں نکالیں — بالکل مفت اور بغیر پاپ اپ۔',
+          'ٹک ٹاک ویڈیوز بغیر واٹر مارک کے 1080p HD MP4 میں ڈاؤن لوڈ کریں یا ٹک ٹاک آڈیو MP3 میں نکالیں — بالکل مفت اور صاف انٹرفیس کے ساتھ۔',
         badge: 'ٹک ٹاک بغیر واٹر مارک • HD MP4 اور MP3',
         h1Prefix: 'ٹک ٹاک ویڈیو',
         h1Accent: 'بغیر واٹر مارک ڈاؤن لوڈ کریں',
@@ -1834,7 +1834,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
         howToHeading: 'ٹک ٹاک ویڈیو بغیر واٹر مارک کیسے ڈاؤن لوڈ کریں',
         seoHeading: 'صاف اور تیز ٹک ٹاک ڈاؤن لوڈر',
         seoIntro:
-          'بغیر کسی پاپ اپ اشتہار کے سیدھا اپنے موبائل یا کمپیوٹر پر ٹک ٹاک ویڈیوز محفوظ کریں۔',
+          'بغیر کسی جعلی ڈاؤن لوڈ بٹن کے سیدھا اپنے موبائل یا کمپیوٹر پر ٹک ٹاک ویڈیوز محفوظ کریں۔',
         features: [
           {
             title: 'بغیر واٹر مارک صاف MP4',
@@ -1898,7 +1898,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
           },
           {
             title: 'تیز اور محفوظ',
-            body: 'بغیر پاپ اپ اشتہارات کے سیدھا گیلری میں ڈاؤن لوڈ۔',
+            body: 'صاف انٹرفیس کے ساتھ سیدھا گیلری میں ڈاؤن لوڈ۔',
           },
         ],
         faqs: [
@@ -1993,7 +1993,7 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
             body: 'یوٹیوب ایپ سے کاپی کیے گئے تمام پبلک لنکس سپورٹڈ ہیں۔',
           },
           {
-            title: 'بغیر سافٹ ویئر اور بغیر پاپ اپ',
+            title: 'بغیر سافٹ ویئر اور صاف انٹرفیس',
             body: 'اینڈرائیڈ، آئی فون اور کمپیوٹر پر فوری مفت ڈاؤن لوڈ۔',
           },
         ],

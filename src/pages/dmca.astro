@@ -4,7 +4,7 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout
   title="DMCA & Copyright Policy — SocialStorySaver"
-  description="Copyright compliance and DMCA notice instructions for SocialStorySaver."
+  description="Copyright compliance, public-media scope, anti-DRM-bypass commitment, and DMCA takedown procedure for SocialStorySaver."
   canonicalPath="/dmca"
   breadcrumbs={[
     { label: 'Home', href: '/' },
@@ -13,33 +13,80 @@ import MainLayout from '../layouts/MainLayout.astro';
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
     <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">DMCA &amp; Copyright Policy</h1>
-    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: February 2026</p>
+    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: April 2026</p>
 
     <div class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-slate-900 dark:[&_h2]:text-white">
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">1. No Hosted Media</h2>
+        <h2>1. Technical Tool for Public Media Only</h2>
         <p class="mt-2">
-          SocialStorySaver does not host, cache, or store any user videos, photos, or audio files
-          on its servers. All downloads occur directly from the original third-party platform CDNs
-          for publicly accessible content.
+          SocialStorySaver is a technical browser-based tool intended strictly for{' '}
+          <strong>publicly accessible media</strong> and{' '}
+          <strong>personal, non-commercial offline viewing</strong>. We do not host, cache,
+          re-upload, or store any user videos, photos, or audio files on our servers. All
+          downloads are retrieved directly from original third-party platform CDNs for publicly
+          available content.
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-semibold text-slate-900">2. Reporting Copyright Concerns</h2>
+        <h2>2. No Authentication Bypass, Private Scraping, or DRM Circumvention</h2>
         <p class="mt-2">
-          We respect the intellectual property rights of creators and comply with the Digital
-          Millennium Copyright Act (DMCA). If you believe your work is being referenced
-          improperly or wish to request a domain/URL block on our extractor, please submit a
-          written notice via our <a href="/contact" class="text-indigo-600 hover:underline">Contact page</a>{' '}
-          including:
+          SocialStorySaver respects creator privacy and copyright law:
         </p>
-        <ul class="mt-2 list-disc space-y-1 pl-5">
-          <li>Identification of the copyrighted work claimed to have been infringed.</li>
-          <li>The specific public URL(s) or profile handle you wish to have blocked.</li>
-          <li>Your contact information (name and email address).</li>
-          <li>A good-faith statement that the use is not authorized by the copyright owner.</li>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5">
+          <li>
+            Our service <strong>does not bypass authentication, private account walls,
+            login-restricted content, or DRM protections</strong>.
+          </li>
+          <li>
+            We strictly prohibit software piracy, warez, and copyright infringement.
+          </li>
+          <li>
+            Users are solely responsible for respecting the intellectual property and copyrights
+            of content creators and source platforms (Instagram, TikTok, Facebook, Snapchat, and
+            YouTube).
+          </li>
         </ul>
+      </section>
+
+      <section>
+        <h2>3. DMCA Takedown &amp; URL/Profile Block Procedure</h2>
+        <p class="mt-2">
+          We comply with the Digital Millennium Copyright Act (17 U.S.C. &sect; 512) and honor
+          creator and rights-holder requests to block specific URLs, domains, or public profile
+          handles from being processed by our tool. To submit a DMCA notice or block request,
+          email{' '}
+          <a
+            href="mailto:contact@socialstorysaver.com?subject=DMCA%20Takedown%20Notice"
+            class="font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          >
+            contact@socialstorysaver.com
+          </a>{' '}
+          or use our{' '}
+          <a href="/contact" class="text-indigo-600 hover:underline dark:text-indigo-400">
+            Contact page
+          </a>{' '}
+          and include:
+        </p>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5">
+          <li>Identification of the copyrighted work claimed to have been infringed.</li>
+          <li>The exact public URL(s), domain, or profile handle you wish to have blocked.</li>
+          <li>Your full legal name, organization (if applicable), and contact email address.</li>
+          <li>
+            A good-faith statement that the disputed use is not authorized by the copyright
+            owner, its agent, or the law.
+          </li>
+          <li>
+            A statement, under penalty of perjury, that the information in your notice is
+            accurate and that you are the copyright owner or authorized to act on the owner&rsquo;s
+            behalf, along with your physical or electronic signature.
+          </li>
+        </ul>
+        <p class="mt-3">
+          Valid DMCA notices are typically reviewed and acted upon within 24&ndash;48 business
+          hours. Because SocialStorySaver does not host media files, approved requests are
+          enforced by blocking the specified URLs or handles from our extraction endpoints.
+        </p>
       </section>
     </div>
   </article>

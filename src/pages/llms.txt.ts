@@ -13,12 +13,15 @@ export const GET: APIRoute = async ({ site }) => {
 
   const content = `# SocialStorySaver (SSS)
 
-> SocialStorySaver (SSS) is a fast, 100% free, ad-supported browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Stories/Reels/Highlights, watermark-free TikTok videos/MP3/Slideshows, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Clean UX with no fake download buttons, no login required, 7 languages (EN, ES, PT, DE, HI, UR, AR), built on Astro + Cloudflare Pages.
+> SocialStorySaver (SSS) is a fast, 100% free, ad-supported browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Videos/Stories/Reels/Highlights, watermark-free TikTok videos/MP3/Slideshows, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Clean UX with no fake download buttons, no login required, 8 languages (EN, ES, PT, DE, HI, UR, AR, TR), built on Astro + Cloudflare Pages.
 
 ## Core Downloader Tools
 - [All-in-One Story Saver & Video Downloader](${origin}/): Universal downloader supporting public links across Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.
+- [Online Video Downloader](${origin}/online-video-downloader/): Download video from link in 1080p HD MP4 or MP3 across Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.
+- [Instagram Video Downloader](${origin}/instagram-video-downloader/): Download public Instagram videos, Reels, and posts in 1080p HD MP4 without watermark.
 - [Instagram Story Saver](${origin}/instagram-story-saver/): Download public Instagram Stories, Highlights, and Reels in 1080p HD with music anonymously.
 - [Anonymous Instagram Story Viewer](${origin}/instagram-story-viewer/): View and save public Instagram Stories without logging in.
+- [Instagram Profile Viewer](${origin}/instagram-profile-viewer/): Anonymous Instagram account viewer for public profiles, active stories, and highlights.
 - [Instagram Highlights Downloader](${origin}/instagram-highlights-downloader/): Save public Instagram Highlights with original audio to iPhone or Android gallery.
 - [Instagram Reels Downloader](${origin}/instagram-reels-downloader/): Download public Instagram Reels in 1080p Full HD MP4 without watermarks.
 - [TikTok Video Downloader (No Watermark)](${origin}/tiktok-video-downloader/): Save public TikTok videos in clean HD MP4 without the bouncing TikTok logo.
@@ -43,6 +46,7 @@ export const GET: APIRoute = async ({ site }) => {
 - [हिन्दी (Hindi)](${origin}/hi/)
 - [اردو (Urdu - RTL)](${origin}/ur/)
 - [العربية (Arabic - RTL)](${origin}/ar/)
+- [Türkçe (Turkish)](${origin}/tr/)
 
 ## Creator Guides, Growth & Tutorials
 ${blogLines}

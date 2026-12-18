@@ -8,8 +8,11 @@ const DIST = path.join(ROOT, 'dist');
 
 const EXPECTED_HTML_PAGES = [
   'index.html',
+  'online-video-downloader/index.html',
+  'instagram-video-downloader/index.html',
   'instagram-story-saver/index.html',
   'instagram-story-viewer/index.html',
+  'instagram-profile-viewer/index.html',
   'instagram-highlights-downloader/index.html',
   'instagram-reels-downloader/index.html',
   'tiktok-video-downloader/index.html',
@@ -47,6 +50,7 @@ const EXPECTED_HTML_PAGES = [
   'blog/best-video-format-reels-tiktok-shorts-mp4-vs-webm-vs-mov/index.html',
   'blog/how-to-repurpose-one-short-video-across-5-platforms/index.html',
   'blog/how-people-earn-money-from-video-clipping-shorts-reels-tiktok/index.html',
+  'blog/best-instagram-downloader-viewer-alternatives-igram-fastdl-inflact-dolphin-radar/index.html',
   'about/index.html',
   'how-it-works/index.html',
   'faq/index.html',
@@ -59,8 +63,11 @@ const EXPECTED_HTML_PAGES = [
 
 const TOOL_PAGES = [
   'index.html',
+  'online-video-downloader/index.html',
+  'instagram-video-downloader/index.html',
   'instagram-story-saver/index.html',
   'instagram-story-viewer/index.html',
+  'instagram-profile-viewer/index.html',
   'instagram-highlights-downloader/index.html',
   'instagram-reels-downloader/index.html',
   'tiktok-video-downloader/index.html',
@@ -89,7 +96,7 @@ const EXPECTED_IMAGES = [
 ];
 
 describe('Built Astro output, SEO schemas, and sitemaps', () => {
-  it('generates all 48 expected English static HTML pages in dist/', () => {
+  it('generates all 52 expected English static HTML pages in dist/', () => {
     for (const relPath of EXPECTED_HTML_PAGES) {
       const fullPath = path.join(DIST, relPath);
       assert.equal(fs.existsSync(fullPath), true, `Missing built page: ${relPath}`);
@@ -112,7 +119,7 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
 
     const llmsFullTxt = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
     assert.match(llmsFullTxt, /Complete LLM & AI Search Reference/);
-    assert.match(llmsFullTxt, /Published Creator Guides & Tutorials \(20 Articles\)/);
+    assert.match(llmsFullTxt, /Published Creator Guides & Tutorials \(21 Articles\)/);
 
     const sitemapIndex = fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
     assert.match(sitemapIndex, /sitemap-0\.xml/);
@@ -186,15 +193,20 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(articleHtml, /"image":/);
   });
 
-  it('generates all 36 localized /es/, /pt/, /de/, /hi/, /ur/, /ar/ pages with bidirectional hreflang and RTL', () => {
-    const locales = ['es', 'pt', 'de', 'hi', 'ur', 'ar'];
+  it('generates all 77 localized /es/, /pt/, /de/, /hi/, /ur/, /ar/, /tr/ pages with bidirectional hreflang and RTL', () => {
+    const locales = ['es', 'pt', 'de', 'hi', 'ur', 'ar', 'tr'];
     const localizedSlugs = [
       '',
+      'instagram-video-downloader',
       'instagram-story-saver',
+      'instagram-reels-downloader',
+      'instagram-story-viewer',
+      'instagram-profile-viewer',
       'tiktok-video-downloader',
       'facebook-video-downloader',
       'snapchat-story-saver',
       'youtube-shorts-downloader',
+      'online-video-downloader',
     ];
 
     const sitemapZero = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
@@ -204,6 +216,7 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(homeHtml, /hreflang="de" href="https:\/\/socialstorysaver\.com\/de\/"/);
     assert.match(homeHtml, /hreflang="ur" href="https:\/\/socialstorysaver\.com\/ur\/"/);
     assert.match(homeHtml, /hreflang="ar" href="https:\/\/socialstorysaver\.com\/ar\/"/);
+    assert.match(homeHtml, /hreflang="tr" href="https:\/\/socialstorysaver\.com\/tr\/"/);
 
     for (const lang of locales) {
       for (const slug of localizedSlugs) {

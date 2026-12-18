@@ -1,0 +1,148 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Online Video Downloader — Download Video From Link Free in 1080p HD (SSS)';
+const description =
+  'Free Online Video Downloader by SocialStorySaver (SSS). Download video from link in 1080p Full HD MP4 or MP3 from Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts with no watermark.';
+
+const seoItems = [
+  {
+    title: 'Download Video From Link Instantly',
+    body: 'Paste any public video URL from Instagram, TikTok, Facebook, Snapchat, or YouTube Shorts to fetch a direct HD download link.',
+  },
+  {
+    title: '1080p Full HD MP4 & MP3 Audio',
+    body: 'Download crisp H.264 MP4 videos with synchronized audio or extract MP3 soundtracks in one click.',
+  },
+  {
+    title: 'Watermark-Free Video Downloader',
+    body: 'Save TikTok clips, Instagram Reels, Facebook Reels, and Spotlight videos cleanly without overlaid logos.',
+  },
+  {
+    title: 'No Software or App Required',
+    body: 'Works 100% inside iPhone Safari, Android Chrome, Windows, and macOS—zero extensions or APK installs.',
+  },
+  {
+    title: 'Fast Edge Delivery & Clean UX',
+    body: 'No fake download buttons, no forced registration, and instant preview cards before you save.',
+  },
+  {
+    title: 'All-in-One Alternative to Single-Site Tools',
+    body: 'Replace juggling separate sites like SnapTik, SSSInstagram, FastDL, and SaveFrom with one fast online video downloader.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download a video from a link online?',
+    answer:
+      'Copy the public share link of any video from Instagram, TikTok, Facebook, Snapchat, or YouTube Shorts, paste it into the Online Video Downloader box above, and click Download Video.',
+  },
+  {
+    question: 'Is this online video downloader 100% free?',
+    answer:
+      'Yes. SocialStorySaver (SSS) is completely free with unlimited public video downloads and no account registration required.',
+  },
+  {
+    question: 'Which platforms does this video downloader support?',
+    answer:
+      'It supports public videos, Reels, Stories, Highlights, and Shorts from Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.',
+  },
+  {
+    question: 'Can I download videos without watermark in 1080p HD?',
+    answer:
+      'Yes. Whenever the original upload is in 1080p HD, our video downloader provides a clean, watermark-free 1080p MP4 option alongside 720p and MP3 audio.',
+  },
+  {
+    question: 'Does it work on iPhone (iOS) and Android phones?',
+    answer:
+      'Yes. Use Safari on iPhone/iPad (save via Safari Downloads -> Share -> Save Video) or Google Chrome on Android to save directly to your Gallery.',
+  },
+  {
+    question: 'Can I download private videos?',
+    answer:
+      'No. Only publicly accessible links and public profiles are supported.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Online Video Downloader — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/online-video-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/online-video-downloader"
+  ogImage="/images/story-saver-hero-preview.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Online Video Downloader', href: '/online-video-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-indigo-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-indigo-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-900/50 dark:bg-indigo-950/50 dark:text-indigo-300">
+        Online Video Downloader &bull; 1080p HD MP4 &amp; MP3 &bull; Free
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Free <span class="gradient-brand-text">Online Video Downloader</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Download video from link in seconds. Save public HD MP4 videos and MP3 audio from
+        Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts with no watermark or app install.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="all"
+        allowUsername={true}
+        placeholder="Paste any video link (Instagram, TikTok, Facebook, Snapchat, YT Shorts)..."
+        buttonLabel="Download Video"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download Video From Link in 3 Steps" />
+  <VisualGuideFigure
+    src="/images/story-saver-hero-preview.png"
+    alt="Online Video Downloader showing how to paste a video URL and download 1080p HD MP4 or MP3 files"
+    caption="Paste any public video link to preview and download 1080p HD MP4 or MP3 audio in seconds."
+  />
+  <SeoContentSection
+    heading="All-in-One Video Downloader From Link (MP4 & MP3)"
+    intro="One clean browser-based video downloader for every major social platform—fast, free, and mobile-ready."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Online Videos" />
+  <RelatedLinks
+    heading="Popular Platform Video Downloaders"
+    links={[
+      { href: '/instagram-video-downloader', label: 'Instagram Video Downloader HD' },
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver & Downloader' },
+      { href: '/tiktok-video-downloader', label: 'TikTok Video Downloader (No Watermark)' },
+      { href: '/facebook-video-downloader', label: 'Facebook Video & Reels Downloader' },
+      { href: '/snapchat-story-saver', label: 'Snapchat Story & Spotlight Downloader' },
+      { href: '/youtube-shorts-downloader', label: 'YouTube Shorts Downloader HD' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

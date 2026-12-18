@@ -28,6 +28,26 @@ const IMAGE_MAP: ImageEntry[] = [
     ],
   },
   {
+    pagePath: '/online-video-downloader/',
+    images: [
+      {
+        path: '/images/story-saver-hero-preview.png',
+        title: 'Online Video Downloader — Download Video From Link Free HD',
+        caption: 'Paste any public video link from Instagram, TikTok, Facebook, Snapchat, or YouTube Shorts to download 1080p HD MP4 or MP3.',
+      },
+    ],
+  },
+  {
+    pagePath: '/instagram-video-downloader/',
+    images: [
+      {
+        path: '/images/instagram-story-saver-guide.png',
+        title: 'Instagram Video Downloader Without Watermark Guide',
+        caption: 'Download public Instagram videos and Reels in 1080p Full HD MP4 without watermark.',
+      },
+    ],
+  },
+  {
     pagePath: '/instagram-story-saver/',
     images: [
       {
@@ -45,6 +65,16 @@ const IMAGE_MAP: ImageEntry[] = [
         path: '/images/instagram-story-saver-guide.png',
         title: 'Anonymous Instagram Story Viewer Guide',
         caption: 'View and download public Instagram stories anonymously without logging in.',
+      },
+    ],
+  },
+  {
+    pagePath: '/instagram-profile-viewer/',
+    images: [
+      {
+        path: '/images/instagram-story-saver-guide.png',
+        title: 'Anonymous Instagram Profile & Account Viewer Guide',
+        caption: 'Look up public Instagram profiles and save active stories and highlights anonymously.',
       },
     ],
   },

@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
 
 Website: ${origin}/
 Contact: contact@socialstorysaver.com
-Languages: English (/), Spanish (/es/), Portuguese (/pt/), German (/de/), Hindi (/hi/), Urdu (/ur/), Arabic (/ar/)
+Languages: English (/), Spanish (/es/), Portuguese (/pt/), German (/de/), Hindi (/hi/), Urdu (/ur/), Arabic (/ar/), Turkish (/tr/)
 
 ## What Makes SocialStorySaver Different
 1. Clean UX & No Fake Download Buttons: 100% free and ad-supported with a fast, uncluttered interface and no APK or browser extension installs required.

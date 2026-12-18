@@ -10,9 +10,9 @@ import RelatedLinks from '../components/RelatedLinks.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { buildToolSchemas } from '../utils/schema';
 
-const title = 'Anonymous Instagram Story Viewer — View & Save IG Stories Free (SSS)';
+const title = 'Instagram Story Viewer — Anonymous IG & Insta Story Viewer Free (SSS)';
 const description =
-  'Free Anonymous Instagram Story Viewer by SocialStorySaver (SSS). View Instagram stories anonymously without an account and download public IG stories in 1080p HD.';
+  'Free Anonymous Instagram Story Viewer, Insta Story Viewer & IG Story Viewer (SSS). View Instagram stories anonymously without an account and download public IG stories in 1080p HD.';
 
 const seoItems = [
   {
@@ -59,6 +59,11 @@ const faqs = [
     question: 'Can I view and download Instagram Highlights anonymously too?',
     answer:
       'Yes. Paste any public Highlight link or @username here or on our Instagram Highlights Downloader page.',
+  },
+  {
+    question: 'Is this a free alternative to Inflact and Dolphin Radar?',
+    answer:
+      'Yes. SocialStorySaver (SSS) lets you view and save public Instagram stories anonymously 100% free in your browser without paid subscriptions or logins.',
   },
 ];
 
@@ -125,7 +130,9 @@ const schemas = buildToolSchemas({
   <RelatedLinks
     heading="Related Instagram Tools & Guides"
     links={[
-      { href: '/instagram-story-saver', label: 'Instagram Story Saver' },
+      { href: '/instagram-profile-viewer', label: 'Anonymous Instagram Profile Viewer' },
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver & Downloader' },
+      { href: '/instagram-video-downloader', label: 'Instagram Video Downloader HD' },
       { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
       { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
       { href: '/blog/download-instagram-stories-without-them-knowing', label: 'Guide: Download IG Stories Anonymously' },

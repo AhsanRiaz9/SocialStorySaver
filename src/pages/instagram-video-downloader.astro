@@ -1,0 +1,149 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import DownloaderBox from '../components/DownloaderBox.astro';
+import AdSlot from '../components/AdSlot.astro';
+import HowToSteps from '../components/HowToSteps.astro';
+import VisualGuideFigure from '../components/VisualGuideFigure.astro';
+import SeoContentSection from '../components/SeoContentSection.astro';
+import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { buildToolSchemas } from '../utils/schema';
+
+const title = 'Instagram Video Downloader — Download Instagram Videos HD Without Watermark (SSS)';
+const description =
+  'Free Instagram Video Downloader & Instagram Downloader online (SSS). Download Instagram video, Reels, carousels, and Insta videos in 1080p Full HD MP4 without watermark—no login required.';
+
+const seoItems = [
+  {
+    title: 'Instagram Video Download in 1080p Full HD',
+    body: 'Save public Instagram videos, Reels, and feed clips in original 1080p HD MP4 with crisp synchronized audio.',
+  },
+  {
+    title: 'Instagram Video Download Without Watermark',
+    body: 'Every Insta video download is delivered clean without bouncing watermarks, overlaid handles, or app branding.',
+  },
+  {
+    title: 'All-in-One Instagram Downloader Online',
+    body: 'Paste any public Instagram video link, Reel URL, carousel post, or public @username to fetch media in seconds.',
+  },
+  {
+    title: 'Download Instagram Videos on iPhone & Android',
+    body: 'Works directly inside iOS Safari, Android Chrome, Windows, and Mac—no app install or Instagram login needed.',
+  },
+  {
+    title: 'Extract MP3 Audio From Instagram Videos',
+    body: 'Turn any public Instagram video or Reel into a clean MP3 audio file with one click from the preview card.',
+  },
+  {
+    title: 'Clean SSSInstagram, iGram & FastDL Alternative',
+    body: 'Built for speed and clean UX with zero fake download buttons, zero forced redirects, and 100% free access.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do I download Instagram videos online for free?',
+    answer:
+      'Copy the link to any public Instagram video or Reel, paste it into the Instagram Video Downloader box above, and click Download Video to save the 1080p HD MP4 directly to your device.',
+  },
+  {
+    question: 'Can I do an Instagram video download without watermark?',
+    answer:
+      'Yes. SocialStorySaver (SSS) fetches clean, watermark-free MP4 files in original quality so your downloaded Instagram videos look sharp on iPhone, Android, and desktop.',
+  },
+  {
+    question: 'Does this Instagram downloader work for Reels, Stories, and carousel posts?',
+    answer:
+      'Yes. You can paste any public Instagram Reel, feed video, carousel post, or active Story URL (or public @username) to download HD videos and photos.',
+  },
+  {
+    question: 'Is this a safe alternative to SSSInstagram, iGram, and FastDL?',
+    answer:
+      'Yes. SocialStorySaver (SSS) is 100% browser-based, never asks for your Instagram password or login, and avoids fake download buttons.',
+  },
+  {
+    question: 'How do I save downloaded Instagram videos to iPhone Photos or Android Gallery?',
+    answer:
+      'On Android Chrome, MP4 files save directly to your Downloads folder and Gallery. On iPhone Safari, tap Download HD, open Safari Downloads, and choose Share -> Save Video.',
+  },
+  {
+    question: 'Can I download Instagram videos from private accounts?',
+    answer:
+      'No. To respect creator privacy, only publicly accessible Instagram videos, Reels, and posts are supported.',
+  },
+];
+
+const schemas = buildToolSchemas({
+  name: 'Instagram Video Downloader — SocialStorySaver (SSS)',
+  description,
+  url: 'https://socialstorysaver.com/instagram-video-downloader',
+  faqs,
+});
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  canonicalPath="/instagram-video-downloader"
+  ogImage="/images/instagram-story-saver-guide.png"
+  breadcrumbs={[
+    { label: 'Home', href: '/' },
+    { label: 'Instagram Story Saver', href: '/instagram-story-saver' },
+    { label: 'Instagram Video Downloader', href: '/instagram-video-downloader' },
+  ]}
+  schema={schemas}
+>
+  <section class="bg-gradient-to-b from-pink-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-pink-950/20 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">
+    <div class="mx-auto max-w-4xl text-center">
+      <span class="inline-flex items-center rounded-full border border-pink-200 bg-pink-50 px-3.5 py-1 text-xs font-semibold text-pink-700 dark:border-pink-900/50 dark:bg-pink-950/40 dark:text-pink-300">
+        Instagram Downloader &bull; No Watermark &bull; 1080p HD MP4
+      </span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
+        Instagram <span class="gradient-brand-text">Video Downloader</span> Online
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400 sm:text-lg">
+        Fast, free Instagram video download without watermark. Save public Instagram videos, Reels,
+        and Insta video posts in 1080p Full HD MP4 directly from your browser.
+      </p>
+    </div>
+
+    <div class="mt-8">
+      <DownloaderBox
+        platform="instagram"
+        allowUsername={true}
+        placeholder="Paste Instagram video, Reel, or post link..."
+        buttonLabel="Download Video"
+      />
+    </div>
+  </section>
+
+  <div class="px-4 sm:px-6">
+    <AdSlot format="leaderboard" />
+  </div>
+
+  <HowToSteps heading="How to Download Instagram Videos in 3 Steps" />
+  <VisualGuideFigure
+    src="/images/instagram-story-saver-guide.png"
+    alt="Instagram Video Downloader guide showing how to paste an Instagram link and download HD MP4 videos without watermark"
+    caption="Paste any public Instagram video or Reel URL to download clean 1080p HD MP4 files instantly."
+  />
+  <SeoContentSection
+    heading="Fast & Free Instagram Video Downloader (SSS)"
+    intro="Download Instagram videos, Reels, and carousels in HD MP4 without watermarks, apps, or account login."
+    items={seoItems}
+  />
+  <DeviceGuides platformLabel="Instagram Videos" />
+  <RelatedLinks
+    heading="Related Instagram Downloaders & Viewers"
+    links={[
+      { href: '/instagram-story-saver', label: 'Instagram Story Saver & Downloader' },
+      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
+      { href: '/instagram-story-viewer', label: 'Anonymous Instagram Story Viewer' },
+      { href: '/instagram-profile-viewer', label: 'Instagram Profile Viewer' },
+      { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
+      { href: '/online-video-downloader', label: 'All-in-One Online Video Downloader' },
+    ]}
+  />
+  <FaqSection items={faqs} />
+</MainLayout>

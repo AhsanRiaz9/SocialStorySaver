@@ -32,10 +32,12 @@ const tabs = [
 ];
 
 const igSubTabs = [
-  { href: '/instagram-story-saver', label: 'Story Saver' },
-  { href: '/instagram-story-viewer', label: 'Anonymous Viewer' },
-  { href: '/instagram-highlights-downloader', label: 'Highlights' },
-  { href: '/instagram-reels-downloader', label: 'Reels' },
+  { href: `${prefix}/instagram-video-downloader`, label: 'Video Downloader' },
+  { href: `${prefix}/instagram-story-saver`, label: 'Story Saver' },
+  { href: `${prefix}/instagram-story-viewer`, label: 'Story Viewer' },
+  { href: `${prefix}/instagram-profile-viewer`, label: 'Profile Viewer' },
+  { href: `${prefix}/instagram-reels-downloader`, label: 'Reels' },
+  ...(locale === 'en' ? [{ href: '/instagram-highlights-downloader', label: 'Highlights' }] : []),
 ];
 
 const snapSubTabs = [

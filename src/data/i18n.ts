@@ -1,4 +1,6 @@
-export type Locale = 'en' | 'es' | 'pt' | 'de' | 'hi' | 'ur' | 'ar';
+import { EXTRA_TOOLS, TR_BUNDLE, type ExtraToolSlug } from './i18n-extra.ts';
+
+export type Locale = 'en' | 'es' | 'pt' | 'de' | 'hi' | 'ur' | 'ar' | 'tr';
 export type NonDefaultLocale = Exclude<Locale, 'en'>;
 
 export const NON_DEFAULT_LOCALES: readonly NonDefaultLocale[] = [
@@ -8,8 +10,9 @@ export const NON_DEFAULT_LOCALES: readonly NonDefaultLocale[] = [
   'hi',
   'ur',
   'ar',
+  'tr',
 ] as const;
-export const ALL_LOCALES: readonly Locale[] = ['en', 'es', 'pt', 'de', 'hi', 'ur', 'ar'] as const;
+export const ALL_LOCALES: readonly Locale[] = ['en', 'es', 'pt', 'de', 'hi', 'ur', 'ar', 'tr'] as const;
 
 export const LOCALE_META: Record<
   Locale,
@@ -22,21 +25,29 @@ export const LOCALE_META: Record<
   hi: { code: 'hi', label: 'HI', nativeName: 'हिन्दी', ogLocale: 'hi_IN', dir: 'ltr' },
   ur: { code: 'ur', label: 'UR', nativeName: 'اردو', ogLocale: 'ur_PK', dir: 'rtl' },
   ar: { code: 'ar', label: 'AR', nativeName: 'العربية', ogLocale: 'ar_AR', dir: 'rtl' },
+  tr: { code: 'tr', label: 'TR', nativeName: 'Türkçe', ogLocale: 'tr_TR', dir: 'ltr' },
 };
 
-export type LocalizedToolSlug =
+export type CoreLocalizedToolSlug =
   | 'instagram-story-saver'
   | 'tiktok-video-downloader'
   | 'facebook-video-downloader'
   | 'snapchat-story-saver'
   | 'youtube-shorts-downloader';
 
+export type LocalizedToolSlug = CoreLocalizedToolSlug | ExtraToolSlug;
+
 export const LOCALIZED_TOOL_SLUGS: readonly LocalizedToolSlug[] = [
+  'instagram-video-downloader',
   'instagram-story-saver',
+  'instagram-reels-downloader',
+  'instagram-story-viewer',
+  'instagram-profile-viewer',
   'tiktok-video-downloader',
   'facebook-video-downloader',
   'snapchat-story-saver',
   'youtube-shorts-downloader',
+  'online-video-downloader',
 ] as const;
 
 export interface LocalizedPageCopy {
@@ -66,7 +77,7 @@ export interface LocaleBundle {
   tools: Record<
     LocalizedToolSlug,
     LocalizedPageCopy & {
-      platform: 'instagram' | 'tiktok' | 'facebook' | 'snapchat' | 'youtube';
+      platform: 'all' | 'instagram' | 'tiktok' | 'facebook' | 'snapchat' | 'youtube';
       allowUsername: boolean;
       ogImage: string;
       shortLabel: string;
@@ -76,9 +87,9 @@ export interface LocaleBundle {
 }
 
 const TOOL_SHARED_META: Record<
-  LocalizedToolSlug,
+  CoreLocalizedToolSlug,
   {
-    platform: 'instagram' | 'tiktok' | 'facebook' | 'snapchat' | 'youtube';
+    platform: 'all' | 'instagram' | 'tiktok' | 'facebook' | 'snapchat' | 'youtube';
     allowUsername: boolean;
     ogImage: string;
     gradientBg: string;
@@ -116,7 +127,12 @@ const TOOL_SHARED_META: Record<
   },
 };
 
-export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
+type BaseLocale = Exclude<NonDefaultLocale, 'tr'>;
+type BaseLocaleBundle = Omit<LocaleBundle, 'tools'> & {
+  tools: Record<CoreLocalizedToolSlug, LocaleBundle['tools'][CoreLocalizedToolSlug]>;
+};
+
+const BASE_I18N: Record<BaseLocale, BaseLocaleBundle> = {
   es: {
     homeLabel: 'Inicio',
     guidesLabel: 'Guías',
@@ -139,9 +155,9 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
       },
     ],
     home: {
-      title: 'SocialStorySaver (SSS) — Descargar Historias de Instagram, TikTok y Videos HD Gratis',
+      title: 'SocialStorySaver (SSS) — Descargar Videos de Instagram, Historias y TikTok HD Gratis',
       description:
-        'Descargador gratis todo en uno para guardar historias de Instagram anónimamente, videos de TikTok sin marca de agua, Facebook Reels, Snapchat y YouTube Shorts en 1080p HD.',
+        'Descargador gratis todo en uno para descargar videos de Instagram, historias anónimamente, TikTok sin marca de agua, Facebook Reels, Snapchat y YouTube Shorts en 1080p HD.',
       badge: 'Story Saver Todo-en-Uno • 100% Gratis • Con Anuncios',
       h1Prefix: 'Descarga Historias y',
       h1Accent: 'Videos en HD Gratis',
@@ -2014,16 +2030,44 @@ export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
   },
 };
 
+export const I18N: Record<NonDefaultLocale, LocaleBundle> = {
+  es: {
+    ...BASE_I18N.es,
+    tools: { ...BASE_I18N.es.tools, ...EXTRA_TOOLS.es },
+  },
+  pt: {
+    ...BASE_I18N.pt,
+    tools: { ...BASE_I18N.pt.tools, ...EXTRA_TOOLS.pt },
+  },
+  de: {
+    ...BASE_I18N.de,
+    tools: { ...BASE_I18N.de.tools, ...EXTRA_TOOLS.de },
+  },
+  hi: {
+    ...BASE_I18N.hi,
+    tools: { ...BASE_I18N.hi.tools, ...EXTRA_TOOLS.hi },
+  },
+  ur: {
+    ...BASE_I18N.ur,
+    tools: { ...BASE_I18N.ur.tools, ...EXTRA_TOOLS.ur },
+  },
+  ar: {
+    ...BASE_I18N.ar,
+    tools: { ...BASE_I18N.ar.tools, ...EXTRA_TOOLS.ar },
+  },
+  tr: TR_BUNDLE,
+};
+
 export function isNonDefaultLocale(value: string): value is NonDefaultLocale {
   return (NON_DEFAULT_LOCALES as readonly string[]).includes(value);
 }
 
 /**
- * Strips any leading /es, /pt, /hi, /ar prefix to obtain the base English route.
+ * Strips any leading /es, /pt, /de, /hi, /ur, /ar, /tr prefix to obtain the base English route.
  */
 export function stripLocalePrefix(pathname: string): { locale: Locale; basePath: string } {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  const match = clean.match(/^\/(es|pt|de|hi|ur|ar)(\/.*)?$/);
+  const match = clean.match(/^\/(es|pt|de|hi|ur|ar|tr)(\/.*)?$/);
   if (match) {
     const loc = match[1] as NonDefaultLocale;
     const rest = match[2] || '/';

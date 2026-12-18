@@ -14,7 +14,7 @@ import {
 } from '../src/utils/schema.ts';
 
 describe('Unit tests: src/data/i18n.ts', () => {
-  it('strips locale prefixes accurately for en, es, pt, de, hi, ur, ar', () => {
+  it('strips locale prefixes accurately for en, es, pt, de, hi, ur, ar, tr', () => {
     assert.deepEqual(stripLocalePrefix('/'), { locale: 'en', basePath: '/' });
     assert.deepEqual(stripLocalePrefix('/instagram-story-saver/'), {
       locale: 'en',
@@ -33,23 +33,31 @@ describe('Unit tests: src/data/i18n.ts', () => {
       locale: 'ar',
       basePath: '/snapchat-story-saver',
     });
+    assert.deepEqual(stripLocalePrefix('/tr/instagram-video-downloader/'), {
+      locale: 'tr',
+      basePath: '/instagram-video-downloader',
+    });
   });
 
   it('identifies localized vs English-only routes', () => {
     assert.equal(isLocalizedBasePath('/'), true);
+    assert.equal(isLocalizedBasePath('/instagram-video-downloader'), true);
+    assert.equal(isLocalizedBasePath('/instagram-profile-viewer'), true);
+    assert.equal(isLocalizedBasePath('/online-video-downloader'), true);
     assert.equal(isLocalizedBasePath('/youtube-shorts-downloader'), true);
     assert.equal(isLocalizedBasePath('/blog'), false);
     assert.equal(isLocalizedBasePath('/tiktok-to-mp3'), false);
   });
 
-  it('generates bidirectional hreflang links (en, es, pt, de, hi, ur, ar, x-default)', () => {
+  it('generates bidirectional hreflang links (en, es, pt, de, hi, ur, ar, tr, x-default)', () => {
     const links = getHreflangLinks('/es/tiktok-video-downloader/');
-    assert.equal(links.length, 8);
+    assert.equal(links.length, 9);
     assert.equal(links[0].hreflang, 'x-default');
     assert.equal(links[0].href, 'https://socialstorysaver.com/tiktok-video-downloader/');
     assert.ok(links.some((l) => l.hreflang === 'de' && l.href.endsWith('/de/tiktok-video-downloader/')));
     assert.ok(links.some((l) => l.hreflang === 'ur' && l.href.endsWith('/ur/tiktok-video-downloader/')));
     assert.ok(links.some((l) => l.hreflang === 'ar' && l.href.endsWith('/ar/tiktok-video-downloader/')));
+    assert.ok(links.some((l) => l.hreflang === 'tr' && l.href.endsWith('/tr/tiktok-video-downloader/')));
     assert.deepEqual(getHreflangLinks('/blog/'), []);
   });
 

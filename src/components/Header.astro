@@ -19,12 +19,12 @@ const prefix = locale === 'en' ? '' : `/${locale}`;
 const guidesLabel = isNonDefaultLocale(locale) ? I18N[locale].guidesLabel : 'Guides';
 
 const navLinks = [
-  { href: `${prefix}/instagram-story-saver`, label: 'Instagram' },
-  { href: `${prefix}/tiktok-video-downloader`, label: 'TikTok' },
-  { href: `${prefix}/facebook-video-downloader`, label: 'Facebook' },
-  { href: `${prefix}/snapchat-story-saver`, label: 'Snapchat' },
-  { href: `${prefix}/youtube-shorts-downloader`, label: 'YT Shorts' },
-  { href: '/blog', label: guidesLabel },
+  { href: `${prefix}/instagram-story-saver/`, label: 'Instagram' },
+  { href: `${prefix}/tiktok-video-downloader/`, label: 'TikTok' },
+  { href: `${prefix}/facebook-video-downloader/`, label: 'Facebook' },
+  { href: `${prefix}/snapchat-story-saver/`, label: 'Snapchat' },
+  { href: `${prefix}/youtube-shorts-downloader/`, label: 'YT Shorts' },
+  { href: '/blog/', label: guidesLabel },
 ];
 
 const localeOptions = ALL_LOCALES.map((code) => ({

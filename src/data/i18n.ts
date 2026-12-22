@@ -40,14 +40,10 @@ export type LocalizedToolSlug = CoreLocalizedToolSlug | ExtraToolSlug;
 export const LOCALIZED_TOOL_SLUGS: readonly LocalizedToolSlug[] = [
   'instagram-video-downloader',
   'instagram-story-saver',
-  'instagram-reels-downloader',
-  'instagram-story-viewer',
-  'instagram-profile-viewer',
   'tiktok-video-downloader',
   'facebook-video-downloader',
   'snapchat-story-saver',
   'youtube-shorts-downloader',
-  'online-video-downloader',
 ] as const;
 
 export interface LocalizedPageCopy {
@@ -155,9 +151,9 @@ const BASE_I18N: Record<BaseLocale, BaseLocaleBundle> = {
       },
     ],
     home: {
-      title: 'SocialStorySaver (SSS) — Descargar Videos de Instagram, Historias y TikTok HD Gratis',
+      title: 'SocialStorySaver (SSS) — Descargar Historias de Instagram, TikTok y Videos HD Gratis',
       description:
-        'Descargador gratis todo en uno para descargar videos de Instagram, historias anónimamente, TikTok sin marca de agua, Facebook Reels, Snapchat y YouTube Shorts en 1080p HD.',
+        'Descargador gratis todo en uno para guardar historias de Instagram anónimamente, descargar videos de Instagram, TikTok sin marca de agua, Facebook Reels, Snapchat y YouTube Shorts en 1080p HD.',
       badge: 'Story Saver Todo-en-Uno • 100% Gratis • Con Anuncios',
       h1Prefix: 'Descarga Historias y',
       h1Accent: 'Videos en HD Gratis',

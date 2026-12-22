@@ -3,6 +3,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import DownloaderBox from '../../components/DownloaderBox.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import SeoContentSection from '../../components/SeoContentSection.astro';
+import VisualGuideFigure from '../../components/VisualGuideFigure.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import {
   I18N,
@@ -120,6 +121,12 @@ const platformCards = LOCALIZED_TOOL_SLUGS.map((slug) => ({
       }
     </div>
   </section>
+
+  <VisualGuideFigure
+    src="/images/story-saver-hero-preview.png"
+    alt={page.title}
+    caption={page.subtitle}
+  />
 
   <SeoContentSection
     heading={page.seoHeading}

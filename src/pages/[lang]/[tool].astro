@@ -4,6 +4,7 @@ import DownloaderBox from '../../components/DownloaderBox.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import SeoContentSection from '../../components/SeoContentSection.astro';
+import VisualGuideFigure from '../../components/VisualGuideFigure.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import {
   I18N,
@@ -102,6 +103,12 @@ const otherTools = LOCALIZED_TOOL_SLUGS.filter((slug) => slug !== tool).map((slu
       }
     </div>
   </section>
+
+  <VisualGuideFigure
+    src={page.ogImage}
+    alt={page.title}
+    caption={page.subtitle}
+  />
 
   <SeoContentSection
     heading={page.seoHeading}

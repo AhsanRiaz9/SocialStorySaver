@@ -42,8 +42,8 @@ describe('Unit tests: src/data/i18n.ts', () => {
   it('identifies localized vs English-only routes', () => {
     assert.equal(isLocalizedBasePath('/'), true);
     assert.equal(isLocalizedBasePath('/instagram-video-downloader'), true);
-    assert.equal(isLocalizedBasePath('/instagram-profile-viewer'), true);
-    assert.equal(isLocalizedBasePath('/online-video-downloader'), true);
+    assert.equal(isLocalizedBasePath('/instagram-profile-viewer'), false);
+    assert.equal(isLocalizedBasePath('/online-video-downloader'), false);
     assert.equal(isLocalizedBasePath('/youtube-shorts-downloader'), true);
     assert.equal(isLocalizedBasePath('/blog'), false);
     assert.equal(isLocalizedBasePath('/tiktok-to-mp3'), false);

@@ -157,11 +157,11 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
       assert.match(html, /"@type":"WebApplication"/, `${relPath} missing WebApplication schema`);
       assert.match(html, /"@type":"FAQPage"/, `${relPath} missing FAQPage schema`);
       assert.match(html, /<img src="\/images\//, `${relPath} missing visual guide image`);
-      assert.match(html, /href="\/instagram-story-saver"/, `${relPath} missing Instagram tab link`);
-      assert.match(html, /href="\/tiktok-video-downloader"/, `${relPath} missing TikTok tab link`);
-      assert.match(html, /href="\/facebook-video-downloader"/, `${relPath} missing Facebook tab link`);
-      assert.match(html, /href="\/snapchat-story-saver"/, `${relPath} missing Snapchat tab link`);
-      assert.match(html, /href="\/youtube-shorts-downloader"/, `${relPath} missing YT Shorts tab link`);
+      assert.match(html, /href="\/instagram-story-saver\/"/, `${relPath} missing Instagram tab link`);
+      assert.match(html, /href="\/tiktok-video-downloader\/"/, `${relPath} missing TikTok tab link`);
+      assert.match(html, /href="\/facebook-video-downloader\/"/, `${relPath} missing Facebook tab link`);
+      assert.match(html, /href="\/snapchat-story-saver\/"/, `${relPath} missing Snapchat tab link`);
+      assert.match(html, /href="\/youtube-shorts-downloader\/"/, `${relPath} missing YT Shorts tab link`);
     }
   });
 
@@ -193,20 +193,16 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(articleHtml, /"image":/);
   });
 
-  it('generates all 77 localized /es/, /pt/, /de/, /hi/, /ur/, /ar/, /tr/ pages with bidirectional hreflang and RTL', () => {
+  it('generates all 49 localized /es/, /pt/, /de/, /hi/, /ur/, /ar/, /tr/ pages with bidirectional hreflang and RTL', () => {
     const locales = ['es', 'pt', 'de', 'hi', 'ur', 'ar', 'tr'];
     const localizedSlugs = [
       '',
       'instagram-video-downloader',
       'instagram-story-saver',
-      'instagram-reels-downloader',
-      'instagram-story-viewer',
-      'instagram-profile-viewer',
       'tiktok-video-downloader',
       'facebook-video-downloader',
       'snapchat-story-saver',
       'youtube-shorts-downloader',
-      'online-video-downloader',
     ];
 
     const sitemapZero = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');

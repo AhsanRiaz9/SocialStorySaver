@@ -21,49 +21,54 @@ const {
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const prefix = locale === 'en' ? '' : `/${locale}`;
+const isSameRoute = (href: string) => currentPath === (href.replace(/\/$/, '') || '/');
 
 const tabs = [
   { id: 'all', href: locale === 'en' ? '/' : `/${locale}/`, label: 'All Platforms' },
-  { id: 'instagram', href: `${prefix}/instagram-story-saver`, label: 'Instagram' },
-  { id: 'tiktok', href: `${prefix}/tiktok-video-downloader`, label: 'TikTok' },
-  { id: 'facebook', href: `${prefix}/facebook-video-downloader`, label: 'Facebook' },
-  { id: 'snapchat', href: `${prefix}/snapchat-story-saver`, label: 'Snapchat' },
-  { id: 'youtube', href: `${prefix}/youtube-shorts-downloader`, label: 'YT Shorts' },
+  { id: 'instagram', href: `${prefix}/instagram-story-saver/`, label: 'Instagram' },
+  { id: 'tiktok', href: `${prefix}/tiktok-video-downloader/`, label: 'TikTok' },
+  { id: 'facebook', href: `${prefix}/facebook-video-downloader/`, label: 'Facebook' },
+  { id: 'snapchat', href: `${prefix}/snapchat-story-saver/`, label: 'Snapchat' },
+  { id: 'youtube', href: `${prefix}/youtube-shorts-downloader/`, label: 'YT Shorts' },
 ];
 
 const igSubTabs = [
-  { href: `${prefix}/instagram-video-downloader`, label: 'Video Downloader' },
-  { href: `${prefix}/instagram-story-saver`, label: 'Story Saver' },
-  { href: `${prefix}/instagram-story-viewer`, label: 'Story Viewer' },
-  { href: `${prefix}/instagram-profile-viewer`, label: 'Profile Viewer' },
-  { href: `${prefix}/instagram-reels-downloader`, label: 'Reels' },
-  ...(locale === 'en' ? [{ href: '/instagram-highlights-downloader', label: 'Highlights' }] : []),
+  { href: `${prefix}/instagram-video-downloader/`, label: 'Video Downloader' },
+  { href: `${prefix}/instagram-story-saver/`, label: 'Story Saver' },
+  ...(locale === 'en'
+    ? [
+        { href: '/instagram-story-viewer/', label: 'Story Viewer' },
+        { href: '/instagram-profile-viewer/', label: 'Profile Viewer' },
+        { href: '/instagram-reels-downloader/', label: 'Reels' },
+        { href: '/instagram-highlights-downloader/', label: 'Highlights' },
+      ]
+    : []),
 ];
 
 const snapSubTabs = [
-  { href: '/snapchat-story-saver', label: 'Story Saver' },
-  { href: '/snapchat-story-viewer', label: 'Story Viewer' },
-  { href: '/snapchat-spotlight-downloader', label: 'Spotlight' },
+  { href: '/snapchat-story-saver/', label: 'Story Saver' },
+  { href: '/snapchat-story-viewer/', label: 'Story Viewer' },
+  { href: '/snapchat-spotlight-downloader/', label: 'Spotlight' },
 ];
 
 const ytSubTabs = [
-  { href: '/youtube-shorts-downloader', label: 'Shorts HD' },
-  { href: '/youtube-shorts-to-mp4', label: 'Shorts to MP4' },
-  { href: '/youtube-shorts-to-mp3', label: 'Shorts to MP3' },
+  { href: '/youtube-shorts-downloader/', label: 'Shorts HD' },
+  { href: '/youtube-shorts-to-mp4/', label: 'Shorts to MP4' },
+  { href: '/youtube-shorts-to-mp3/', label: 'Shorts to MP3' },
 ];
 
 const fbSubTabs = [
-  { href: '/facebook-video-downloader', label: 'Video HD' },
-  { href: '/facebook-reels-downloader', label: 'Reels' },
-  { href: '/facebook-story-downloader', label: 'Story Saver' },
-  { href: '/facebook-to-mp3', label: 'FB to MP3' },
+  { href: '/facebook-video-downloader/', label: 'Video HD' },
+  { href: '/facebook-reels-downloader/', label: 'Reels' },
+  { href: '/facebook-story-downloader/', label: 'Story Saver' },
+  { href: '/facebook-to-mp3/', label: 'FB to MP3' },
 ];
 
 const ttSubTabs = [
-  { href: '/tiktok-video-downloader', label: 'Video HD' },
-  { href: '/tiktok-to-mp3', label: 'TikTok to MP3' },
-  { href: '/tiktok-slideshow-downloader', label: 'Slideshow' },
-  { href: '/tiktok-story-downloader', label: 'Stories' },
+  { href: '/tiktok-video-downloader/', label: 'Video HD' },
+  { href: '/tiktok-to-mp3/', label: 'TikTok to MP3' },
+  { href: '/tiktok-slideshow-downloader/', label: 'Slideshow' },
+  { href: '/tiktok-story-downloader/', label: 'Stories' },
 ];
 ---
 
@@ -101,7 +106,7 @@ const ttSubTabs = [
               IG Tools:
             </span>
             {igSubTabs.map((sub) => {
-              const isSubActive = currentPath === sub.href;
+              const isSubActive = isSameRoute(sub.href);
               return (
                 <a
                   href={sub.href}
@@ -125,7 +130,7 @@ const ttSubTabs = [
               Snap Tools:
             </span>
             {snapSubTabs.map((sub) => {
-              const isSubActive = currentPath === sub.href;
+              const isSubActive = isSameRoute(sub.href);
               return (
                 <a
                   href={sub.href}
@@ -149,7 +154,7 @@ const ttSubTabs = [
               YT Tools:
             </span>
             {ytSubTabs.map((sub) => {
-              const isSubActive = currentPath === sub.href;
+              const isSubActive = isSameRoute(sub.href);
               return (
                 <a
                   href={sub.href}
@@ -173,7 +178,7 @@ const ttSubTabs = [
               FB Tools:
             </span>
             {fbSubTabs.map((sub) => {
-              const isSubActive = currentPath === sub.href;
+              const isSubActive = isSameRoute(sub.href);
               return (
                 <a
                   href={sub.href}
@@ -197,7 +202,7 @@ const ttSubTabs = [
               TikTok Tools:
             </span>
             {ttSubTabs.map((sub) => {
-              const isSubActive = currentPath === sub.href;
+              const isSubActive = isSameRoute(sub.href);
               return (
                 <a
                   href={sub.href}

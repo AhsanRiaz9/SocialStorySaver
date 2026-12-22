@@ -20,7 +20,6 @@ export default defineConfig({
       filter: (page) => !page.includes('/api/') && !page.includes('/404'),
       serialize(item) {
         const pathname = new URL(item.url).pathname;
-        item.lastmod = new Date().toISOString();
 
         if (pathname === '/') {
           item.changefreq = ChangeFreqEnum.DAILY;

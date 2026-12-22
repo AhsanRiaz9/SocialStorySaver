@@ -6,6 +6,10 @@ export interface Props {
 }
 
 const { items } = Astro.props;
+const withSlash = (h: string) =>
+  h === '/' || h.startsWith('#') || h.includes('://') || /\.[a-z0-9]+$/i.test(h) || h.endsWith('/')
+    ? h
+    : `${h}/`;
 ---
 
 {
@@ -33,7 +37,7 @@ const { items } = Astro.props;
                 </span>
               ) : (
                 <a
-                  href={item.href}
+                  href={withSlash(item.href)}
                   class="transition hover:text-indigo-600 hover:underline dark:hover:text-indigo-400"
                 >
                   {item.label}

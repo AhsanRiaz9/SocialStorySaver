@@ -10,6 +10,10 @@ export interface Props {
 }
 
 const { heading = 'Related Tools & Guides', links } = Astro.props;
+const withSlash = (h: string) =>
+  h === '/' || h.startsWith('#') || h.includes('://') || /\.[a-z0-9]+$/i.test(h) || h.endsWith('/')
+    ? h
+    : `${h}/`;
 ---
 
 <section class="border-y border-slate-200/80 bg-slate-50/90 py-12 dark:border-gray-800/80 dark:bg-gray-900/40">
@@ -30,7 +34,7 @@ const { heading = 'Related Tools & Guides', links } = Astro.props;
         links.map((link) => (
           <li>
             <a
-              href={link.href}
+              href={withSlash(link.href)}
               class="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-2xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:text-indigo-700 hover:shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-300"
             >
               <span>{link.label}</span>

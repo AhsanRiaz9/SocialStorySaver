@@ -1,0 +1,44 @@
+# Cloudflare Pages 301 Redirects — Page Consolidation Plan
+# Eliminates duplicate-intent / doorway overlap by consolidating 15 secondary pages into 7 core hubs.
+
+# Universal All-in-One consolidation
+/online-video-downloader / 301
+/online-video-downloader/ / 301
+
+# Instagram consolidation (Story Saver + Video Downloader)
+/instagram-story-viewer /instagram-story-saver/ 301
+/instagram-story-viewer/ /instagram-story-saver/ 301
+/instagram-profile-viewer /instagram-story-saver/ 301
+/instagram-profile-viewer/ /instagram-story-saver/ 301
+/instagram-highlights-downloader /instagram-story-saver/ 301
+/instagram-highlights-downloader/ /instagram-story-saver/ 301
+/instagram-reels-downloader /instagram-video-downloader/ 301
+/instagram-reels-downloader/ /instagram-video-downloader/ 301
+
+# TikTok consolidation
+/tiktok-to-mp3 /tiktok-video-downloader/ 301
+/tiktok-to-mp3/ /tiktok-video-downloader/ 301
+/tiktok-slideshow-downloader /tiktok-video-downloader/ 301
+/tiktok-slideshow-downloader/ /tiktok-video-downloader/ 301
+/tiktok-story-downloader /tiktok-video-downloader/ 301
+/tiktok-story-downloader/ /tiktok-video-downloader/ 301
+
+# Facebook consolidation
+/facebook-reels-downloader /facebook-video-downloader/ 301
+/facebook-reels-downloader/ /facebook-video-downloader/ 301
+/facebook-story-downloader /facebook-video-downloader/ 301
+/facebook-story-downloader/ /facebook-video-downloader/ 301
+/facebook-to-mp3 /facebook-video-downloader/ 301
+/facebook-to-mp3/ /facebook-video-downloader/ 301
+
+# Snapchat consolidation
+/snapchat-story-viewer /snapchat-story-saver/ 301
+/snapchat-story-viewer/ /snapchat-story-saver/ 301
+/snapchat-spotlight-downloader /snapchat-story-saver/ 301
+/snapchat-spotlight-downloader/ /snapchat-story-saver/ 301
+
+# YouTube Shorts consolidation
+/youtube-shorts-to-mp4 /youtube-shorts-downloader/ 301
+/youtube-shorts-to-mp4/ /youtube-shorts-downloader/ 301
+/youtube-shorts-to-mp3 /youtube-shorts-downloader/ 301
+/youtube-shorts-to-mp3/ /youtube-shorts-downloader/ 301

@@ -37,9 +37,13 @@ const posts = (await getCollection('blog')).sort(
         posts.map((post) => {
           const imgSrc = post.data.image || `/images/blog/${post.id}.png`;
           const imgAlt = post.data.imageAlt || `${post.data.title} — SocialStorySaver visual guide`;
+          const toolHref =
+            post.data.toolHref === '/' || post.data.toolHref.endsWith('/')
+              ? post.data.toolHref
+              : `${post.data.toolHref}/`;
           return (
             <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 dark:hover:border-pink-700">
-              <a href={`/blog/${post.id}`} class="block overflow-hidden bg-slate-900">
+              <a href={`/blog/${post.id}/`} class="block overflow-hidden bg-slate-900">
                 <img
                   src={imgSrc}
                   alt={imgAlt}
@@ -62,7 +66,7 @@ const posts = (await getCollection('blog')).sort(
                     })}
                   </time>
                   <h2 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">
-                    <a href={`/blog/${post.id}`} class="hover:text-indigo-600 dark:hover:text-pink-400">
+                    <a href={`/blog/${post.id}/`} class="hover:text-indigo-600 dark:hover:text-pink-400">
                       {post.data.title}
                     </a>
                   </h2>
@@ -72,10 +76,10 @@ const posts = (await getCollection('blog')).sort(
                 </div>
 
                 <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold dark:border-gray-800">
-                  <a href={`/blog/${post.id}`} class="text-indigo-600 hover:underline dark:text-indigo-400">
+                  <a href={`/blog/${post.id}/`} class="text-indigo-600 hover:underline dark:text-indigo-400">
                     Read Guide &rarr;
                   </a>
-                  <a href={post.data.toolHref} class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+                  <a href={toolHref} class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
                     {post.data.toolLabel}
                   </a>
                 </div>

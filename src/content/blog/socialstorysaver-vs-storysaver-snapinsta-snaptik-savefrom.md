@@ -34,11 +34,11 @@ Over 80% of people download stories and reels on their phones. SocialStorySaver 
 
 ### 2. True Multi-Platform Silos (No Bookmarking 5 Different Sites)
 Instead of juggling separate websites for every app, SocialStorySaver gives you dedicated, fast tools under one clean roof:
-- [Instagram Story Saver](/instagram-story-saver), [Anonymous Viewer](/instagram-story-viewer), [Highlights](/instagram-highlights-downloader), & [Reels](/instagram-reels-downloader)
-- [TikTok Downloader (No Watermark)](/tiktok-video-downloader), [TikTok to MP3](/tiktok-to-mp3), [Slideshow](/tiktok-slideshow-downloader), & [Stories](/tiktok-story-downloader)
-- [Facebook Video](/facebook-video-downloader), [FB Reels](/facebook-reels-downloader), [FB Stories](/facebook-story-downloader), & [FB to MP3](/facebook-to-mp3)
-- [Snapchat Story Saver](/snapchat-story-saver), [Story Viewer](/snapchat-story-viewer), & [Spotlight](/snapchat-spotlight-downloader)
-- [YouTube Shorts HD](/youtube-shorts-downloader), [Shorts to MP4](/youtube-shorts-to-mp4), & [Shorts to MP3](/youtube-shorts-to-mp3)
+- [Instagram Story Saver](/instagram-story-saver/), [Anonymous Viewer](/instagram-story-saver/), [Highlights](/instagram-story-saver/), & [Reels](/instagram-video-downloader/)
+- [TikTok Downloader (No Watermark)](/tiktok-video-downloader/), [TikTok to MP3](/tiktok-video-downloader/), [Slideshow](/tiktok-video-downloader/), & [Stories](/tiktok-video-downloader/)
+- [Facebook Video](/facebook-video-downloader/), [FB Reels](/facebook-video-downloader/), [FB Stories](/facebook-video-downloader/), & [FB to MP3](/facebook-video-downloader/)
+- [Snapchat Story Saver](/snapchat-story-saver/), [Story Viewer](/snapchat-story-saver/), & [Spotlight](/snapchat-story-saver/)
+- [YouTube Shorts HD](/youtube-shorts-downloader/), [Shorts to MP4](/youtube-shorts-downloader/), & [Shorts to MP3](/youtube-shorts-downloader/)
 
 ### 3. Proper 1080p Video + Audio Sync
 Many basic downloaders hand you raw `.m3u8` playlists or video-only DASH streams when you pick 1080p, resulting in files that refuse to play in iPhone Photos or Windows Media Player. SocialStorySaver delivers standard **H.264 MP4 + AAC audio** files with proper `.mp4` extensions.

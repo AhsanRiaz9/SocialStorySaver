@@ -35,10 +35,10 @@ Instagram, YouTube Shorts, and Snapchat Spotlight all use automated computer-vis
 
 1. **Edit Your Master in 1080×1920 MP4 (No Watermarks):** Film and edit inside CapCut, Premiere, or DaVinci Resolve with clean burned-in subtitles inside the center safe zone, then export one master `.mp4`.
 2. **Need to Recover a Clean Copy of Your Own Published Clip?** If you edited natively inside TikTok or Instagram and lost your phone's local copy, save a clean watermark-free copy first:
-   - [TikTok Video Downloader (No Watermark)](/tiktok-video-downloader)
-   - [Instagram Reels Downloader HD](/instagram-reels-downloader)
-   - [Facebook Reels Downloader](/facebook-reels-downloader)
-   - [YouTube Shorts to MP4](/youtube-shorts-to-mp4)
-   - [Snapchat Spotlight Downloader](/snapchat-spotlight-downloader)
+   - [TikTok Video Downloader (No Watermark)](/tiktok-video-downloader/)
+   - [Instagram Reels Downloader HD](/instagram-video-downloader/)
+   - [Facebook Reels Downloader](/facebook-video-downloader/)
+   - [YouTube Shorts to MP4](/youtube-shorts-downloader/)
+   - [Snapchat Spotlight Downloader](/snapchat-story-saver/)
 3. **Tailor the First Line & Title per Platform:** Don't paste identical `#fyp` hashtags onto YouTube Shorts or LinkedIn. Write a search-friendly title for YouTube, a conversation question for Facebook, and a concise save/share prompt for Instagram.
 4. **Track Which Platform Wins Each Topic:** Often a clip that gets 1,200 views on Instagram will randomly hit 180,000 views on Facebook Reels or YouTube Shorts. Repurposing gives every good idea five separate shots at going viral.

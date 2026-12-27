@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import CookieConsent from '../components/CookieConsent.astro';
 import {
   buildBreadcrumbSchema,
   normalizeCanonicalUrl,
@@ -11,10 +10,14 @@ import {
 } from '../utils/schema';
 import {
   getHreflangLinks,
+  INDEXABLE_LOCALES_ENABLED,
   LOCALE_META,
   stripLocalePrefix,
   type Locale,
 } from '../data/i18n';
+
+// Monetag / third-party ad tags are intentionally paused during domain re-indexing recovery.
+const ADS_ENABLED = false;
 
 export interface Props {
   title: string;
@@ -44,7 +47,8 @@ const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://socials
 const canonicalUrl = normalizeCanonicalUrl(canonicalPath, siteOrigin);
 const resolvedLang: Locale = lang || stripLocalePrefix(canonicalPath).locale;
 const localeMeta = LOCALE_META[resolvedLang];
-const hreflangLinks = noindex ? [] : getHreflangLinks(canonicalPath, siteOrigin);
+const hreflangLinks =
+  noindex || !INDEXABLE_LOCALES_ENABLED ? [] : getHreflangLinks(canonicalPath, siteOrigin);
 const ogImageUrl = ogImage.startsWith('http')
   ? ogImage
   : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
@@ -65,14 +69,25 @@ const schemas =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" type="text/plain" title="LLMs.txt" href={`${siteOrigin}/llms.txt`} />
     {
-      hreflangLinks.map((alt) => (
-        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
-      ))
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <>
+          <meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          />
+          <link rel="canonical" href={canonicalUrl} />
+          {
+            hreflangLinks.map((alt) => (
+              <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+            ))
+          }
+        </>
+      )
     }
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href={`${siteOrigin}/llms.txt`} />
 
     <!-- Google Fonts: Plus Jakarta Sans (700, 800) + Inter (400, 500, 600) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -125,48 +140,19 @@ const schemas =
     }
 
     {
-      import.meta.env.PROD && (
-        <>
-          <!-- Monetag Domain Verification (Production Only) -->
-          <meta name="monetag" content="205b5be69b8ea2a377cfac2cdefc7ead" />
-
-          <!--
-            Monetag Ad Zone Script Loader (Production Only, Consent-Gated per Monetag Section 9).
-            Loads asynchronously without altering, obscuring, or wrapping the tag in hidden iframes
-            (Monetag Sections 7 & 8). No auto-page-reload or forced redirect chains (Section 8.1).
-          -->
-          <script is:inline>
-            (() => {
-              const MONETAG_ZONES = [
-                // OnClick Popunder disabled to protect search-user retention, Core Web Vitals UX, and SEO rankings
-                { zone: '12516632', src: 'https://n6wxm.com/vignette.min.js' }, // Vignette Banner
-                { zone: '12517342', src: 'https://nap5k.com/tag.min.js' }, // In-Page Push
-                { src: 'https://5gvci.com/act/files/tag.min.js?z=12517348' }, // Push Notifications (/sw.js)
-              ];
-
-              window.__loadMonetagAds = () => {
-                if (window.__monetagLoaded) return;
-                window.__monetagLoaded = true;
-                const target = [document.documentElement, document.body].filter(Boolean).pop();
-                if (!target) return;
-                MONETAG_ZONES.forEach(({ zone, src }) => {
-                  const s = document.createElement('script');
-                  if (zone) s.dataset.zone = zone;
-                  s.src = src;
-                  s.async = true;
-                  s.setAttribute('data-cfasync', 'false');
-                  target.appendChild(s);
+      import.meta.env.PROD && !ADS_ENABLED && (
+        <script is:inline>
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker
+              .getRegistrations()
+              .then((regs) => {
+                regs.forEach((r) => {
+                  if (r.active?.scriptURL?.endsWith('/sw.js')) r.unregister();
                 });
-              };
-
-              try {
-                if (localStorage.getItem('sss-cookie-consent') === 'accepted') {
-                  window.__loadMonetagAds();
-                }
-              } catch {}
-            })();
-          </script>
-        </>
+              })
+              .catch(() => {});
+          }
+        </script>
       )
     }
   </head>
@@ -177,7 +163,6 @@ const schemas =
       <slot />
     </main>
     <Footer />
-    <CookieConsent />
 
     <!-- Global Toast Notification -->
     <div

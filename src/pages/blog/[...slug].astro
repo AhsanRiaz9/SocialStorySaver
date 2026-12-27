@@ -15,6 +15,10 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const postUrl = normalizeCanonicalUrl(`/blog/${post.id}`);
+const ctaToolHref =
+  post.data.toolHref === '/' || post.data.toolHref.endsWith('/')
+    ? post.data.toolHref
+    : `${post.data.toolHref}/`;
 const featuredImage = post.data.image || `/images/blog/${post.id}.png`;
 const featuredImageAlt = post.data.imageAlt || `${post.data.title} — SocialStorySaver step-by-step visual guide`;
 const featuredImageUrl = `https://socialstorysaver.com${featuredImage}`;
@@ -60,7 +64,7 @@ const articleSchema = {
   schema={articleSchema}
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-    <a href="/blog" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 hover:underline dark:text-indigo-400">
+    <a href="/blog/" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 hover:underline dark:text-indigo-400">
       &larr; All Guides
     </a>
     <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
@@ -101,7 +105,7 @@ const articleSchema = {
         Paste any public link or @username into our fast, clean-UX downloader.
       </p>
       <a
-        href={post.data.toolHref}
+        href={ctaToolHref}
         class="gradient-brand mt-4 inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95"
       >
         {post.data.toolLabel} &rarr;

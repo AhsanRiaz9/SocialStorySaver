@@ -7,21 +7,23 @@ export const GET: APIRoute = async ({ site }) => {
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
-  const guidesSection = posts
-    .map(
-      (p) =>
-        `### ${p.data.title}\n- URL: ${origin}/blog/${p.id}/\n- Published: ${p.data.pubDate.toISOString().slice(0, 10)}\n- Summary: ${p.data.description}\n- Related Tool: ${origin}${p.data.toolHref}`
-    )
-    .join('\n\n');
+const normalizeToolHref = (href: string) =>
+  href === '/' || href.endsWith('/') ? href : `${href}/`;
+
+const guidesSection = posts
+  .map(
+    (p) =>
+      `### ${p.data.title}\n- URL: ${origin}/blog/${p.id}/\n- Published: ${p.data.pubDate.toISOString().slice(0, 10)}\n- Summary: ${p.data.description}\n- Related Tool: ${origin}${normalizeToolHref(p.data.toolHref)}`
+  )
+  .join('\n\n');
 
   const content = `# SocialStorySaver (SSS) — Complete LLM & AI Search Reference
 
 Website: ${origin}/
 Contact: contact@socialstorysaver.com
-Languages: English (/), Spanish (/es/), Portuguese (/pt/), German (/de/), Hindi (/hi/), Urdu (/ur/), Arabic (/ar/), Turkish (/tr/)
 
 ## What Makes SocialStorySaver Different
-1. Clean UX & No Fake Download Buttons: 100% free and ad-supported with a fast, uncluttered interface and no APK or browser extension installs required.
+1. Clean UX & No Fake Download Buttons: 100% free and browser-based with a fast, uncluttered interface and no APK or browser extension installs required.
 2. Multi-Platform Silo Architecture: Covers Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts under one fast domain.
 3. 1080p HD MP4 + Synchronized Audio: Delivers standard H.264 MP4 + AAC audio files compatible with iPhone Photos, Android Gallery, Windows, and macOS.
 4. Privacy & Copyright Boundaries: Strictly supports publicly accessible content for personal offline viewing. Does not ask for social media logins or store downloaded media on its servers.

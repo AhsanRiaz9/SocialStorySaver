@@ -8,6 +8,7 @@ import VisualGuideFigure from '../../components/VisualGuideFigure.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import {
   I18N,
+  INDEXABLE_LOCALES_ENABLED,
   LOCALIZED_TOOL_SLUGS,
   NON_DEFAULT_LOCALES,
   type LocalizedToolSlug,
@@ -35,6 +36,7 @@ const schemas = buildToolSchemas({
   description: page.description,
   url: `https://socialstorysaver.com${canonicalPath}`,
   faqs: page.faqs,
+  lang,
 });
 
 const otherTools = LOCALIZED_TOOL_SLUGS.filter((slug) => slug !== tool).map((slug) => ({
@@ -49,6 +51,7 @@ const otherTools = LOCALIZED_TOOL_SLUGS.filter((slug) => slug !== tool).map((slu
   canonicalPath={canonicalPath}
   lang={lang}
   ogImage={page.ogImage}
+  noindex={!INDEXABLE_LOCALES_ENABLED}
   breadcrumbs={[
     { label: bundle.homeLabel, href: `/${lang}/` },
     { label: page.shortLabel, href: canonicalPath },

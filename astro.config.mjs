@@ -2,8 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Replace with your live production domain before deploying
 const SITE_URL = 'https://socialstorysaver.com';
+const INDEXABLE_LOCALES_ENABLED = false;
+const NON_DEFAULT_LOCALE_RE = /^\/(es|pt|de|hi|ur|ar|tr)(\/|$)/;
 
 const LEGAL_PATHS = new Set([
   '/privacy-policy/',
@@ -15,9 +16,19 @@ const LEGAL_PATHS = new Set([
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
+  trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/404'),
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        if (pathname.startsWith('/api/') || pathname === '/404/' || pathname === '/404') {
+          return false;
+        }
+        if (!INDEXABLE_LOCALES_ENABLED && NON_DEFAULT_LOCALE_RE.test(pathname)) {
+          return false;
+        }
+        return true;
+      },
       serialize(item) {
         const pathname = new URL(item.url).pathname;
 
@@ -26,8 +37,8 @@ export default defineConfig({
           item.priority = 1.0;
         } else if (LEGAL_PATHS.has(pathname)) {
           item.changefreq = ChangeFreqEnum.MONTHLY;
-          item.priority = 0.4;
-        } else if (pathname.startsWith('/blog')) {
+          item.priority = 0.3;
+        } else if (pathname.startsWith('/blog/')) {
           item.changefreq = ChangeFreqEnum.WEEKLY;
           item.priority = 0.8;
         } else {

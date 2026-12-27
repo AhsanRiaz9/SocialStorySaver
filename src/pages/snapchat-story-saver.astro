@@ -2,9 +2,8 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import DownloaderBox from '../components/DownloaderBox.astro';
 import AdSlot from '../components/AdSlot.astro';
-import HowToSteps from '../components/HowToSteps.astro';
+import PlatformDeepDive from '../components/PlatformDeepDive.astro';
 import VisualGuideFigure from '../components/VisualGuideFigure.astro';
-import DeviceGuides from '../components/DeviceGuides.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import SeoContentSection from '../components/SeoContentSection.astro';
 import FaqSection from '../components/FaqSection.astro';
@@ -121,7 +120,7 @@ const schemas = buildToolSchemas({
     <AdSlot format="leaderboard" />
   </div>
 
-  <HowToSteps heading="How to Save Snapchat Stories & Spotlight Videos" />
+  <PlatformDeepDive guideKey="snapchat" />
   <VisualGuideFigure
     src="/images/snapchat-story-saver-guide.png"
     alt="SSS Snapchat Story Saver guide showing public @username story and Spotlight MP4 downloads"
@@ -129,17 +128,16 @@ const schemas = buildToolSchemas({
   />
   <SeoContentSection
     heading="Snapchat Public Profile & Spotlight Downloader"
-    intro="Save public Snapchat Spotlight clips and creator stories directly in your browser with clean UX and no app installs."
+    intro="View and save public Snapchat Spotlight clips and creator stories directly in your browser with clean UX and no app installs."
     items={seoItems}
   />
-  <DeviceGuides platformLabel="Snapchat Stories & Spotlight" />
   <RelatedLinks
-    heading="Related Snapchat Tools & Guides"
+    heading="Snapchat Guides & Story Downloaders"
     links={[
-      { href: '/snapchat-story-viewer', label: 'Anonymous Snapchat Story Viewer' },
-      { href: '/snapchat-spotlight-downloader', label: 'Snapchat Spotlight Downloader' },
-      { href: '/blog/how-to-download-snapchat-spotlight-videos-without-watermark', label: 'Guide: Download Spotlight Videos' },
-      { href: '/blog/how-to-view-public-snapchat-stories-anonymously-without-account', label: 'Guide: View Public Snap Stories Anonymously' },
+      { href: '/blog/how-to-download-snapchat-spotlight-videos-without-watermark/', label: 'Guide: Download Spotlight Videos' },
+      { href: '/blog/how-to-view-public-snapchat-stories-anonymously-without-account/', label: 'Guide: View Public Snap Stories Anonymously' },
+      { href: '/instagram-story-saver/', label: 'Instagram Story & Highlights Saver' },
+      { href: '/tiktok-video-downloader/', label: 'TikTok Video Downloader (No Watermark)' },
     ]}
   />
   <FaqSection items={faqs} />

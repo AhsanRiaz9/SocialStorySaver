@@ -8,27 +8,12 @@ const DIST = path.join(ROOT, 'dist');
 
 const EXPECTED_HTML_PAGES = [
   'index.html',
-  'online-video-downloader/index.html',
-  'instagram-video-downloader/index.html',
   'instagram-story-saver/index.html',
-  'instagram-story-viewer/index.html',
-  'instagram-profile-viewer/index.html',
-  'instagram-highlights-downloader/index.html',
-  'instagram-reels-downloader/index.html',
+  'instagram-video-downloader/index.html',
   'tiktok-video-downloader/index.html',
-  'tiktok-to-mp3/index.html',
-  'tiktok-slideshow-downloader/index.html',
-  'tiktok-story-downloader/index.html',
   'facebook-video-downloader/index.html',
-  'facebook-reels-downloader/index.html',
-  'facebook-story-downloader/index.html',
-  'facebook-to-mp3/index.html',
   'snapchat-story-saver/index.html',
-  'snapchat-story-viewer/index.html',
-  'snapchat-spotlight-downloader/index.html',
   'youtube-shorts-downloader/index.html',
-  'youtube-shorts-to-mp4/index.html',
-  'youtube-shorts-to-mp3/index.html',
   'blog/index.html',
   'blog/download-instagram-stories-without-them-knowing/index.html',
   'blog/clean-ssstik-sssinstagram-alternative-without-popups/index.html',
@@ -61,29 +46,32 @@ const EXPECTED_HTML_PAGES = [
   'contact/index.html',
 ];
 
+const RETIRED_SLUGS = [
+  'online-video-downloader',
+  'instagram-story-viewer',
+  'instagram-profile-viewer',
+  'instagram-highlights-downloader',
+  'instagram-reels-downloader',
+  'tiktok-to-mp3',
+  'tiktok-slideshow-downloader',
+  'tiktok-story-downloader',
+  'facebook-reels-downloader',
+  'facebook-story-downloader',
+  'facebook-to-mp3',
+  'snapchat-story-viewer',
+  'snapchat-spotlight-downloader',
+  'youtube-shorts-to-mp4',
+  'youtube-shorts-to-mp3',
+];
+
 const TOOL_PAGES = [
   'index.html',
-  'online-video-downloader/index.html',
-  'instagram-video-downloader/index.html',
   'instagram-story-saver/index.html',
-  'instagram-story-viewer/index.html',
-  'instagram-profile-viewer/index.html',
-  'instagram-highlights-downloader/index.html',
-  'instagram-reels-downloader/index.html',
+  'instagram-video-downloader/index.html',
   'tiktok-video-downloader/index.html',
-  'tiktok-to-mp3/index.html',
-  'tiktok-slideshow-downloader/index.html',
-  'tiktok-story-downloader/index.html',
   'facebook-video-downloader/index.html',
-  'facebook-reels-downloader/index.html',
-  'facebook-story-downloader/index.html',
-  'facebook-to-mp3/index.html',
   'snapchat-story-saver/index.html',
-  'snapchat-story-viewer/index.html',
-  'snapchat-spotlight-downloader/index.html',
   'youtube-shorts-downloader/index.html',
-  'youtube-shorts-to-mp4/index.html',
-  'youtube-shorts-to-mp3/index.html',
 ];
 
 const EXPECTED_IMAGES = [
@@ -95,15 +83,28 @@ const EXPECTED_IMAGES = [
   'youtube-shorts-downloader-guide.png',
 ];
 
-describe('Built Astro output, SEO schemas, and sitemaps', () => {
-  it('generates all 52 expected English static HTML pages in dist/', () => {
+describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
+  it('generates all 37 expected English static HTML pages and retires the 15 merged doorway pages', () => {
     for (const relPath of EXPECTED_HTML_PAGES) {
       const fullPath = path.join(DIST, relPath);
       assert.equal(fs.existsSync(fullPath), true, `Missing built page: ${relPath}`);
     }
+    for (const slug of RETIRED_SLUGS) {
+      assert.equal(
+        fs.existsSync(path.join(DIST, slug, 'index.html')),
+        false,
+        `Retired doorway page should not exist in dist/: ${slug}`
+      );
+    }
+
+    const redirects = fs.readFileSync(path.join(DIST, '_redirects'), 'utf8');
+    for (const slug of RETIRED_SLUGS) {
+      assert.match(redirects, new RegExp(`^/${slug}/\\s+/.*\\s+301$`, 'm'), `Missing 301 rule for /${slug}/`);
+      assert.match(redirects, new RegExp(`^/${slug}\\s+/.*\\s+301$`, 'm'), `Missing 301 rule for /${slug}`);
+    }
   });
 
-  it('generates valid sitemaps, image-sitemap.xml, robots.txt, and PNG assets', () => {
+  it('generates clean sitemaps, robots.txt, PNG assets, and pauses ad/service-worker scripts', () => {
     const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
     assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/sitemap-index\.xml/);
     assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/image-sitemap\.xml/);
@@ -111,6 +112,10 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(robots, /User-agent:\s*PerplexityBot/);
     assert.match(robots, /User-agent:\s*ClaudeBot/);
     assert.match(robots, /User-agent:\s*Google-Extended/);
+
+    assert.equal(fs.existsSync(path.join(DIST, 'sw.js')), false, 'sw.js must be removed during recovery');
+    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+    assert.doesNotMatch(homeHtml, /monetag|n6wxm|nap5k|5gvci|al5sm/i, 'Ad scripts must be paused during recovery');
 
     const llmsTxt = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
     assert.match(llmsTxt, /# SocialStorySaver \(SSS\)/);
@@ -128,6 +133,13 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(sitemapZero, /https:\/\/socialstorysaver\.com\/instagram-story-saver\//);
     assert.match(sitemapZero, /<priority>1\.0<\/priority>/);
     assert.doesNotMatch(sitemapZero, /\/404/, '404 page must not appear in sitemap-0.xml');
+    for (const slug of RETIRED_SLUGS) {
+      assert.doesNotMatch(
+        sitemapZero,
+        new RegExp(`/${slug}/`),
+        `Retired 301 slug must not appear in sitemap-0.xml: ${slug}`
+      );
+    }
 
     assert.equal(fs.existsSync(path.join(DIST, '404.html')), true, 'Missing custom 404.html');
     const headersFile = fs.readFileSync(path.join(DIST, '_headers'), 'utf8');
@@ -149,12 +161,12 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     }
   });
 
-  it('includes canonical, og:image, WebApplication + FAQPage JSON-LD, and visual guides on every tool page', () => {
+  it('includes canonical, og:image, SoftwareApplication + FAQPage JSON-LD, visual guides, and deep unique content on core hubs', () => {
     for (const relPath of TOOL_PAGES) {
       const html = fs.readFileSync(path.join(DIST, relPath), 'utf8');
       assert.match(html, /<link rel="canonical" href="https:\/\/socialstorysaver\.com\//, `${relPath} missing canonical`);
       assert.match(html, /<meta property="og:image" content="https:\/\/socialstorysaver\.com\/images\//, `${relPath} missing og:image`);
-      assert.match(html, /"@type":"WebApplication"/, `${relPath} missing WebApplication schema`);
+      assert.match(html, /"@type":"SoftwareApplication"/, `${relPath} missing SoftwareApplication schema`);
       assert.match(html, /"@type":"FAQPage"/, `${relPath} missing FAQPage schema`);
       assert.match(html, /<img src="\/images\//, `${relPath} missing visual guide image`);
       assert.match(html, /href="\/instagram-story-saver\/"/, `${relPath} missing Instagram tab link`);
@@ -162,7 +174,45 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
       assert.match(html, /href="\/facebook-video-downloader\/"/, `${relPath} missing Facebook tab link`);
       assert.match(html, /href="\/snapchat-story-saver\/"/, `${relPath} missing Snapchat tab link`);
       assert.match(html, /href="\/youtube-shorts-downloader\/"/, `${relPath} missing YT Shorts tab link`);
+
+      if (relPath !== 'index.html') {
+        const mainHtml = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '';
+        const plainWords = mainHtml
+          .replace(/<script[\s\S]*?<\/script>/g, ' ')
+          .replace(/<style[\s\S]*?<\/style>/g, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .trim()
+          .split(/\s+/).length;
+        assert.ok(
+          plainWords >= 650,
+          `${relPath} should have >=650 words in <main> for deep content differentiation (got ${plainWords})`
+        );
+      }
     }
+  });
+
+  it('enforces zero internal links to non-trailing-slash or retired 301 paths across English pages', () => {
+    const errors = [];
+    const retiredSet = new Set(RETIRED_SLUGS.map((s) => `/${s}`));
+
+    for (const relPath of EXPECTED_HTML_PAGES) {
+      const html = fs.readFileSync(path.join(DIST, relPath), 'utf8');
+      for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
+        const href = m[1];
+        if (href === '/' || href.startsWith('/_astro/') || /\.[a-z0-9]+$/i.test(href)) {
+          continue;
+        }
+        if (!href.endsWith('/')) {
+          errors.push(`${relPath} has non-trailing-slash internal link: ${href}`);
+        }
+        const clean = href.replace(/\/+$/, '');
+        if (retiredSet.has(clean)) {
+          errors.push(`${relPath} links to retired 301 URL: ${href}`);
+        }
+      }
+    }
+
+    assert.deepEqual(errors, [], `Internal link audit failures:\n${errors.join('\n')}`);
   });
 
   it('enforces trailing-slash canonicals, Organization/WebSite on /, BreadcrumbList on all sub-pages, and complete Article schema', () => {
@@ -193,7 +243,7 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     assert.match(articleHtml, /"image":/);
   });
 
-  it('generates all 49 localized /es/, /pt/, /de/, /hi/, /ur/, /ar/, /tr/ pages with bidirectional hreflang and RTL', () => {
+  it('marks the 49 localized pages noindex and excludes them from sitemap-0.xml during English recovery', () => {
     const locales = ['es', 'pt', 'de', 'hi', 'ur', 'ar', 'tr'];
     const localizedSlugs = [
       '',
@@ -206,13 +256,6 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
     ];
 
     const sitemapZero = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-    const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
-    assert.match(homeHtml, /hreflang="x-default" href="https:\/\/socialstorysaver\.com\/"/);
-    assert.match(homeHtml, /hreflang="es" href="https:\/\/socialstorysaver\.com\/es\/"/);
-    assert.match(homeHtml, /hreflang="de" href="https:\/\/socialstorysaver\.com\/de\/"/);
-    assert.match(homeHtml, /hreflang="ur" href="https:\/\/socialstorysaver\.com\/ur\/"/);
-    assert.match(homeHtml, /hreflang="ar" href="https:\/\/socialstorysaver\.com\/ar\/"/);
-    assert.match(homeHtml, /hreflang="tr" href="https:\/\/socialstorysaver\.com\/tr\/"/);
 
     for (const lang of locales) {
       for (const slug of localizedSlugs) {
@@ -227,15 +270,15 @@ describe('Built Astro output, SEO schemas, and sitemaps', () => {
           new RegExp(`<html lang="${lang}" dir="${expectedDir}">`),
           `${relPath} missing lang/dir attributes`
         );
-        assert.match(html, /hreflang="x-default"/, `${relPath} missing hreflang x-default`);
-        assert.match(html, /hreflang="en"/, `${relPath} missing hreflang en`);
-        assert.match(html, /"@type":"WebApplication"/, `${relPath} missing WebApplication schema`);
+        assert.match(html, /<meta name="robots" content="noindex, follow">/, `${relPath} should be noindex during recovery`);
+        assert.doesNotMatch(html, /<link rel="canonical"/, `${relPath} should omit canonical when noindex`);
+        assert.match(html, /"@type":"SoftwareApplication"/, `${relPath} missing SoftwareApplication schema`);
         assert.match(html, /"@type":"FAQPage"/, `${relPath} missing FAQPage schema`);
 
         const expectedUrl = slug
           ? `https://socialstorysaver.com/${lang}/${slug}/`
           : `https://socialstorysaver.com/${lang}/`;
-        assert.ok(sitemapZero.includes(expectedUrl), `sitemap-0.xml missing ${expectedUrl}`);
+        assert.equal(sitemapZero.includes(expectedUrl), false, `sitemap-0.xml must exclude noindex ${expectedUrl}`);
       }
     }
   });

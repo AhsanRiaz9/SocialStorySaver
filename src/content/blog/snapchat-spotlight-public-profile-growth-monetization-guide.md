@@ -2,7 +2,7 @@
 title: "Snapchat Spotlight & Public Profile Growth Guide: How Creators Grow & Monetize"
 description: "Practical guide to growing a Snapchat Public Profile, ranking on Snapchat Spotlight, building daily Story retention, and qualifying for Snap's creator monetization programs."
 pubDate: 2026-04-26
-toolHref: "/snapchat-spotlight-downloader"
+toolHref: "/snapchat-story-saver/"
 toolLabel: "Open Snapchat Spotlight Downloader"
 keywords:
   - "snapchat spotlight growth strategy"
@@ -46,5 +46,5 @@ Snapchat users open the app to see real people—not corporate commercials. Spot
 
 Whenever one of your public Spotlight videos takes off, save a clean `.mp4` copy so you can repurpose it onto YouTube Shorts, Instagram Reels, or your portfolio without losing quality:
 
-- Save clean public Spotlight clips using our [Snapchat Spotlight Downloader](/snapchat-spotlight-downloader).
-- Review and archive public creator Story formats with our [Snapchat Story Viewer](/snapchat-story-viewer) and [Snapchat Story Saver](/snapchat-story-saver).
+- Save clean public Spotlight clips using our [Snapchat Spotlight Downloader](/snapchat-story-saver/).
+- Review and archive public creator Story formats with our [Snapchat Story Viewer](/snapchat-story-saver/) and [Snapchat Story Saver](/snapchat-story-saver/).

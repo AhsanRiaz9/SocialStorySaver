@@ -2,7 +2,7 @@
 title: "YouTube Shorts Growth & Monetization Guide: 10M Views Path, Real RPM & Repurposing"
 description: "Complete YouTube Shorts creator blueprint—covering Partner Program requirements, real Shorts RPM vs long-form revenue, the Viewed vs Swiped Away metric, and clean HD backup workflows."
 pubDate: 2026-04-14
-toolHref: "/youtube-shorts-downloader"
+toolHref: "/youtube-shorts-downloader/"
 toolLabel: "Open YouTube Shorts Downloader HD"
 keywords:
   - "youtube shorts monetization requirements"
@@ -56,5 +56,5 @@ When viewers listen for 2 extra seconds before realizing it looped, your APV jum
 
 Always keep an offline library of your published Shorts in **1080p Full HD MP4 (with synchronized audio)** so you can re-cut compilations into 10-minute long-form YouTube videos or cross-post to Facebook Reels and Instagram.
 
-- Save crisp 1080p MP4 copies with [YouTube Shorts to MP4 Converter](/youtube-shorts-to-mp4).
-- Pull clean voiceover audio for podcasts or B-roll re-edits via [YouTube Shorts to MP3](/youtube-shorts-to-mp3).
+- Save crisp 1080p MP4 copies with [YouTube Shorts to MP4 Converter](/youtube-shorts-downloader/).
+- Pull clean voiceover audio for podcasts or B-roll re-edits via [YouTube Shorts to MP3](/youtube-shorts-downloader/).

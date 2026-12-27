@@ -2,7 +2,7 @@
 title: "Best Video Format for Reels, TikTok & Shorts: MP4 vs MOV vs WebM (Export Guide)"
 description: "Compare MP4, MOV, and WebM for Instagram Reels, TikTok, Facebook Reels, and YouTube Shorts—plus the exact 1080x1920 codec, bitrate, and audio settings that prevent blurry uploads."
 pubDate: 2026-05-15
-toolHref: "/youtube-shorts-to-mp4"
+toolHref: "/youtube-shorts-downloader/"
 toolLabel: "Open 1080p MP4 Converter"
 keywords:
   - "best video format for reels and shorts"
@@ -21,7 +21,7 @@ Have you ever exported a crisp 4K video from CapCut, Premiere Pro, or iPhone Pho
 | **MOV (`.mov`)** | HEVC (H.265) / ProRes | Medium to Very Large | Native on Apple iPhone/Mac; sometimes re-encoded poorly on Android/Windows | Raw iPhone camera footage & Mac editing timelines |
 | **WebM (`.webm`)** | VP9 / AV1 + Opus Audio | Smallest | Great in Chrome/web browsers; **poor native support in iPhone Photos** | Web streaming (YouTube internal DASH streams) |
 
-> **Why WebM Downloads Break on iPhone:** YouTube often serves 1080p streams internally as VP9/WebM. If a downloader hands you a `.webm` file, iPhone Photos won't import it natively. That is why [SocialStorySaver](/youtube-shorts-to-mp4) prioritizes **H.264 MP4 + AAC audio** for maximum playback compatibility.
+> **Why WebM Downloads Break on iPhone:** YouTube often serves 1080p streams internally as VP9/WebM. If a downloader hands you a `.webm` file, iPhone Photos won't import it natively. That is why [SocialStorySaver](/youtube-shorts-downloader/) prioritizes **H.264 MP4 + AAC audio** for maximum playback compatibility.
 
 ## Exact Export Settings That Prevent Blurry Uploads
 
@@ -37,6 +37,6 @@ When exporting short-form vertical videos for Instagram Reels, TikTok, Facebook 
 ## How to Check & Archive Clean MP4 Copies
 
 Whenever you save your own published clips for editing compilations or offline viewing, stick to standard **1080p H.264 MP4** so they drop straight into CapCut, DaVinci Resolve, or iPhone Photos without conversion errors:
-- [YouTube Shorts to MP4 (1080p HD)](/youtube-shorts-to-mp4)
-- [TikTok Video Downloader (Clean MP4)](/tiktok-video-downloader)
-- [Instagram Reels Downloader HD](/instagram-reels-downloader)
+- [YouTube Shorts to MP4 (1080p HD)](/youtube-shorts-downloader/)
+- [TikTok Video Downloader (Clean MP4)](/tiktok-video-downloader/)
+- [Instagram Reels Downloader HD](/instagram-video-downloader/)

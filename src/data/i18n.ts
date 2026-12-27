@@ -1,5 +1,12 @@
 import { EXTRA_TOOLS, TR_BUNDLE, type ExtraToolSlug } from './i18n-extra.ts';
 
+/**
+ * Temporarily set to false during domain re-indexing recovery so non-English
+ * translated routes carry `noindex, follow` and stay out of sitemap-0.xml
+ * until the English core hubs are stably indexed.
+ */
+export const INDEXABLE_LOCALES_ENABLED = false;
+
 export type Locale = 'en' | 'es' | 'pt' | 'de' | 'hi' | 'ur' | 'ar' | 'tr';
 export type NonDefaultLocale = Exclude<Locale, 'en'>;
 

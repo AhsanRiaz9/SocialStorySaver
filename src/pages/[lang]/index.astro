@@ -7,6 +7,7 @@ import VisualGuideFigure from '../../components/VisualGuideFigure.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import {
   I18N,
+  INDEXABLE_LOCALES_ENABLED,
   LOCALIZED_TOOL_SLUGS,
   NON_DEFAULT_LOCALES,
   type NonDefaultLocale,
@@ -29,6 +30,7 @@ const schemas = buildToolSchemas({
   description: page.description,
   url: `https://socialstorysaver.com/${lang}/`,
   faqs: page.faqs,
+  lang,
 });
 
 const platformCards = LOCALIZED_TOOL_SLUGS.map((slug) => ({
@@ -44,6 +46,7 @@ const platformCards = LOCALIZED_TOOL_SLUGS.map((slug) => ({
   canonicalPath={canonicalPath}
   lang={lang}
   ogImage="/images/story-saver-hero-preview.png"
+  noindex={!INDEXABLE_LOCALES_ENABLED}
   schema={schemas}
 >
   <section class="bg-gradient-to-b from-indigo-50/70 via-white to-white px-4 pb-12 pt-10 dark:from-indigo-950/25 dark:via-[#0B0F19] dark:to-[#0B0F19] sm:px-6 sm:pt-14">

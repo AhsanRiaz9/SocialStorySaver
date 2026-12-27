@@ -2,9 +2,8 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import DownloaderBox from '../components/DownloaderBox.astro';
 import AdSlot from '../components/AdSlot.astro';
-import HowToSteps from '../components/HowToSteps.astro';
+import PlatformDeepDive from '../components/PlatformDeepDive.astro';
 import VisualGuideFigure from '../components/VisualGuideFigure.astro';
-import DeviceGuides from '../components/DeviceGuides.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import SeoContentSection from '../components/SeoContentSection.astro';
 import FaqSection from '../components/FaqSection.astro';
@@ -121,27 +120,24 @@ const schemas = buildToolSchemas({
     <AdSlot format="leaderboard" />
   </div>
 
-  <HowToSteps heading="How to Save Facebook Videos & Reels" />
+  <PlatformDeepDive guideKey="facebook" />
   <VisualGuideFigure
     src="/images/facebook-video-downloader-guide.png"
     alt="SSS Facebook Video Downloader HD 1080p workflow for saving public Facebook Videos, Reels, and Stories"
     caption="Save public Facebook Watch videos, FB Reels, and 24-hour Stories in crisp 1080p HD MP4."
   />
   <SeoContentSection
-    heading="Fast FB Video Downloader HD 1080p"
-    intro="Save public Facebook Reels, Watch streams, and stories online without browser extensions, fake download buttons, or account login."
+    heading="Fast FB Video, Reels & Story Downloader HD 1080p"
+    intro="Save public Facebook Reels, Watch streams, and 24-hour Page stories online without browser extensions, fake download buttons, or account login."
     items={seoItems}
   />
-  <DeviceGuides platformLabel="Facebook Videos & Reels" />
   <RelatedLinks
-    heading="More Facebook Tools, Guides & Social Downloaders"
+    heading="Facebook Guides & Related Social Downloaders"
     links={[
-      { href: '/facebook-reels-downloader', label: 'Facebook Reels Downloader (No Watermark)' },
-      { href: '/facebook-story-downloader', label: 'Facebook Story Downloader (24h Saver)' },
-      { href: '/facebook-to-mp3', label: 'Facebook Video to MP3 Audio Converter' },
-      { href: '/blog/how-to-download-facebook-reels-iphone-android-pc', label: 'Guide: Save FB Reels on iPhone, Android & PC' },
-      { href: '/blog/how-to-download-facebook-stories-before-24-hours', label: 'Guide: Save Facebook Stories Before 24 Hours' },
-      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader HD' },
+      { href: '/blog/how-to-download-facebook-reels-iphone-android-pc/', label: 'Guide: Save FB Reels on iPhone, Android & PC' },
+      { href: '/blog/how-to-download-facebook-stories-before-24-hours/', label: 'Guide: Save Facebook Stories Before 24 Hours' },
+      { href: '/instagram-video-downloader/', label: 'Instagram Video & Reels Downloader HD' },
+      { href: '/youtube-shorts-downloader/', label: 'YouTube Shorts Downloader HD' },
     ]}
   />
   <FaqSection items={faqs} />

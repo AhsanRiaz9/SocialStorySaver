@@ -2,9 +2,9 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import DownloaderBox from '../components/DownloaderBox.astro';
 import AdSlot from '../components/AdSlot.astro';
-import HowToSteps from '../components/HowToSteps.astro';
+import PlatformDeepDive from '../components/PlatformDeepDive.astro';
 import VisualGuideFigure from '../components/VisualGuideFigure.astro';
-import DeviceGuides from '../components/DeviceGuides.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
 import SeoContentSection from '../components/SeoContentSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { buildToolSchemas } from '../utils/schema';
@@ -54,12 +54,12 @@ const faqs = [
   {
     question: 'Is this Instagram story downloader online free with no login?',
     answer:
-      'Yes. You never need to sign into an Instagram account, and there are no subscription fees—light, non-intrusive ads keep SocialStorySaver 100% free.',
+      'Yes. You never need to sign into an Instagram account, and there are zero subscription fees—SocialStorySaver runs directly in your browser.',
   },
   {
     question: 'How to save Instagram highlights in gallery?',
     answer:
-      'Use our dedicated Instagram Highlights Downloader or paste the Highlight share link / public @username above to save each slide directly to your Android or iPhone gallery.',
+      'Paste any public Highlight share link or public @username above to save each slide directly to your Android or iPhone gallery.',
   },
   {
     question: 'What is the best free Instagram story saver for Android Chrome?',
@@ -120,51 +120,25 @@ const schemas = buildToolSchemas({
     <AdSlot format="leaderboard" />
   </div>
 
-  <HowToSteps heading="How to Use Our Instagram Story Saver" />
+  <PlatformDeepDive guideKey="instagram-stories" />
   <VisualGuideFigure
     src="/images/instagram-story-saver-guide.png"
-    alt="SSS Instagram Story Saver workflow showing how to save public Instagram Stories, Highlights, and Reels in 1080p HD"
-    caption="Save public Instagram Stories, Highlights with music, and Reels anonymously in 1080p Full HD."
+    alt="SSS Instagram Story Saver workflow showing how to save public Instagram Stories and Highlights in 1080p HD"
+    caption="Save public Instagram Stories and pinned Highlights with music anonymously in 1080p Full HD."
   />
   <SeoContentSection
-    heading="Complete IG Story Downloader & Anonymous Viewer"
-    intro="Save Instagram Stories, Highlights with music, and watermark-free Reels online with no Instagram account required."
+    heading="Complete IG Story Downloader, Highlights Saver & Anonymous Viewer"
+    intro="View and save public Instagram Stories and Highlights with music online with no Instagram account required."
     items={seoItems}
   />
-  <DeviceGuides platformLabel="Instagram Stories" />
-
-  <section class="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
-    <div class="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-6 dark:border-indigo-900/50 dark:bg-indigo-950/30">
-      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Related Instagram Tools &amp; Guides</h2>
-      <ul class="mt-3 grid gap-2 text-sm text-indigo-700 dark:text-indigo-300 sm:grid-cols-2">
-        <li>
-          <a href="/instagram-video-downloader/" class="hover:underline">
-            Instagram Video Downloader HD &rarr;
-          </a>
-        </li>
-        <li>
-          <a href="/instagram-story-viewer/" class="hover:underline">
-            Anonymous Instagram Story Viewer &rarr;
-          </a>
-        </li>
-        <li>
-          <a href="/instagram-highlights-downloader/" class="hover:underline">
-            Instagram Highlights Downloader &rarr;
-          </a>
-        </li>
-        <li>
-          <a href="/instagram-reels-downloader/" class="hover:underline">
-            Instagram Reels Downloader (HD) &rarr;
-          </a>
-        </li>
-        <li>
-          <a href="/blog/download-instagram-stories-without-them-knowing/" class="hover:underline">
-            Guide: Save IG Stories Without Them Knowing &rarr;
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
+  <RelatedLinks
+    heading="Related Instagram Tools & Guides"
+    links={[
+      { href: '/instagram-video-downloader/', label: 'Instagram Video & Reels Downloader HD' },
+      { href: '/snapchat-story-saver/', label: 'Snapchat Story & Spotlight Saver' },
+      { href: '/facebook-video-downloader/', label: 'Facebook Video, Reels & Story Saver' },
+      { href: '/blog/download-instagram-stories-without-them-knowing/', label: 'Guide: Save IG Stories Without Them Knowing' },
+    ]}
+  />
   <FaqSection items={faqs} />
 </MainLayout>

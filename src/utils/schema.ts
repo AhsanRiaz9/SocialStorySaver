@@ -67,18 +67,19 @@ export function buildToolSchemas(options: {
   description: string;
   url: string;
   faqs: FaqItem[];
+  lang?: string;
 }) {
   const canonicalUrl = normalizeCanonicalUrl(options.url);
 
-  const webAppSchema = {
+  const softwareAppSchema = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+    '@type': 'SoftwareApplication',
     name: options.name,
     description: options.description,
     url: canonicalUrl,
     applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'All',
-    browserRequirements: 'Requires JavaScript',
+    operatingSystem: 'Web, iOS, Android, Windows, macOS',
+    inLanguage: options.lang || 'en',
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -99,5 +100,5 @@ export function buildToolSchemas(options: {
     })),
   };
 
-  return [webAppSchema, faqSchema];
+  return [softwareAppSchema, faqSchema];
 }

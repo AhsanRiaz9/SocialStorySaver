@@ -13,40 +13,16 @@ export const GET: APIRoute = async ({ site }) => {
 
   const content = `# SocialStorySaver (SSS)
 
-> SocialStorySaver (SSS) is a fast, 100% free, ad-supported browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Videos/Stories/Reels/Highlights, watermark-free TikTok videos/MP3/Slideshows, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Clean UX with no fake download buttons, no login required, 8 languages (EN, ES, PT, DE, HI, UR, AR, TR), built on Astro + Cloudflare Pages.
+> SocialStorySaver (SSS) is a fast, 100% free browser-based all-in-one Story Saver and social media video downloader for publicly available Instagram Stories/Highlights/Videos/Reels, watermark-free TikTok videos/Slideshows/MP3, Facebook Videos/Reels/Stories, Snapchat Spotlight/Stories, and 1080p YouTube Shorts (MP4 & MP3). Built on Astro + Cloudflare Pages with no login required.
 
-## Core Downloader Tools
+## Core Downloader Hubs
 - [All-in-One Story Saver & Video Downloader](${origin}/): Universal downloader supporting public links across Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.
-- [Online Video Downloader](${origin}/online-video-downloader/): Download video from link in 1080p HD MP4 or MP3 across Instagram, TikTok, Facebook, Snapchat, and YouTube Shorts.
-- [Instagram Video Downloader](${origin}/instagram-video-downloader/): Download public Instagram videos, Reels, and posts in 1080p HD MP4 without watermark.
-- [Instagram Story Saver](${origin}/instagram-story-saver/): Download public Instagram Stories, Highlights, and Reels in 1080p HD with music anonymously.
-- [Anonymous Instagram Story Viewer](${origin}/instagram-story-viewer/): View and save public Instagram Stories without logging in.
-- [Instagram Profile Viewer](${origin}/instagram-profile-viewer/): Anonymous Instagram account viewer for public profiles, active stories, and highlights.
-- [Instagram Highlights Downloader](${origin}/instagram-highlights-downloader/): Save public Instagram Highlights with original audio to iPhone or Android gallery.
-- [Instagram Reels Downloader](${origin}/instagram-reels-downloader/): Download public Instagram Reels in 1080p Full HD MP4 without watermarks.
-- [TikTok Video Downloader (No Watermark)](${origin}/tiktok-video-downloader/): Save public TikTok videos in clean HD MP4 without the bouncing TikTok logo.
-- [TikTok to MP3 Downloader](${origin}/tiktok-to-mp3/): Extract trending TikTok sounds, music, and voiceovers as MP3/M4A audio.
-- [TikTok Slideshow Downloader](${origin}/tiktok-slideshow-downloader/): Save public TikTok Photo Mode slideshows and background audio cleanly.
-- [TikTok Story Downloader](${origin}/tiktok-story-downloader/): Download public 24-hour TikTok Stories without watermark.
-- [Facebook Video Downloader HD](${origin}/facebook-video-downloader/): Save public Facebook Watch videos, Reels, and fb.watch links in 1080p HD MP4.
-- [Facebook Reels Downloader](${origin}/facebook-reels-downloader/): Download public Facebook Reels without watermark on iPhone, Android, and PC.
-- [Facebook Story Downloader](${origin}/facebook-story-downloader/): Archive public 24-hour Facebook Stories before expiry.
-- [Facebook to MP3 Converter](${origin}/facebook-to-mp3/): Extract clean audio from public Facebook videos and Reels.
-- [Snapchat Story Saver](${origin}/snapchat-story-saver/): Save public Snapchat Spotlight videos and creator stories in clean MP4.
-- [Anonymous Snapchat Story Viewer](${origin}/snapchat-story-viewer/): View and save public Snapchat Stories without an account.
-- [Snapchat Spotlight Downloader](${origin}/snapchat-spotlight-downloader/): Download public Snapchat Spotlight clips as standard .mp4 files without watermark.
-- [YouTube Shorts Downloader HD](${origin}/youtube-shorts-downloader/): Save vertical YouTube Shorts in 1080p Full HD MP4 (with synchronized audio) or MP3.
-- [YouTube Shorts to MP4 Converter](${origin}/youtube-shorts-to-mp4/): Convert public YouTube Shorts to H.264 1080p/720p MP4 with AAC audio.
-- [YouTube Shorts to MP3 Converter](${origin}/youtube-shorts-to-mp3/): Extract crisp MP3/M4A audio tracks from public YouTube Shorts.
-
-## Multilingual Hubs
-- [Español (Spanish)](${origin}/es/)
-- [Português (Portuguese)](${origin}/pt/)
-- [Deutsch (German)](${origin}/de/)
-- [हिन्दी (Hindi)](${origin}/hi/)
-- [اردو (Urdu - RTL)](${origin}/ur/)
-- [العربية (Arabic - RTL)](${origin}/ar/)
-- [Türkçe (Turkish)](${origin}/tr/)
+- [Instagram Story & Highlights Saver](${origin}/instagram-story-saver/): View and download public Instagram Stories and pinned Highlights in 1080p HD with music anonymously.
+- [Instagram Video & Reels Downloader](${origin}/instagram-video-downloader/): Download public Instagram Reels, feed videos, and carousels in 1080p HD MP4 without watermark or extract MP3 audio.
+- [TikTok Video Downloader (No Watermark)](${origin}/tiktok-video-downloader/): Save public TikTok videos in clean HD MP4, Photo Mode slideshows, 24h TikTok stories, or extract MP3 audio.
+- [Facebook Video Downloader HD](${origin}/facebook-video-downloader/): Save public Facebook Watch videos, Reels, fb.watch links, and 24-hour Stories in 1080p HD MP4 or MP3.
+- [Snapchat Story & Spotlight Saver](${origin}/snapchat-story-saver/): Save public Snapchat Spotlight clips and creator stories anonymously in clean MP4.
+- [YouTube Shorts Downloader HD](${origin}/youtube-shorts-downloader/): Save vertical YouTube Shorts in 1080p Full HD MP4 (with synchronized audio) or extract M4A/MP3 audio.
 
 ## Creator Guides, Growth & Tutorials
 ${blogLines}

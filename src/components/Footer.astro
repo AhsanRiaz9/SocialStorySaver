@@ -1,38 +1,24 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import { INDEXABLE_LOCALES_ENABLED } from '../data/i18n';
 
 const year = new Date().getFullYear();
 
 const igSnapLinks = [
   { href: '/', label: 'All-in-One Story Saver' },
-  { href: '/online-video-downloader/', label: 'Online Video Downloader' },
-  { href: '/instagram-video-downloader/', label: 'Instagram Video Downloader' },
-  { href: '/instagram-story-saver/', label: 'Instagram Story Saver' },
-  { href: '/instagram-story-viewer/', label: 'Anonymous IG Story Viewer' },
-  { href: '/instagram-profile-viewer/', label: 'Instagram Profile Viewer' },
-  { href: '/instagram-highlights-downloader/', label: 'IG Highlights Downloader' },
-  { href: '/instagram-reels-downloader/', label: 'Instagram Reels Downloader' },
-  { href: '/snapchat-story-saver/', label: 'Snapchat Story Saver' },
-  { href: '/snapchat-story-viewer/', label: 'Snapchat Story Viewer' },
-  { href: '/snapchat-spotlight-downloader/', label: 'Snapchat Spotlight Downloader' },
+  { href: '/instagram-story-saver/', label: 'Instagram Story & Highlights Saver' },
+  { href: '/instagram-video-downloader/', label: 'Instagram Video & Reels Downloader' },
+  { href: '/snapchat-story-saver/', label: 'Snapchat Story & Spotlight Saver' },
 ];
 
 const tiktokYtLinks = [
-  { href: '/tiktok-video-downloader/', label: 'TikTok Video Downloader' },
-  { href: '/tiktok-to-mp3/', label: 'TikTok to MP3 Downloader' },
-  { href: '/tiktok-slideshow-downloader/', label: 'TikTok Slideshow Downloader' },
-  { href: '/tiktok-story-downloader/', label: 'TikTok Story Downloader' },
-  { href: '/youtube-shorts-downloader/', label: 'YouTube Shorts Downloader' },
-  { href: '/youtube-shorts-to-mp4/', label: 'YouTube Shorts to MP4' },
-  { href: '/youtube-shorts-to-mp3/', label: 'YouTube Shorts to MP3' },
+  { href: '/tiktok-video-downloader/', label: 'TikTok Video, Slideshow & MP3 Saver' },
+  { href: '/facebook-video-downloader/', label: 'Facebook Video, Reels & Story Saver' },
+  { href: '/youtube-shorts-downloader/', label: 'YouTube Shorts HD (MP4 & MP3)' },
 ];
 
 const fbCompanyLinks = [
-  { href: '/facebook-video-downloader/', label: 'Facebook Video Downloader' },
-  { href: '/facebook-reels-downloader/', label: 'Facebook Reels Downloader' },
-  { href: '/facebook-story-downloader/', label: 'Facebook Story Downloader' },
-  { href: '/facebook-to-mp3/', label: 'Facebook to MP3 Converter' },
-  { href: '/blog/', label: 'Blog & How-To Guides' },
+  { href: '/blog/', label: 'Guides & Tutorials Hub' },
   { href: '/how-it-works/', label: 'How It Works' },
   { href: '/faq/', label: 'Help & FAQ' },
   { href: '/about/', label: 'About Us' },
@@ -65,7 +51,7 @@ const languages = [
   >
     <div class="max-w-xl">
       <p class="text-xs font-bold uppercase tracking-widest text-white/85">
-        100% Free &bull; Ad-Supported &bull; Clean UX
+        100% Free &bull; Clean Browser Tool &bull; No Login
       </p>
       <h2 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
         Save Public Stories, Reels &amp; Shorts in Full HD
@@ -101,7 +87,7 @@ const languages = [
 
         <div class="mt-5 flex flex-wrap gap-2">
           <span class="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-emerald-400">
-            100% Free &bull; Ad-Supported
+            100% Free &bull; Browser-Based
           </span>
           <span class="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1 text-[11px] font-semibold text-indigo-300">
             Clean UX &bull; No Fake Download Buttons
@@ -111,12 +97,7 @@ const languages = [
           </span>
         </div>
 
-        <p class="mt-4 text-xs leading-relaxed text-slate-400">
-          SocialStorySaver is 100% free to use. Light, non-intrusive ads help cover our server and
-          high-speed CDN costs.
-        </p>
-
-        <p class="mt-3 text-xs leading-relaxed text-slate-500">
+        <p class="mt-4 text-xs leading-relaxed text-slate-500">
           Disclaimer: SocialStorySaver is not affiliated with Instagram, TikTok, Meta, Snap Inc.,
           or YouTube. Intended strictly for publicly available content and personal offline viewing.
         </p>
@@ -180,19 +161,23 @@ const languages = [
     <!-- Language Bar + Legal Bar -->
     <div class="mt-12 border-t border-slate-800/90 pt-8">
       <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Languages:</span>
-          {
-            languages.map((lang) => (
-              <a
-                href={lang.href}
-                class="rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-indigo-500 hover:text-white"
-              >
-                {lang.label}
-              </a>
-            ))
-          }
-        </div>
+        {
+          INDEXABLE_LOCALES_ENABLED && (
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Languages:</span>
+              {
+                languages.map((lang) => (
+                  <a
+                    href={lang.href}
+                    class="rounded-full border border-slate-800 bg-slate-900/80 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-indigo-500 hover:text-white"
+                  >
+                    {lang.label}
+                  </a>
+                ))
+              }
+            </div>
+          )
+        }
 
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400">
           {
@@ -202,13 +187,6 @@ const languages = [
               </a>
             ))
           }
-          <button
-            type="button"
-            onclick="window.openCookiePreferences && window.openCookiePreferences()"
-            class="cursor-pointer transition hover:text-white"
-          >
-            Cookie Settings
-          </button>
         </div>
       </div>
 

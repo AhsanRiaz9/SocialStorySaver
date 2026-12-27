@@ -2,10 +2,9 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import DownloaderBox from '../components/DownloaderBox.astro';
 import AdSlot from '../components/AdSlot.astro';
-import HowToSteps from '../components/HowToSteps.astro';
+import PlatformDeepDive from '../components/PlatformDeepDive.astro';
 import VisualGuideFigure from '../components/VisualGuideFigure.astro';
 import SeoContentSection from '../components/SeoContentSection.astro';
-import DeviceGuides from '../components/DeviceGuides.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { buildToolSchemas } from '../utils/schema';
@@ -111,8 +110,8 @@ const schemas = buildToolSchemas({
     <div class="mt-8">
       <DownloaderBox
         platform="instagram"
-        allowUsername={true}
-        placeholder="Paste Instagram video, Reel, or post link..."
+        allowUsername={false}
+        placeholder="Paste public Instagram Reel, video, or /p/ post URL..."
         buttonLabel="Download Video"
       />
     </div>
@@ -122,27 +121,25 @@ const schemas = buildToolSchemas({
     <AdSlot format="leaderboard" />
   </div>
 
-  <HowToSteps heading="How to Download Instagram Videos in 3 Steps" />
+  <PlatformDeepDive guideKey="instagram-videos" />
   <VisualGuideFigure
     src="/images/instagram-story-saver-guide.png"
-    alt="Instagram Video Downloader guide showing how to paste an Instagram link and download HD MP4 videos without watermark"
-    caption="Paste any public Instagram video or Reel URL to download clean 1080p HD MP4 files instantly."
+    alt="Instagram Video Downloader guide showing how to paste an Instagram Reel or video link and download HD MP4 without watermark"
+    caption="Paste any public Instagram video, Reel, or carousel URL to download clean 1080p HD MP4 files instantly."
   />
   <SeoContentSection
-    heading="Fast & Free Instagram Video Downloader (SSS)"
+    heading="Fast & Free Instagram Video & Reels Downloader (SSS)"
     intro="Download Instagram videos, Reels, and carousels in HD MP4 without watermarks, apps, or account login."
     items={seoItems}
   />
-  <DeviceGuides platformLabel="Instagram Videos" />
   <RelatedLinks
-    heading="Related Instagram Downloaders & Viewers"
+    heading="Related Instagram & Video Downloaders"
     links={[
-      { href: '/instagram-story-saver', label: 'Instagram Story Saver & Downloader' },
-      { href: '/instagram-reels-downloader', label: 'Instagram Reels Downloader' },
-      { href: '/instagram-story-viewer', label: 'Anonymous Instagram Story Viewer' },
-      { href: '/instagram-profile-viewer', label: 'Instagram Profile Viewer' },
-      { href: '/instagram-highlights-downloader', label: 'Instagram Highlights Downloader' },
-      { href: '/online-video-downloader', label: 'All-in-One Online Video Downloader' },
+      { href: '/instagram-story-saver/', label: 'Instagram Story & Highlights Saver' },
+      { href: '/tiktok-video-downloader/', label: 'TikTok Video Downloader (No Watermark)' },
+      { href: '/facebook-video-downloader/', label: 'Facebook Video & Reels Saver' },
+      { href: '/youtube-shorts-downloader/', label: 'YouTube Shorts Downloader HD' },
+      { href: '/blog/best-video-format-reels-tiktok-shorts-mp4-vs-webm-vs-mov/', label: 'Guide: Best Video Format (MP4 vs WebM vs MOV)' },
     ]}
   />
   <FaqSection items={faqs} />

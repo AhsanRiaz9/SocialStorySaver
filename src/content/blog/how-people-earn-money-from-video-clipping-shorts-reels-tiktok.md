@@ -2,7 +2,7 @@
 title: "How People Earn Money From Video Clipping (Shorts, Reels & TikTok Guide)"
 description: "Learn how content clippers earn money by turning podcasts, streamers, and brand videos into viral Shorts, Reels, and TikToks—covering CPM bounties, client retainers, and copyright safety."
 pubDate: 2026-05-28
-toolHref: "/youtube-shorts-to-mp4"
+toolHref: "/youtube-shorts-downloader/"
 toolLabel: "Open 1080p MP4 Video Saver"
 keywords:
   - "how to make money from video clipping"
@@ -46,5 +46,5 @@ Many beginners think they can simply download random viral YouTube videos, slap 
 
 1. **Hunt for High-Emotion 30-Second Moments:** Look for strong opinions, surprising numbers, funny reactions, or step-by-step lessons inside long interviews.
 2. **Edit for 3-Second Retention:** Cut every breath and filler word, add bold centered captions (CapCut / Premiere), and drop in 2–3 relevant B-roll visuals so the screen changes every few seconds.
-3. **Export Clean `1080 × 1920` H.264 MP4:** Never cross-post a clip with a rival platform's watermark—see our [Best Video Format & Export Settings Guide](/blog/best-video-format-reels-tiktok-shorts-mp4-vs-webm-vs-mov).
-4. **Archive & Repurpose Across Platforms:** Keep clean watermark-free backups of your own published clips for client portfolios and multi-platform distribution using [YouTube Shorts to MP4](/youtube-shorts-to-mp4), [TikTok Video Downloader](/tiktok-video-downloader), and [Instagram Reels Downloader](/instagram-reels-downloader).
+3. **Export Clean `1080 × 1920` H.264 MP4:** Never cross-post a clip with a rival platform's watermark—see our [Best Video Format & Export Settings Guide](/blog/best-video-format-reels-tiktok-shorts-mp4-vs-webm-vs-mov/).
+4. **Archive & Repurpose Across Platforms:** Keep clean watermark-free backups of your own published clips for client portfolios and multi-platform distribution using [YouTube Shorts to MP4](/youtube-shorts-downloader/), [TikTok Video Downloader](/tiktok-video-downloader/), and [Instagram Reels Downloader](/instagram-video-downloader/).

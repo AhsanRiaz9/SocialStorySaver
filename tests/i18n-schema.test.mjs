@@ -82,7 +82,7 @@ describe('Unit tests: src/utils/schema.ts', () => {
     );
   });
 
-  it('builds valid BreadcrumbList, WebApplication, FAQPage, and Site schemas', () => {
+  it('builds valid BreadcrumbList, SoftwareApplication, FAQPage, and Site schemas', () => {
     const bc = buildBreadcrumbSchema([
       { label: 'Home', href: '/' },
       { label: 'FAQ', href: '/faq' },
@@ -94,11 +94,13 @@ describe('Unit tests: src/utils/schema.ts', () => {
     const toolSchemas = buildToolSchemas({
       name: 'Test Tool',
       description: 'Test Desc',
-      url: 'https://socialstorysaver.com/tiktok-to-mp3',
+      url: 'https://socialstorysaver.com/tiktok-video-downloader',
       faqs: [{ question: 'Q1?', answer: 'A1.' }],
+      lang: 'en',
     });
     assert.equal(toolSchemas.length, 2);
-    assert.equal(toolSchemas[0]['@type'], 'WebApplication');
+    assert.equal(toolSchemas[0]['@type'], 'SoftwareApplication');
+    assert.equal(toolSchemas[0].inLanguage, 'en');
     assert.equal(toolSchemas[1]['@type'], 'FAQPage');
 
     const siteSchemas = buildWebsiteSchemas();

@@ -106,7 +106,7 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
 
   it('generates clean sitemaps, robots.txt, PNG assets, and pauses ad/service-worker scripts', () => {
     const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
-    assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/sitemap-index\.xml/);
+    assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/sitemap\.xml/);
     assert.match(robots, /Sitemap:\s*https:\/\/socialstorysaver\.com\/image-sitemap\.xml/);
     assert.match(robots, /User-agent:\s*OAI-SearchBot/);
     assert.match(robots, /User-agent:\s*PerplexityBot/);
@@ -126,18 +126,28 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
     assert.match(llmsFullTxt, /Complete LLM & AI Search Reference/);
     assert.match(llmsFullTxt, /Published Creator Guides & Tutorials \(21 Articles\)/);
 
-    const sitemapIndex = fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
-    assert.match(sitemapIndex, /sitemap-0\.xml/);
+    assert.equal(
+      fs.existsSync(path.join(DIST, 'sitemap-index.xml')),
+      false,
+      'Legacy nested sitemap-index.xml must not exist'
+    );
+    assert.equal(
+      fs.existsSync(path.join(DIST, 'sitemap-0.xml')),
+      false,
+      'Legacy nested sitemap-0.xml must not exist'
+    );
 
-    const sitemapZero = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
-    assert.match(sitemapZero, /https:\/\/socialstorysaver\.com\/instagram-story-saver\//);
-    assert.match(sitemapZero, /<priority>1\.0<\/priority>/);
-    assert.doesNotMatch(sitemapZero, /\/404/, '404 page must not appear in sitemap-0.xml');
+    const sitemapXml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+    assert.match(sitemapXml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+    assert.match(sitemapXml, /https:\/\/socialstorysaver\.com\/instagram-story-saver\//);
+    assert.match(sitemapXml, /<priority>1\.0<\/priority>/);
+    assert.match(sitemapXml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+    assert.doesNotMatch(sitemapXml, /\/404/, '404 page must not appear in sitemap.xml');
     for (const slug of RETIRED_SLUGS) {
       assert.doesNotMatch(
-        sitemapZero,
+        sitemapXml,
         new RegExp(`/${slug}/`),
-        `Retired 301 slug must not appear in sitemap-0.xml: ${slug}`
+        `Retired 301 slug must not appear in sitemap.xml: ${slug}`
       );
     }
 
@@ -227,7 +237,7 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
       assert.match(
         html,
         /<link rel="canonical" href="https:\/\/socialstorysaver\.com\/[^"]+\/">/,
-        `${relPath} canonical must end with trailing slash to match sitemap-0.xml`
+        `${relPath} canonical must end with trailing slash to match sitemap.xml`
       );
       assert.match(html, /aria-label="Breadcrumb"/, `${relPath} missing visual Breadcrumbs nav`);
       assert.match(html, /"@type":"BreadcrumbList"/, `${relPath} missing BreadcrumbList JSON-LD`);
@@ -243,7 +253,7 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
     assert.match(articleHtml, /"image":/);
   });
 
-  it('marks the 49 localized pages noindex and excludes them from sitemap-0.xml during English recovery', () => {
+  it('marks the 49 localized pages noindex and excludes them from sitemap.xml during English recovery', () => {
     const locales = ['es', 'pt', 'de', 'hi', 'ur', 'ar', 'tr'];
     const localizedSlugs = [
       '',
@@ -255,7 +265,7 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
       'youtube-shorts-downloader',
     ];
 
-    const sitemapZero = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+    const sitemapXml = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 
     for (const lang of locales) {
       for (const slug of localizedSlugs) {
@@ -278,7 +288,7 @@ describe('Built Astro output, SEO schemas, redirects, and sitemaps', () => {
         const expectedUrl = slug
           ? `https://socialstorysaver.com/${lang}/${slug}/`
           : `https://socialstorysaver.com/${lang}/`;
-        assert.equal(sitemapZero.includes(expectedUrl), false, `sitemap-0.xml must exclude noindex ${expectedUrl}`);
+        assert.equal(sitemapXml.includes(expectedUrl), false, `sitemap.xml must exclude noindex ${expectedUrl}`);
       }
     }
   });

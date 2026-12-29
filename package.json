@@ -14,7 +14,6 @@
     "test:backend": "backend\\.venv\\Scripts\\python.exe -m unittest discover -s backend -p \"test_*.py\" -v"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "tailwindcss": "^4.3.5"

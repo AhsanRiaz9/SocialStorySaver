@@ -66,8 +66,7 @@ describe('Regression 2: Live HTTP availability on local Wrangler preview', () =>
     const routes = [
       ...htmlFiles.map(htmlRelToRoute),
       '/robots.txt',
-      '/sitemap-index.xml',
-      '/sitemap-0.xml',
+      '/sitemap.xml',
       '/image-sitemap.xml',
       '/favicon.svg',
     ];

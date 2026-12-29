@@ -36,7 +36,7 @@ ${blogLines}
 - [Terms of Service](${origin}/terms-of-service/)
 - [DMCA & Copyright Policy](${origin}/dmca/)
 - [HTML Sitemap](${origin}/sitemap/)
-- [XML Sitemap](${origin}/sitemap-index.xml)
+- [XML Sitemap](${origin}/sitemap.xml)
 - [Google Image Sitemap](${origin}/image-sitemap.xml)
 - [Full LLM Reference](${origin}/llms-full.txt)
 `;

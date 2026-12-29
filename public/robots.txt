@@ -43,5 +43,5 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://socialstorysaver.com/sitemap-index.xml
+Sitemap: https://socialstorysaver.com/sitemap.xml
 Sitemap: https://socialstorysaver.com/image-sitemap.xml
